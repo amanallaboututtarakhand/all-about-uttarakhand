@@ -3,7 +3,7 @@ title: "उत्तराखंड में आज मौसम साफ, क
 date: "2026-12-11T15:14:51.473Z"
 category: "news"
 description: "उत्तराखंड में आज मौसम शुष्क बना हुआ है, लेकिन कल से मौसम करवट ले सकता है। राज्य के पहाड़ी जिलों में 7 दिसंबर तक बर्फबारी की संभावना जताई जा रही है।"
-image: ""
+image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440"
 instagramUrl: ""
 featured: false
 tags: ["Uttarakhand","Uttarakhand News","Uttarakhand Weather","Dainik Bhaskar"]

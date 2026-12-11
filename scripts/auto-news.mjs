@@ -88,6 +88,7 @@ STRICT RULES:
   "title": "Crisp, engaging Hindi headline (under 110 chars)",
   "slug": "short-english-url-slug-using-only-lowercase-letters-numbers-and-hyphens",
   "description": "2-sentence Hindi summary for Google SEO (under 160 chars)",
+  "imageQuery": "2-4 English keywords for a relevant Uttarakhand photo (e.g. 'Kedarnath temple snow', 'Nainital lake Uttarakhand', 'Dehradun Uttarakhand mountains', 'Rishikesh Ganga')",
   "tags": ["Uttarakhand", "Uttarakhand News", "tag3", "tag4"],
   "body": "Full Markdown article body in Hindi"
 }`;
@@ -114,6 +115,40 @@ STRICT RULES:
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
   const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
   return JSON.parse(cleaned);
+}
+
+const FALLBACK_IMAGES = [
+  'https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Kedarnath_Temple_in_Rainy_season.jpg/1280px-Kedarnath_Temple_in_Rainy_season.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Nainital_Lake_View.jpg/1280px-Nainital_Lake_View.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Auli_Uttarakhand.jpg/1280px-Auli_Uttarakhand.jpg',
+];
+
+async function fetchCopyrightFreeImage(query) {
+  const searchTerms = [query, 'Uttarakhand Himalayas'].filter(Boolean);
+  for (const term of searchTerms) {
+    try {
+      const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(term)}&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=1200&format=json&origin=*`;
+      const res = await fetch(apiUrl, { headers: { 'User-Agent': 'AllAboutUttarakhandBot/1.0' } });
+      if (!res.ok) continue;
+      const json = await res.json();
+      const pages = Object.values(json?.query?.pages || {});
+      for (const p of pages) {
+        const info = p?.imageinfo?.[0];
+        if (!info) continue;
+        const mime = (info.mime || '').toLowerCase();
+        const isPhoto = mime === 'image/jpeg' || mime === 'image/png' || mime === 'image/webp';
+        const wideEnough = (info.width || 0) >= 600 && (info.width || 0) >= (info.height || 0) * 0.9;
+        const url = info.thumburl || info.url;
+        if (isPhoto && wideEnough && url && !/map|logo|flag|coat_of_arms|svg/i.test(url)) {
+          return url;
+        }
+      }
+    } catch (err) {
+      console.warn('Wikimedia image fetch warning:', err.message);
+    }
+  }
+  return FALLBACK_IMAGES[Math.floor(Math.random() * FALLBACK_IMAGES.length)];
 }
 
 async function main() {
@@ -156,13 +191,15 @@ async function main() {
       const filePath = path.join(POSTS_DIR, filename);
       if (fs.existsSync(filePath)) continue;
 
+      const coverImage = await fetchCopyrightFreeImage(article.imageQuery || 'Uttarakhand mountains');
+
       const frontmatter = [
         '---',
         `title: ${JSON.stringify(article.title)}`,
         `date: ${JSON.stringify(new Date().toISOString())}`,
         `category: "news"`,
         `description: ${JSON.stringify((article.description || '').slice(0, 165))}`,
-        `image: ""`,
+        `image: ${JSON.stringify(coverImage)}`,
         `instagramUrl: ""`,
         `featured: false`,
         `tags: ${JSON.stringify(Array.isArray(article.tags) ? article.tags.slice(0, 6) : ['Uttarakhand News'])}`,
