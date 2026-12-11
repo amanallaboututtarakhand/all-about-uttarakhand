@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const foodPosts = (await getCollection('posts'))
+  .filter((p) => p.data.category === 'pahadi-food')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="Pahadi Food" description="Traditional Pahadi recipes, seasonal delicacies, and flavors of Uttarakhand.">
+  <section class="page-banner">
+    <div class="container">
+      <h1>Pahadi Food &amp; Recipes</h1>
+      <p>Authentic tastes from the kitchens of Garhwal and Kumaon — easy step-by-step Pahadi recipes and seasonal favorites.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="posts-grid">
+        {foodPosts.map((post) => (
+          <PostCard
+            slug={post.id}
+            title={post.data.title}
+            date={post.data.date}
+            category={post.data.category}
+            description={post.data.description}
+            image={post.data.image}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

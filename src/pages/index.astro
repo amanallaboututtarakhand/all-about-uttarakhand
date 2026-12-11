@@ -1,0 +1,176 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const allPosts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const latestNews = allPosts.filter((p) => p.data.category === 'news').slice(0, 6);
+const pahadiFood = allPosts.filter((p) => p.data.category === 'pahadi-food').slice(0, 4);
+const featuredBlogs = allPosts.filter((p) => p.data.category === 'blogs').slice(0, 6);
+---
+
+<BaseLayout title="Home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div>
+          <div class="hero-eyebrow">🏔️ Devbhumi • Uttarakhand</div>
+          <h1 class="hero-title">Namaskaar 🙏<br />Welcome to All About Uttarakhand</h1>
+          <p class="hero-text">
+            Uttarakhand is a Himalayan state in northern India, known as <strong>Devbhumi (Land of Gods)</strong> for its sacred pilgrimage sites like Badrinath, Kedarnath, Gangotri, and Yamunotri. Our blogs connect everyone around the world to the culture, Pahadi cuisine, travel, and latest updates of our beautiful Uttarakhand.
+          </p>
+          <div class="hero-actions">
+            <a href="/blogs/" class="btn btn-primary">Explore All Blogs →</a>
+            <a href="/news/" class="btn btn-secondary">ताजा खबरें</a>
+            <a href="/pahadi-food/" class="btn btn-outline">Pahadi Food</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>{allPosts.length}+</strong>
+              <span>Stories &amp; Updates</span>
+            </div>
+            <div class="stat-item">
+              <strong>Char Dham</strong>
+              <span>Yatra &amp; Travel Guides</span>
+            </div>
+            <div class="stat-item">
+              <strong>Pahadi Food</strong>
+              <span>Traditional Recipes</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img
+            src="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440"
+            alt="Himalayan peaks of Uttarakhand — All About Uttarakhand"
+          />
+          <div class="hero-media-caption">
+            <span>© All About Uttarakhand</span>
+            <span>Devbhumi Himalayas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News (ताजा खबरें) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Trending Updates</div>
+          <h2 class="section-title">Latest From ‘ताजा खबरें’</h2>
+        </div>
+        <a href="/news/" class="section-link">View all news →</a>
+      </div>
+      <div class="posts-grid">
+        {latestNews.map((post) => (
+          <PostCard
+            slug={post.id}
+            title={post.data.title}
+            date={post.data.date}
+            category={post.data.category}
+            description={post.data.description}
+            image={post.data.image}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pahadi Food -->
+  <section class="section section-warm">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Taste of the Hills</div>
+          <h2 class="section-title">Pahadi Food &amp; Recipes</h2>
+        </div>
+        <a href="/pahadi-food/" class="section-link">Explore all recipes →</a>
+      </div>
+      <div class="posts-grid posts-grid-4">
+        {pahadiFood.map((post) => (
+          <PostCard
+            slug={post.id}
+            title={post.data.title}
+            date={post.data.date}
+            category={post.data.category}
+            description={post.data.description}
+            image={post.data.image}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Blogs & Stories -->
+  {featuredBlogs.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Culture • Travel • People</div>
+            <h2 class="section-title">Featured Stories &amp; Blogs</h2>
+          </div>
+          <a href="/blogs/" class="section-link">Browse all blogs →</a>
+        </div>
+        <div class="posts-grid">
+          {featuredBlogs.map((post) => (
+            <PostCard
+              slug={post.id}
+              title={post.data.title}
+              date={post.data.date}
+              category={post.data.category}
+              description={post.data.description}
+              image={post.data.image}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Community: Instagram, YouTube, Facebook -->
+  <section class="section section-warm">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Stay Connected</div>
+          <h2 class="section-title">Join Our Uttarakhand Community</h2>
+        </div>
+      </div>
+      <div class="community-grid">
+        <div class="community-card">
+          <div class="community-icon icon-ig">IG</div>
+          <h3>Instagram Pages</h3>
+          <p>Daily Himalayan photography, reels, culture highlights, and breaking regional news from our two official Instagram pages.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://www.instagram.com/all_about_uttarakhand/" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 14px; font-size:0.84rem;">@all_about_uttarakhand</a>
+            <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 14px; font-size:0.84rem;">@all_about_uttarakhand_news</a>
+          </div>
+        </div>
+        <div class="community-card">
+          <div class="community-icon icon-yt">▶</div>
+          <h3>YouTube Channel</h3>
+          <p>Watch scenic visuals of Kedarnath, Badrinath, Adi Kailash, local festivals, and Uttarakhand stories on our YouTube channel.</p>
+          <div>
+            <a href="https://www.youtube.com/channel/UCXDdEDYFssrMen7FhIaYb2Q/featured" target="_blank" rel="noopener" class="btn btn-primary" style="padding:9px 16px; font-size:0.86rem;">Watch on YouTube →</a>
+          </div>
+        </div>
+        <div class="community-card">
+          <div class="community-icon icon-fb">f</div>
+          <h3>Facebook &amp; X</h3>
+          <p>Follow us on Facebook and X (Twitter) for quick Char Dham Yatra updates, weather alerts, and community discussions.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://www.facebook.com/allaboututtarakhand" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 14px; font-size:0.84rem;">Facebook</a>
+            <a href="https://twitter.com/All_about_Uttar" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 14px; font-size:0.84rem;">X / Twitter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

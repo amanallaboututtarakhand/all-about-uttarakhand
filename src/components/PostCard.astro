@@ -1,0 +1,53 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  date: Date;
+  category: 'news' | 'blogs' | 'pahadi-food';
+  description?: string;
+  image?: string;
+}
+
+const { slug, title, date, category, description = '', image = '' } = Astro.props;
+
+const categoryLabel =
+  category === 'pahadi-food'
+    ? 'Pahadi Food'
+    : category === 'blogs'
+      ? 'Blogs'
+      : 'ताजा खबरें';
+
+const badgeClass =
+  category === 'pahadi-food'
+    ? 'post-card-badge badge-food'
+    : category === 'news'
+      ? 'post-card-badge badge-news'
+      : 'post-card-badge';
+
+const formattedDate = date.toLocaleDateString('en-IN', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+---
+
+<article class="post-card" data-category={category} data-title={title.toLowerCase()}>
+  <a href={`/posts/${slug}/`} class="post-card-media">
+    {image ? (
+      <img src={image} alt={title} loading="lazy" />
+    ) : (
+      <div class="post-card-placeholder">
+        <span>🏔️ All About Uttarakhand</span>
+      </div>
+    )}
+    <span class={badgeClass}>{categoryLabel}</span>
+  </a>
+  <div class="post-card-body">
+    <div class="post-card-meta">{formattedDate}</div>
+    <h3 class="post-card-title">
+      <a href={`/posts/${slug}/`}>{title}</a>
+    </h3>
+    {description && <p class="post-card-excerpt">{description}</p>}
+    <a href={`/posts/${slug}/`} class="post-card-read">Read Article →</a>
+  </div>
+</article>

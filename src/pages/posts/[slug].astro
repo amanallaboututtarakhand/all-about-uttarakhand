@@ -1,0 +1,122 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const allPosts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const related = allPosts
+  .filter((p) => p.id !== post.id && p.data.category === post.data.category)
+  .slice(0, 3);
+
+const categoryLabel =
+  post.data.category === 'pahadi-food'
+    ? 'Pahadi Food'
+    : post.data.category === 'blogs'
+      ? 'Blogs'
+      : 'ताजा खबरें';
+
+const formattedDate = post.data.date.toLocaleDateString('en-IN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+const shareUrl = encodeURIComponent(`https://allaboututtarakhand.com/posts/${post.id}/`);
+const shareTitle = encodeURIComponent(post.data.title);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} image={post.data.image || undefined}>
+  <article class="article-wrap">
+    <div class="article-header">
+      <div class="article-meta">
+        <a href="/blogs/" style="color: var(--saffron); font-weight: 700;">← Back to Blogs</a>
+        <span>•</span>
+        <span>{categoryLabel}</span>
+        <span>•</span>
+        <time datetime={post.data.date.toISOString()}>{formattedDate}</time>
+      </div>
+      <h1 class="article-title">{post.data.title}</h1>
+    </div>
+
+    {post.data.image && (
+      <div class="article-hero-img">
+        <img src={post.data.image} alt={post.data.title} />
+      </div>
+    )}
+
+    <div class="article-prose">
+      <Content />
+    </div>
+
+    <div class="share-bar">
+      <strong style="color: var(--pine); margin-right: 6px;">Share this story:</strong>
+      <a
+        href={`https://api.whatsapp.com/send?text=${shareTitle}%20${shareUrl}`}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-outline"
+        style="padding: 8px 14px; font-size: 0.85rem;"
+      >
+        WhatsApp
+      </a>
+      <a
+        href={`https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-outline"
+        style="padding: 8px 14px; font-size: 0.85rem;"
+      >
+        X / Twitter
+      </a>
+      <a
+        href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-outline"
+        style="padding: 8px 14px; font-size: 0.85rem;"
+      >
+        Facebook
+      </a>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section section-warm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Keep Reading</div>
+            <h2 class="section-title">More From {categoryLabel}</h2>
+          </div>
+          <a href="/blogs/" class="section-link">View all →</a>
+        </div>
+        <div class="posts-grid">
+          {related.map((p) => (
+            <PostCard
+              slug={p.id}
+              title={p.data.title}
+              date={p.data.date}
+              category={p.data.category}
+              description={p.data.description}
+              image={p.data.image}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

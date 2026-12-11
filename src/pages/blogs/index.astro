@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const allPosts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="Blogs" description="Explore all blogs, stories, Pahadi recipes, and Uttarakhand updates on All About Uttarakhand.">
+  <section class="page-banner">
+    <div class="container">
+      <h1>All Blogs &amp; Stories</h1>
+      <p>Discover everything about Uttarakhand — travel guides, heritage stories, Pahadi food recipes, and regional updates.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-pills" id="filterPills">
+          <button class="filter-pill active" data-filter="all">All ({allPosts.length})</button>
+          <button class="filter-pill" data-filter="news">ताजा खबरें</button>
+          <button class="filter-pill" data-filter="blogs">Blogs &amp; Stories</button>
+          <button class="filter-pill" data-filter="pahadi-food">Pahadi Food</button>
+        </div>
+        <input
+          type="search"
+          id="postSearch"
+          class="search-input"
+          placeholder="Search posts (Hindi or English)..."
+          aria-label="Search posts"
+        />
+      </div>
+
+      <div class="posts-grid" id="postsGrid">
+        {allPosts.map((post) => (
+          <PostCard
+            slug={post.id}
+            title={post.data.title}
+            date={post.data.date}
+            category={post.data.category}
+            description={post.data.description}
+            image={post.data.image}
+          />
+        ))}
+      </div>
+      <p id="noResults" style="display:none; text-align:center; padding: 40px 0; color: var(--ink-muted);">
+        No matching articles found. Try another keyword or category.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const pills = document.querySelectorAll('.filter-pill');
+    const search = document.getElementById('postSearch') as HTMLInputElement | null;
+    const cards = Array.from(document.querySelectorAll('#postsGrid .post-card')) as HTMLElement[];
+    const noResults = document.getElementById('noResults');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = (search?.value || '').trim().toLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const cat = card.dataset.category || '';
+        const title = card.dataset.title || '';
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchQuery = !q || title.includes(q);
+        const show = matchCat && matchQuery;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCat = (pill as HTMLElement).dataset.filter || 'all';
+        applyFilter();
+      });
+    });
+
+    search?.addEventListener('input', applyFilter);
+  </script>
+</BaseLayout>

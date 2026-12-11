@@ -1,0 +1,53 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: Posts (Blogs, ताजा खबरें & Pahadi Food)
+    type: collection
+    path: src/content/posts
+    view:
+      fields: [ title, category, date ]
+      primary: title
+      sort: [ date, title ]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Post Title (Hindi or English)
+        type: string
+        required: true
+      - name: date
+        label: Publish Date
+        type: date
+        options:
+          format: yyyy-MM-dd'T'HH:mm:ss'Z'
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - value: news
+              label: ताजा खबरें (News)
+            - value: blogs
+              label: Blogs & Stories
+            - value: pahadi-food
+              label: Pahadi Food
+        default: news
+        required: true
+      - name: description
+        label: Short Summary (for Homepage & Google SEO)
+        type: text
+      - name: image
+        label: Featured Cover Image
+        type: image
+      - name: featured
+        label: Feature on Homepage?
+        type: boolean
+        default: false
+      - name: body
+        label: Article Content
+        type: rich-text
