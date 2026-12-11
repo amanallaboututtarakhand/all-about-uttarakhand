@@ -1,15 +1,13 @@
 ---
-title: "उत्तराखंड में आज मौसम साफ, कल से बारिश और बर्फबारी के आसार"
-date: "2026-12-11T15:14:51.473Z"
-category: "news"
-description: "उत्तराखंड में आज मौसम शुष्क बना हुआ है, लेकिन कल से मौसम करवट ले सकता है। राज्य के पहाड़ी जिलों में 7 दिसंबर तक बर्फबारी की संभावना जताई जा रही है।"
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440"
-instagramUrl: ""
+title: उत्तराखंड में आज मौसम साफ, कल से बारिश और बर्फबारी के आसार
+date: 2026-12-11T00:00:00Z
+category: news
+description: >-
+  उत्तराखंड में आज मौसम शुष्क बना हुआ है, लेकिन कल से मौसम करवट ले सकता है।
+  राज्य के पहाड़ी जिलों में 7 दिसंबर तक बर्फबारी की संभावना जताई जा रही है।
+image: /uploads/Gemini_Generated_Image_5beo1i5beo1i5beo.png
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","Uttarakhand Weather","Dainik Bhaskar"]
-originalUrl: "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPamRGZlg2bDI1VW9aT01yYnBKNjZWeWdFV0tITmlVMXpmRHlMbWxIMEtldWJWd1dsZkstbDRhd2lzOEs2Sy1SWExlZFdYUVJOYXhkcVRsaUdsRHJweDlJYVJqZ1FBZnh2VzdTQlZnbUZjNWl6QnFSVG9DSzZSUlZ3Zk9neXh3bFdObWhzM0VpUjZfU25QYlBsa05kaDZfM2ZqcDFLSmlaUVg5aXNFNjRNYWQ2U2pnc20zWmQ0d1o5YUZIZ9IBxwFBVV95cUxNd2Q1MGc2TXZQMGpwczRYa0ZKUEJnUDRjZ0tDZ2VOZVZHNDJ6LV9nMGhGVzdoNzhRQ0V6ODdnWjRiTHhpU01iSUM5RjZZSkdsR0QtR0gzWl83RFJkSDA2QWNHXzFwN0tlbWE3TXlmTkg4eS1WVjN1MllyQUpMMjRLQXhWNHVCdElLZGxad3FTMHFiODlQSVlWT1NyUmpWaWhlZnJXX1d1NEk2RzU1SXJnRVI3NzFoeHJNSHNsNXh0S1NUak1Vc2Fr?oc=5"
 ---
-
 देहरादून सहित पूरे उत्तराखंड में इन दिनों ठंड लगातार बढ़ती जा रही है। मौसम विभाग के पूर्वानुमान के अनुसार, राज्य में आज मौसम पूरी तरह शुष्क और साफ बना हुआ है। हालांकि, आने वाले कुछ घंटों में मौसमी बदलाव देखने को मिल सकता है, जिससे तापमान में और अधिक गिरावट दर्ज की जाएगी।
 
 ## कल से बदलेगा मौसम का मिजाज
