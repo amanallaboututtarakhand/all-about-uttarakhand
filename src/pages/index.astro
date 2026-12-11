@@ -7,88 +7,186 @@ const allPosts = (await getCollection('posts')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-const latestNews = allPosts.filter((p) => p.data.category === 'news').slice(0, 6);
+// Pick featured lead story if pinned, otherwise the latest post with an image
+const leadPost =
+  allPosts.find((p) => p.data.featured) ||
+  allPosts.find((p) => p.data.image && p.data.category === 'news') ||
+  allPosts[0];
+
+const topStack = allPosts.filter((p) => p.id !== leadPost.id).slice(0, 4);
+const usedHeroIds = new Set([leadPost.id, ...topStack.map((p) => p.id)]);
+
+const latestNews = allPosts
+  .filter((p) => p.data.category === 'news' && !usedHeroIds.has(p.id))
+  .slice(0, 6);
+
+const trendingSidebar = allPosts.slice(0, 5);
 const pahadiFood = allPosts.filter((p) => p.data.category === 'pahadi-food').slice(0, 4);
 const featuredBlogs = allPosts.filter((p) => p.data.category === 'blogs').slice(0, 6);
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 
 <BaseLayout title="Home">
-  <!-- Hero -->
-  <section class="hero">
+  <!-- Magazine Mosaic Hero -->
+  <section class="news-hero">
     <div class="container">
-      <div class="hero-card">
-        <div>
-          <div class="hero-eyebrow">🏔️ Devbhumi • Uttarakhand</div>
-          <h1 class="hero-title">Namaskaar 🙏<br />Welcome to All About Uttarakhand</h1>
-          <p class="hero-text">
-            Uttarakhand is a Himalayan state in northern India, known as <strong>Devbhumi (Land of Gods)</strong> for its sacred pilgrimage sites like Badrinath, Kedarnath, Gangotri, and Yamunotri. Our blogs connect everyone around the world to the culture, Pahadi cuisine, travel, and latest updates of our beautiful Uttarakhand.
-          </p>
-          <div class="hero-actions">
-            <a href="/blogs/" class="btn btn-primary">Explore All Blogs →</a>
-            <a href="/news/" class="btn btn-secondary">ताजा खबरें</a>
-            <a href="/pahadi-food/" class="btn btn-outline">Pahadi Food</a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat-item">
-              <strong>{allPosts.length}+</strong>
-              <span>Stories &amp; Updates</span>
-            </div>
-            <div class="stat-item">
-              <strong>Char Dham</strong>
-              <span>Yatra &amp; Travel Guides</span>
-            </div>
-            <div class="stat-item">
-              <strong>Pahadi Food</strong>
-              <span>Traditional Recipes</span>
-            </div>
-          </div>
-        </div>
-        <div class="hero-media">
+      <div class="mosaic-grid">
+        <!-- Big Lead Story -->
+        <a href={`/posts/${leadPost.id}/`} class="lead-story">
           <img
-            src="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440"
-            alt="Himalayan peaks of Uttarakhand — All About Uttarakhand"
+            src={
+              leadPost.data.image ||
+              'https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440'
+            }
+            alt={leadPost.data.title}
+            class="lead-story-bg"
           />
-          <div class="hero-media-caption">
-            <span>© All About Uttarakhand</span>
-            <span>Devbhumi Himalayas</span>
+          <div class="lead-story-overlay"></div>
+          <div class="lead-story-content">
+            <div class="lead-badges">
+              <span class="lead-pill">🔥 Top Story • ताजा खबरें</span>
+              <span class="lead-date">{formatDate(leadPost.data.date)}</span>
+            </div>
+            <h1 class="lead-title">{leadPost.data.title}</h1>
+            {leadPost.data.description && (
+              <p class="lead-excerpt">{leadPost.data.description}</p>
+            )}
+            <span class="lead-cta">पूरी खबर पढ़ें / Read Full Story →</span>
+          </div>
+        </a>
+
+        <!-- Top 4 Headlines Stack -->
+        <div class="headline-stack">
+          <div class="stack-header">
+            <h2><span class="live-dot"></span> Top Headlines</h2>
+            <a href="/news/" class="section-link" style="font-size: 0.82rem;">All News →</a>
+          </div>
+          <div class="stack-list">
+            {topStack.map((post) => (
+              <a href={`/posts/${post.id}/`} class="stack-item">
+                <div class="stack-thumb">
+                  {post.data.image ? (
+                    <img src={post.data.image} alt={post.data.title} loading="lazy" />
+                  ) : (
+                    <div class="post-card-placeholder" style="padding: 8px;">
+                      <span style="font-size: 0.72rem;">🏔️ UK</span>
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <h3 class="stack-item-title">{post.data.title}</h3>
+                  <div class="stack-item-meta">{formatDate(post.data.date)}</div>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Latest News (ताजा खबरें) -->
-  <section class="section">
+  <!-- Main 2-Column News Feed + Sticky Sidebar -->
+  <section class="section" style="padding-top: 10px;">
     <div class="container">
-      <div class="section-header">
+      <div class="portal-layout">
+        <!-- Left: Latest News Feed -->
         <div>
-          <div class="section-kicker">Trending Updates</div>
-          <h2 class="section-title">Latest From ‘ताजा खबरें’</h2>
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Uttarakhand Updates</div>
+              <h2 class="section-title">ताजा खबरें • Latest News</h2>
+            </div>
+            <a href="/news/" class="section-link">View all news →</a>
+          </div>
+
+          <div class="posts-grid posts-grid-2">
+            {latestNews.map((post) => (
+              <PostCard
+                slug={post.id}
+                title={post.data.title}
+                date={post.data.date}
+                category={post.data.category}
+                description={post.data.description}
+                image={post.data.image}
+              />
+            ))}
+          </div>
         </div>
-        <a href="/news/" class="section-link">View all news →</a>
-      </div>
-      <div class="posts-grid">
-        {latestNews.map((post) => (
-          <PostCard
-            slug={post.id}
-            title={post.data.title}
-            date={post.data.date}
-            category={post.data.category}
-            description={post.data.description}
-            image={post.data.image}
-          />
-        ))}
+
+        <!-- Right: Sticky News Sidebar -->
+        <aside class="sidebar">
+          <!-- Instagram News Spotlight -->
+          <div class="sidebar-card sidebar-ig-card">
+            <div style="font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #BAE6FD; margin-bottom: 6px;">
+              Official News Feed
+            </div>
+            <h3>@all_about_uttarakhand_news</h3>
+            <p>
+              Daily Uttarakhand breaking news, reels, election updates, and Devbhumi headlines straight on Instagram.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <a
+                href="https://www.instagram.com/all_about_uttarakhand_news/"
+                target="_blank"
+                rel="noopener"
+                class="btn"
+                style="background: #FFFFFF; color: #0B1F33; width: 100%;"
+              >
+                Follow News Page ↗
+              </a>
+              <a
+                href="https://www.instagram.com/all_about_uttarakhand/"
+                target="_blank"
+                rel="noopener"
+                class="btn"
+                style="background: rgba(255,255,255,0.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); width: 100%; font-size: 0.85rem;"
+              >
+                Main Page (@all_about_uttarakhand)
+              </a>
+            </div>
+          </div>
+
+          <!-- Trending Numbered List -->
+          <div class="sidebar-card">
+            <h3 class="sidebar-title">🔥 Trending Now</h3>
+            <ol class="trending-list">
+              {trendingSidebar.map((post, idx) => (
+                <li>
+                  <a href={`/posts/${post.id}/`}>
+                    <span class="trend-num">0{idx + 1}</span>
+                    <span class="trend-text">{post.data.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <!-- Quick Explore Topics -->
+          <div class="sidebar-card">
+            <h3 class="sidebar-title">🏔️ Explore Devbhumi</h3>
+            <div class="quick-tags">
+              <a href="/news/" class="quick-tag">ताजा खबरें</a>
+              <a href="/blogs/" class="quick-tag">All Blogs</a>
+              <a href="/pahadi-food/" class="quick-tag">Pahadi Food</a>
+              <a href="/blogs/" class="quick-tag">Char Dham</a>
+              <a href="/about/" class="quick-tag">About Us</a>
+              <a href="/contact/" class="quick-tag">Send News Tip</a>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- Pahadi Food -->
+  <!-- Pahadi Food Showcase -->
   <section class="section section-warm">
     <div class="container">
       <div class="section-header">
         <div>
           <div class="section-kicker">Taste of the Hills</div>
-          <h2 class="section-title">Pahadi Food &amp; Recipes</h2>
+          <h2 class="section-title">Pahadi Food &amp; Traditional Recipes</h2>
         </div>
         <a href="/pahadi-food/" class="section-link">Explore all recipes →</a>
       </div>
@@ -107,16 +205,16 @@ const featuredBlogs = allPosts.filter((p) => p.data.category === 'blogs').slice(
     </div>
   </section>
 
-  <!-- Featured Blogs & Stories -->
+  <!-- Featured Stories & Blogs -->
   {featuredBlogs.length > 0 && (
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker">Culture • Travel • People</div>
-            <h2 class="section-title">Featured Stories &amp; Blogs</h2>
+            <div class="section-kicker">Culture • Travel • Heritage</div>
+            <h2 class="section-title">Featured Uttarakhand Stories</h2>
           </div>
-          <a href="/blogs/" class="section-link">Browse all blogs →</a>
+          <a href="/blogs/" class="section-link">Browse all {allPosts.length} posts →</a>
         </div>
         <div class="posts-grid">
           {featuredBlogs.map((post) => (
@@ -134,37 +232,37 @@ const featuredBlogs = allPosts.filter((p) => p.data.category === 'blogs').slice(
     </section>
   )}
 
-  <!-- Community: Instagram, YouTube, Facebook -->
+  <!-- Community Hub -->
   <section class="section section-warm">
     <div class="container">
       <div class="section-header">
         <div>
-          <div class="section-kicker">Stay Connected</div>
-          <h2 class="section-title">Join Our Uttarakhand Community</h2>
+          <div class="section-kicker">Join Our Community</div>
+          <h2 class="section-title">Stay Connected With Devbhumi</h2>
         </div>
       </div>
       <div class="community-grid">
         <div class="community-card">
           <div class="community-icon icon-ig">IG</div>
-          <h3>Instagram Pages</h3>
-          <p>Daily Himalayan photography, reels, culture highlights, and breaking regional news from our two official Instagram pages.</p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="https://www.instagram.com/all_about_uttarakhand/" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 14px; font-size:0.84rem;">@all_about_uttarakhand</a>
-            <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 14px; font-size:0.84rem;">@all_about_uttarakhand_news</a>
+          <h3>Instagram News &amp; Culture</h3>
+          <p>Daily Uttarakhand news updates, Himalayan photography, and trending reels on our two official Instagram pages.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px; font-size:0.82rem;">@all_about_uttarakhand_news</a>
+            <a href="https://www.instagram.com/all_about_uttarakhand/" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 14px; font-size:0.82rem;">@all_about_uttarakhand</a>
           </div>
         </div>
         <div class="community-card">
           <div class="community-icon icon-yt">▶</div>
           <h3>YouTube Channel</h3>
-          <p>Watch scenic visuals of Kedarnath, Badrinath, Adi Kailash, local festivals, and Uttarakhand stories on our YouTube channel.</p>
+          <p>Watch scenic visuals of Kedarnath, Badrinath, Adi Kailash, local festivals, and Uttarakhand stories on YouTube.</p>
           <div>
-            <a href="https://www.youtube.com/channel/UCXDdEDYFssrMen7FhIaYb2Q/featured" target="_blank" rel="noopener" class="btn btn-primary" style="padding:9px 16px; font-size:0.86rem;">Watch on YouTube →</a>
+            <a href="https://www.youtube.com/channel/UCXDdEDYFssrMen7FhIaYb2Q/featured" target="_blank" rel="noopener" class="btn btn-secondary" style="padding:9px 16px; font-size:0.85rem;">Watch on YouTube →</a>
           </div>
         </div>
         <div class="community-card">
           <div class="community-icon icon-fb">f</div>
-          <h3>Facebook &amp; X</h3>
-          <p>Follow us on Facebook and X (Twitter) for quick Char Dham Yatra updates, weather alerts, and community discussions.</p>
+          <h3>Facebook &amp; X (Twitter)</h3>
+          <p>Get instant Char Dham Yatra updates, weather &amp; snowfall alerts, and regional news on Facebook and X.</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="https://www.facebook.com/allaboututtarakhand" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 14px; font-size:0.84rem;">Facebook</a>
             <a href="https://twitter.com/All_about_Uttar" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 14px; font-size:0.84rem;">X / Twitter</a>

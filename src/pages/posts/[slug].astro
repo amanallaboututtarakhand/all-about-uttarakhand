@@ -37,13 +37,17 @@ const formattedDate = post.data.date.toLocaleDateString('en-IN', {
 
 const shareUrl = encodeURIComponent(`https://allaboututtarakhand.com/posts/${post.id}/`);
 const shareTitle = encodeURIComponent(post.data.title);
+
+// Clean Instagram permalink if user pasted an Instagram post/reel URL in CMS
+const rawIg = (post.data.instagramUrl || '').trim();
+const cleanIgUrl = rawIg ? rawIg.split('?')[0].replace(/\/$/, '') + '/' : '';
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} image={post.data.image || undefined}>
   <article class="article-wrap">
     <div class="article-header">
       <div class="article-meta">
-        <a href="/blogs/" style="color: var(--saffron); font-weight: 700;">← Back to Blogs</a>
+        <a href="/news/" style="color: #0284C7; font-weight: 700;">← Back to News</a>
         <span>•</span>
         <span>{categoryLabel}</span>
         <span>•</span>
@@ -60,10 +64,27 @@ const shareTitle = encodeURIComponent(post.data.title);
 
     <div class="article-prose">
       <Content />
+
+      {cleanIgUrl && (
+        <div class="ig-embed-box">
+          <blockquote
+            class="instagram-media"
+            data-instgrm-permalink={cleanIgUrl}
+            data-instgrm-version="14"
+            style="width:100%; max-width:540px; margin:0 auto;"
+          >
+            <a href={cleanIgUrl} target="_blank" rel="noopener">View this post on Instagram</a>
+          </blockquote>
+          <script async src="https://www.instagram.com/embed.js"></script>
+          <a href={cleanIgUrl} target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration: none; color: #fff;">
+            Open Post on Instagram ↗
+          </a>
+        </div>
+      )}
     </div>
 
     <div class="share-bar">
-      <strong style="color: var(--pine); margin-right: 6px;">Share this story:</strong>
+      <strong style="color: var(--navy); margin-right: 6px;">Share this news:</strong>
       <a
         href={`https://api.whatsapp.com/send?text=${shareTitle}%20${shareUrl}`}
         target="_blank"

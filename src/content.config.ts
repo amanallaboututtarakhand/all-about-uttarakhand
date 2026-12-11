@@ -9,6 +9,7 @@ const posts = defineCollection({
     category: z.enum(['news', 'blogs', 'pahadi-food']).default('news'),
     description: z.string().default(''),
     image: z.string().optional().default(''),
+    instagramUrl: z.string().optional().default(''),
     featured: z.boolean().optional().default(false),
     tags: z.array(z.string()).optional().default([]),
     originalUrl: z.string().optional().default(''),

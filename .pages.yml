@@ -4,7 +4,7 @@ media:
 
 content:
   - name: posts
-    label: Posts (Blogs, ताजा खबरें & Pahadi Food)
+    label: Posts (ताजा खबरें, Blogs & Pahadi Food)
     type: collection
     path: src/content/posts
     view:
@@ -16,7 +16,7 @@ content:
         order: desc
     fields:
       - name: title
-        label: Post Title (Hindi or English)
+        label: Headline / Title (Hindi or English)
         type: string
         required: true
       - name: date
@@ -31,7 +31,7 @@ content:
         options:
           values:
             - value: news
-              label: ताजा खबरें (News)
+              label: ताजा खबरें (Daily News)
             - value: blogs
               label: Blogs & Stories
             - value: pahadi-food
@@ -39,15 +39,18 @@ content:
         default: news
         required: true
       - name: description
-        label: Short Summary (for Homepage & Google SEO)
+        label: Short Summary (2-3 lines for Homepage & Google SEO)
         type: text
       - name: image
-        label: Featured Cover Image
+        label: Cover Thumbnail Image (Upload photo)
         type: image
+      - name: instagramUrl
+        label: Instagram Post / Reel Link (Optional — auto-embeds inside article)
+        type: string
       - name: featured
-        label: Feature on Homepage?
+        label: Pin as Big Lead Story on Homepage?
         type: boolean
         default: false
       - name: body
-        label: Article Content
+        label: Full News / Article Content (200-300+ words recommended for AdSense)
         type: rich-text
