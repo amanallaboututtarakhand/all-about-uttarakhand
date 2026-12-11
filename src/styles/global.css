@@ -1453,6 +1453,42 @@ a {
   font-size: 0.95rem;
 }
 
+/* Google-style 24-Hour Horizontal Hourly Weather Strip */
+.hourly-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(125, 211, 252, 0.5) transparent;
+}
+
+.hourly-box {
+  min-width: 78px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.hourly-box:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hourly-now {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #7DD3FC;
+}
+
+.hb-time { font-size: 0.76rem; font-weight: 800; color: #BAE6FD; margin-bottom: 4px; }
+.hb-icon { font-size: 1.45rem; margin-bottom: 2px; }
+.hb-temp { font-size: 1.05rem; font-weight: 800; color: #FFFFFF; margin-bottom: 2px; }
+.hb-rain { font-size: 0.72rem; color: #7DD3FC; font-weight: 700; }
+
 .forecast-7-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);

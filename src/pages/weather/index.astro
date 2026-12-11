@@ -168,11 +168,31 @@ import { UTTARAKHAND_CITIES } from '../../data/uttarakhand-weather';
         }
 
         const fRes = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${pick.latitude}&longitude=${pick.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=7`
+          `https://api.open-meteo.com/v1/forecast?latitude=${pick.latitude}&longitude=${pick.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=7`
         );
         const f = await fRes.json();
         const cur = f.current;
         const w = getWmo(cur.weather_code);
+        const nowIso = (cur.time || '').slice(0, 13);
+        let hStart = (f.hourly?.time || []).findIndex((t: string) => t.startsWith(nowIso));
+        if (hStart < 0) hStart = 0;
+        const hourlyHtml = (f.hourly?.time || [])
+          .slice(hStart, hStart + 24)
+          .map((t: string, offset: number) => {
+            const idx = hStart + offset;
+            const hw = getWmo(f.hourly.weather_code[idx]);
+            const hr = Number(t.slice(11, 13));
+            const ampm = hr === 0 ? '12 AM' : hr < 12 ? `${hr} AM` : hr === 12 ? '12 PM' : `${hr - 12} PM`;
+            return `
+              <div class="hourly-box ${offset === 0 ? 'hourly-now' : ''}">
+                <div class="hb-time">${offset === 0 ? 'Now' : ampm}</div>
+                <div class="hb-icon">${hw.icon}</div>
+                <div class="hb-temp">${Math.round(f.hourly.temperature_2m[idx])}°</div>
+                <div class="hb-rain">💧 ${f.hourly.precipitation_probability[idx] ?? 0}%</div>
+              </div>
+            `;
+          })
+          .join('');
         const daysHtml = (f.daily.time || [])
           .map((d: string, idx: number) => {
             const dw = getWmo(f.daily.weather_code[idx]);
@@ -205,6 +225,9 @@ import { UTTARAKHAND_CITIES } from '../../data/uttarakhand-weather';
               <div style="font-size:2.8rem; font-weight:800; line-height:1;">${w.icon} ${Math.round(cur.temperature_2m)}°C</div>
             </div>
           </div>
+          <h3 style="margin: 18px 0 8px; font-size:0.98rem; color:#BAE6FD;">🕒 Next 24 Hours (Hourly Forecast)</h3>
+          <div class="hourly-strip">${hourlyHtml}</div>
+          <h3 style="margin: 18px 0 8px; font-size:0.98rem; color:#BAE6FD;">📅 7-Day Forecast</h3>
           <div class="forecast-7-grid">${daysHtml}</div>
         `;
         section.style.display = 'block';

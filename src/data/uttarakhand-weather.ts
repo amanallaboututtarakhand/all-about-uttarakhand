@@ -11,6 +11,36 @@ export interface WeatherCity {
 
 export const UTTARAKHAND_CITIES: WeatherCity[] = [
   {
+    slug: 'kotdwar',
+    name: 'Kotdwar',
+    district: 'Pauri Garhwal',
+    lat: 29.7464,
+    lon: 78.5232,
+    elevation: '454 m',
+    featuredOnHome: true,
+    blurb: 'Gateway to Garhwal located in Pauri Garhwal district near Siddhbali Temple and Lansdowne foothills.',
+  },
+  {
+    slug: 'lohaghat',
+    name: 'Lohaghat',
+    district: 'Champawat',
+    lat: 29.4055,
+    lon: 80.0910,
+    elevation: '1,745 m',
+    featuredOnHome: true,
+    blurb: 'Serene Kumaon hill town in Champawat district known for Mayawati Ashram, Abbott Mount, and deodar forests.',
+  },
+  {
+    slug: 'chakrata',
+    name: 'Chakrata',
+    district: 'Dehradun',
+    lat: 30.7016,
+    lon: 77.8696,
+    elevation: '2,118 m',
+    featuredOnHome: true,
+    blurb: 'Picturesque Jaunsar-Bawar hill station in Dehradun district famous for Tiger Falls, Deoban, and winter snowfall.',
+  },
+  {
     slug: 'dehradun',
     name: 'Dehradun',
     district: 'Dehradun',
@@ -133,6 +163,7 @@ export const UTTARAKHAND_CITIES: WeatherCity[] = [
     lat: 29.5892,
     lon: 79.6467,
     elevation: '1,642 m',
+    featuredOnHome: true,
     blurb: 'Cultural heart of Kumaon known for its heritage, temples, and Himalayan panoramas.',
   },
   {

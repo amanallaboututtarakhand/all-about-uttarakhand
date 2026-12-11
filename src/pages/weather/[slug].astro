@@ -52,6 +52,11 @@ const nearbyCities = UTTARAKHAND_CITIES.filter((c) => c.slug !== city.slug).slic
 
         <div id="cwTomorrow" class="tomorrow-highlight" style="display:none;"></div>
 
+        <h3 style="margin: 22px 0 10px; font-size:1.05rem; color:#BAE6FD;">🕒 Next 24 Hours — Hourly Weather Forecast</h3>
+        <div class="hourly-strip" id="cwHourly">
+          <div class="hourly-box">Loading hourly forecast...</div>
+        </div>
+
         <h3 style="margin: 22px 0 12px; font-size:1.05rem; color:#BAE6FD;">📅 7-Day Weather Forecast for {city.name}</h3>
         <div class="forecast-7-grid" id="cw7Days">
           <div class="forecast-day-box">Loading 7-day forecast...</div>
@@ -111,7 +116,7 @@ const nearbyCities = UTTARAKHAND_CITIES.filter((c) => c.slug !== city.slug).slic
       const name = panel.dataset.name || '';
       try {
         const res = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=7`
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=7`
         );
         const f = await res.json();
         const cur = f.current;
@@ -121,12 +126,37 @@ const nearbyCities = UTTARAKHAND_CITIES.filter((c) => c.slug !== city.slug).slic
         const condEl = document.getElementById('cwCond');
         const metaEl = document.getElementById('cwMeta');
         const tomEl = document.getElementById('cwTomorrow');
+        const hourlyEl = document.getElementById('cwHourly');
         const daysEl = document.getElementById('cw7Days');
 
         if (tempEl) tempEl.textContent = `${w.icon} ${Math.round(cur.temperature_2m)}°C`;
         if (condEl) condEl.textContent = w.label;
         if (metaEl) {
           metaEl.textContent = `Feels like ${Math.round(cur.apparent_temperature)}°C • Humidity ${cur.relative_humidity_2m}% • Wind ${Math.round(cur.wind_speed_10m)} km/h`;
+        }
+
+        if (hourlyEl && f.hourly?.time) {
+          const nowIso = (cur.time || '').slice(0, 13);
+          let startIdx = f.hourly.time.findIndex((t: string) => t.startsWith(nowIso));
+          if (startIdx < 0) startIdx = 0;
+          const slice = f.hourly.time.slice(startIdx, startIdx + 24);
+          hourlyEl.innerHTML = slice
+            .map((t: string, offset: number) => {
+              const idx = startIdx + offset;
+              const hw = WMO_MAP[f.hourly.weather_code[idx]] || { icon: '⛅', label: 'Cloudy' };
+              const hourNum = Number(t.slice(11, 13));
+              const ampm = hourNum === 0 ? '12 AM' : hourNum < 12 ? `${hourNum} AM` : hourNum === 12 ? '12 PM' : `${hourNum - 12} PM`;
+              const label = offset === 0 ? 'Now' : ampm;
+              return `
+                <div class="hourly-box ${offset === 0 ? 'hourly-now' : ''}">
+                  <div class="hb-time">${label}</div>
+                  <div class="hb-icon">${hw.icon}</div>
+                  <div class="hb-temp">${Math.round(f.hourly.temperature_2m[idx])}°</div>
+                  <div class="hb-rain">💧 ${f.hourly.precipitation_probability[idx] ?? 0}%</div>
+                </div>
+              `;
+            })
+            .join('');
         }
 
         if (tomEl && f.daily?.time?.length >= 2) {
