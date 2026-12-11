@@ -41,9 +41,41 @@ const shareTitle = encodeURIComponent(post.data.title);
 // Clean Instagram permalink if user pasted an Instagram post/reel URL in CMS
 const rawIg = (post.data.instagramUrl || '').trim();
 const cleanIgUrl = rawIg ? rawIg.split('?')[0].replace(/\/$/, '') + '/' : '';
+
+const articleUrl = `https://allaboututtarakhand.com/posts/${post.id}/`;
+const articleImg = post.data.image
+  ? new URL(post.data.image, 'https://allaboututtarakhand.com').toString()
+  : 'https://allaboututtarakhand.com/og-banner.png';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': post.data.category === 'news' ? 'NewsArticle' : 'Article',
+  headline: post.data.title,
+  description: post.data.description || post.data.title,
+  image: [articleImg],
+  datePublished: post.data.date.toISOString(),
+  dateModified: post.data.date.toISOString(),
+  mainEntityOfPage: articleUrl,
+  author: {
+    '@type': 'Organization',
+    name: 'All About Uttarakhand',
+    url: 'https://allaboututtarakhand.com/',
+  },
+  publisher: {
+    '@type': 'NewsMediaOrganization',
+    name: 'All About Uttarakhand',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://allaboututtarakhand.com/all-about-uttarakhand-news-logo.png',
+      width: 1024,
+      height: 1024,
+    },
+  },
+};
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} image={post.data.image || undefined}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <article class="article-wrap">
     <div class="article-header">
       <div class="article-meta">

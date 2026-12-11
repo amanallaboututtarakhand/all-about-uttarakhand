@@ -11,8 +11,46 @@ interface Props {
 const {
   title,
   description = 'All About Uttarakhand — Devbhumi ताजा खबरें, Uttarakhand News, Election Updates, Pahadi Food recipes, Char Dham Yatra & Himalayan stories.',
-  image = 'https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440',
+  image = '/og-banner.png',
 } = Astro.props;
+
+const siteOrigin = Astro.site || new URL('https://allaboututtarakhand.com');
+const resolvedOgImage = new URL(image, siteOrigin).toString();
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'NewsMediaOrganization',
+      '@id': 'https://allaboututtarakhand.com/#organization',
+      name: 'All About Uttarakhand',
+      alternateName: 'All About Uttarakhand News',
+      url: 'https://allaboututtarakhand.com/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://allaboututtarakhand.com/all-about-uttarakhand-news-logo.png',
+        width: 1024,
+        height: 1024,
+      },
+      image: 'https://allaboututtarakhand.com/og-banner.png',
+      sameAs: [
+        'https://www.instagram.com/all_about_uttarakhand_news/',
+        'https://www.instagram.com/all_about_uttarakhand/',
+        'https://www.youtube.com/channel/UCXDdEDYFssrMen7FhIaYb2Q/featured',
+        'https://www.facebook.com/allaboututtarakhand',
+        'https://twitter.com/All_about_Uttar',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://allaboututtarakhand.com/#website',
+      url: 'https://allaboututtarakhand.com/',
+      name: 'All About Uttarakhand',
+      publisher: { '@id': 'https://allaboututtarakhand.com/#organization' },
+      inLanguage: ['hi-IN', 'en-IN'],
+    },
+  ],
+};
 
 const currentPath = Astro.url.pathname;
 const navItems = [
@@ -49,12 +87,22 @@ const fullTitle =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(currentPath, Astro.site)} />
+    <link rel="canonical" href={new URL(currentPath, siteOrigin)} />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0B1C36" />
+    <meta property="og:site_name" content="All About Uttarakhand" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={resolvedOgImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <link rel="alternate" type="application/rss+xml" title="All About Uttarakhand RSS" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -83,10 +131,16 @@ const fullTitle =
     <header class="site-header">
       <div class="container header-inner">
         <a href="/" class="brand">
-          <div class="brand-mark">UK</div>
+          <img
+            src="/header-brand-logo.png"
+            alt="All About Uttarakhand — Uttarakhand Live News & Culture"
+            width="96"
+            height="54"
+            class="brand-logo-img"
+          />
           <div class="brand-text">
             <span class="brand-name">All About Uttarakhand</span>
-            <span class="brand-sub">Devbhumi • News &amp; Culture</span>
+            <span class="brand-sub">देवभूमि • ताजा खबरें &amp; संस्कृति</span>
           </div>
         </a>
 
@@ -159,6 +213,14 @@ const fullTitle =
       <div class="container">
         <div class="footer-grid">
           <div>
+            <img
+              src="/header-brand-logo.png"
+              alt="All About Uttarakhand Official Brand Logo"
+              width="136"
+              height="76"
+              loading="lazy"
+              class="footer-logo-img"
+            />
             <p class="footer-brand">All About Uttarakhand</p>
             <p style="margin:0 0 16px; max-width: 36ch; font-size: 0.92rem;">
               Uttarakhand’s independent digital portal for ताजा खबरें, Char Dham Yatra updates, Pahadi cuisine, travel, and Devbhumi culture.
