@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Uttarakhand Fun Quiz — How Well Do You Know Devbhumi?"
+  description="Take the interactive Uttarakhand Fun Quiz! Test your knowledge of Devbhumi culture, Himalayas, Pahadi food, rivers, and heritage, and challenge your friends on WhatsApp."
+>
+  <section class="page-banner">
+    <div class="container">
+      <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.14); padding:6px 14px; border-radius:999px; font-size:0.78rem; font-weight:700; margin-bottom:12px;">
+        🎯 INTERACTIVE CHALLENGE
+      </div>
+      <h1>How Well Do You Know Uttarakhand? 🏔️</h1>
+      <p>10 genuine, fun questions about Devbhumi — culture, Himalayan peaks, Pahadi food, and heritage. Score 8+ to earn the <strong>True Pahadi Legend</strong> badge!</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 780px;">
+      <div class="quiz-card" id="quizApp">
+        <div class="quiz-top-bar">
+          <span id="quizCounter" class="quiz-pill">Question 1 / 10</span>
+          <span id="quizScoreLive" class="quiz-pill quiz-pill-score">Score: 0</span>
+        </div>
+
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quizProgress" style="width: 10%;"></div>
+        </div>
+
+        <div id="quizBody">
+          <h2 id="quizQuestion" class="quiz-question">Loading quiz...</h2>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizFeedback" class="quiz-feedback" style="display:none;"></div>
+          <div style="margin-top: 22px; display:flex; justify-content:flex-end;">
+            <button id="quizNextBtn" class="btn btn-primary" style="display:none;" type="button">Next Question →</button>
+          </div>
+        </div>
+
+        <div id="quizResult" style="display:none; text-align:center; padding: 16px 0;">
+          <div id="resultEmoji" style="font-size: 3.6rem; margin-bottom: 10px;">🏆</div>
+          <h2 id="resultTitle" style="color: var(--navy); margin: 0 0 8px; font-size: 1.9rem;"></h2>
+          <p id="resultSub" style="color: var(--ink-muted); font-size: 1.05rem; margin: 0 0 22px;"></p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+              Share Score on WhatsApp ↗
+            </a>
+            <button id="quizRestartBtn" class="btn btn-outline" type="button">Play Again ↻</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: 'Which is the official State Flower of Uttarakhand?',
+        options: ['Buransh (Rhododendron)', 'Brahma Kamal', 'Marigold', 'Lotus'],
+        answer: 1,
+        fact: 'Brahma Kamal (Saussurea obvallata) is the State Flower of Uttarakhand, blooming in high Himalayan altitudes around 3,000–4,800 meters (especially in Valley of Flowers and Kedarnath). Buransh is the State Tree!',
+      },
+      {
+        q: 'At which sacred Prayag do the Alaknanda and Bhagirathi rivers meet to form the River Ganga?',
+        options: ['Rudraprayag', 'Karnaprayag', 'Devprayag', 'Vishnuprayag'],
+        answer: 2,
+        fact: 'At Devprayag (Tehri Garhwal), the Bhagirathi and Alaknanda rivers merge and officially take the name Ganga.',
+      },
+      {
+        q: 'Which is the highest mountain peak located entirely within India (and in Uttarakhand)?',
+        options: ['Trishul', 'Nanda Devi', 'Kamet', 'Chaukhamba'],
+        answer: 1,
+        fact: 'Nanda Devi (7,816 m) in Chamoli district is the highest peak located completely within India and is revered as the patron goddess of Uttarakhand.',
+      },
+      {
+        q: 'What is the traditional folk art of Kumaon drawn with white rice paste on red-ochre (geru) floors and walls?',
+        options: ['Madhubani', 'Warli', 'Aipan', 'Phad'],
+        answer: 2,
+        fact: 'Aipan is Uttarakhand’s iconic geometric folk art created during festivals, weddings, and auspicious rituals, and has even received a GI Tag!',
+      },
+      {
+        q: 'Which national park in Uttarakhand is India’s oldest national park (established in 1936)?',
+        options: ['Rajaji National Park', 'Jim Corbett National Park', 'Gangotri National Park', 'Valley of Flowers'],
+        answer: 1,
+        fact: 'Established in 1936 as Hailey National Park, Jim Corbett National Park in Nainital/Pauri is India’s first national park and the birthplace of Project Tiger (1973).',
+      },
+      {
+        q: 'What is the official State Bird of Uttarakhand?',
+        options: ['Himalayan Monal', 'Indian Peacock', 'Snow Partridge', 'Golden Eagle'],
+        answer: 0,
+        fact: 'The colorful Himalayan Monal (Lophophorus impejanus) is the State Bird of Uttarakhand, found in high-altitude Himalayan forests.',
+      },
+      {
+        q: 'Which famous Pahadi sweet from Almora is coated with tiny white sugar balls and loved across Uttarakhand?',
+        options: ['Singori', 'Bal Mithai', 'Arsa', 'Rotana'],
+        answer: 1,
+        fact: 'Bal Mithai — made from roasted khoya and coated with white sugar balls — is Almora’s most iconic sweet, famous since the 19th century!',
+      },
+      {
+        q: 'Which is the highest Shiva temple in the world, located in Rudraprayag district of Uttarakhand?',
+        options: ['Kedarnath', 'Tungnath', 'Madhyamaheshwar', 'Rudranath'],
+        answer: 1,
+        fact: 'Tungnath, situated at around 3,680 meters above sea level near Chopta, is the highest of the Panch Kedar temples and the highest Shiva temple in the world.',
+      },
+      {
+        q: 'On which date was Uttarakhand (originally Uttaranchal) formed as the 27th state of India?',
+        options: ['15 August 2000', '9 November 2000', '1 November 2000', '26 January 2001'],
+        answer: 1,
+        fact: 'Uttarakhand was carved out of Uttar Pradesh on 9 November 2000 (celebrated every year as Uttarakhand Foundation Day / Rajya Sthapna Diwas).',
+      },
+      {
+        q: 'Which massive dam in Uttarakhand is the tallest dam in India?',
+        options: ['Bhakra Dam', 'Tehri Dam', 'Lakhwar Dam', 'Srinagar Dam'],
+        answer: 1,
+        fact: 'Tehri Dam (260.5 meters high) built on the Bhagirathi River in Tehri Garhwal is India’s tallest dam and a major hydroelectric & tourism landmark.',
+      },
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    const counterEl = document.getElementById('quizCounter');
+    const scoreEl = document.getElementById('quizScoreLive');
+    const progressEl = document.getElementById('quizProgress') as HTMLElement | null;
+    const questionEl = document.getElementById('quizQuestion');
+    const optionsEl = document.getElementById('quizOptions');
+    const feedbackEl = document.getElementById('quizFeedback');
+    const nextBtn = document.getElementById('quizNextBtn') as HTMLButtonElement | null;
+    const bodyEl = document.getElementById('quizBody') as HTMLElement | null;
+    const resultEl = document.getElementById('quizResult') as HTMLElement | null;
+    const restartBtn = document.getElementById('quizRestartBtn');
+
+    function renderQuestion() {
+      answered = false;
+      const item = QUESTIONS[current];
+      if (counterEl) counterEl.textContent = `Question ${current + 1} / ${QUESTIONS.length}`;
+      if (scoreEl) scoreEl.textContent = `Score: ${score}`;
+      if (progressEl) progressEl.style.width = `${((current + 1) / QUESTIONS.length) * 100}%`;
+      if (questionEl) questionEl.textContent = item.q;
+      if (feedbackEl) {
+        feedbackEl.style.display = 'none';
+        feedbackEl.innerHTML = '';
+      }
+      if (nextBtn) {
+        nextBtn.style.display = 'none';
+        nextBtn.textContent = current === QUESTIONS.length - 1 ? 'See My Final Score 🏆' : 'Next Question →';
+      }
+      if (optionsEl) {
+        optionsEl.innerHTML = '';
+        item.options.forEach((opt, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'quiz-option-btn';
+          b.innerHTML = `<span class="qo-letter">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+          b.addEventListener('click', () => handleAnswer(idx, b));
+          optionsEl.appendChild(b);
+        });
+      }
+    }
+
+    function handleAnswer(idx: number, clickedBtn: HTMLButtonElement) {
+      if (answered) return;
+      answered = true;
+      const item = QUESTIONS[current];
+      const allBtns = Array.from(optionsEl?.querySelectorAll('button') || []);
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) b.classList.add('correct');
+      });
+
+      const isRight = idx === item.answer;
+      if (isRight) {
+        score++;
+        if (scoreEl) scoreEl.textContent = `Score: ${score}`;
+      } else {
+        clickedBtn.classList.add('wrong');
+      }
+
+      if (feedbackEl) {
+        feedbackEl.style.display = 'block';
+        feedbackEl.className = `quiz-feedback ${isRight ? 'fb-right' : 'fb-wrong'}`;
+        feedbackEl.innerHTML = `<strong>${isRight ? '✅ Sahi Jawaab!' : '❌ Galat Jawaab!'}</strong> ${item.fact}`;
+      }
+      if (nextBtn) nextBtn.style.display = 'inline-flex';
+    }
+
+    function showResult() {
+      if (bodyEl) bodyEl.style.display = 'none';
+      if (resultEl) resultEl.style.display = 'block';
+      const emoji = document.getElementById('resultEmoji');
+      const title = document.getElementById('resultTitle');
+      const sub = document.getElementById('resultSub');
+      const wa = document.getElementById('whatsappShareBtn') as HTMLAnchorElement | null;
+
+      let badge = 'Devbhumi Learner 🌱';
+      let icon = '🏔️';
+      if (score >= 9) {
+        badge = 'True Pahadi Legend! 👑';
+        icon = '🏆';
+      } else if (score >= 7) {
+        badge = 'Uttarakhand Expert! 🏔️';
+        icon = '🌟';
+      } else if (score >= 5) {
+        badge = 'Devbhumi Explorer! ✨';
+        icon = '⛰️';
+      }
+
+      if (emoji) emoji.textContent = icon;
+      if (title) title.textContent = `${score} / ${QUESTIONS.length} — ${badge}`;
+      if (sub) {
+        sub.textContent =
+          score >= 7
+            ? 'Zabardast! Aapko Devbhumi Uttarakhand ki kamaal ki jaankari hai. Doston ko challenge karo!'
+            : 'Badhiya koshish! Dobara khelo ya doston ko challenge karke dekho kaun zyada score karta hai!';
+      }
+      if (wa) {
+        const msg = encodeURIComponent(
+          `Maine All About Uttarakhand Fun Quiz mein ${score}/${QUESTIONS.length} score kiya (${badge})! 🏔️ Tum kitna score kar sakte ho? Try karo: https://allaboututtarakhand.com/quiz/`
+        );
+        wa.href = `https://api.whatsapp.com/send?text=${msg}`;
+      }
+    }
+
+    nextBtn?.addEventListener('click', () => {
+      current++;
+      if (current < QUESTIONS.length) renderQuestion();
+      else showResult();
+    });
+
+    restartBtn?.addEventListener('click', () => {
+      current = 0;
+      score = 0;
+      if (bodyEl) bodyEl.style.display = 'block';
+      if (resultEl) resultEl.style.display = 'none';
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</BaseLayout>

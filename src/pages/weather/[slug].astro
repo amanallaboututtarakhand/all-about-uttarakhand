@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UTTARAKHAND_CITIES } from '../../data/uttarakhand-weather';
+
+export function getStaticPaths() {
+  return UTTARAKHAND_CITIES.map((city) => ({
+    params: { slug: city.slug },
+    props: { city },
+  }));
+}
+
+const { city } = Astro.props;
+const nearbyCities = UTTARAKHAND_CITIES.filter((c) => c.slug !== city.slug).slice(0, 8);
+---
+
+<BaseLayout
+  title={`${city.name} Weather Today & Tomorrow — Live 7-Day Forecast`}
+  description={`Check live ${city.name} (${city.district}, Uttarakhand) weather today, tomorrow temperature, snowfall & rain prediction, humidity, wind speed, and 7-day forecast on All About Uttarakhand.`}
+>
+  <section class="page-banner">
+    <div class="container">
+      <div style="margin-bottom:10px;">
+        <a href="/weather/" style="color:#BAE6FD; font-weight:700; font-size:0.9rem;">← All Uttarakhand Cities Weather</a>
+      </div>
+      <h1>{city.name} Weather Today &amp; Tomorrow</h1>
+      <p>{city.blurb} ({city.district} District • Elevation: {city.elevation})</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div
+        class="weather-hero-panel"
+        id="cityWeatherPanel"
+        data-lat={city.lat}
+        data-lon={city.lon}
+        data-name={city.name}
+      >
+        <div class="whp-top">
+          <div>
+            <div style="font-size:0.78rem; font-weight:800; color:#7DD3FC; text-transform:uppercase; letter-spacing:0.08em;">
+              Live Current Weather
+            </div>
+            <h2 style="margin:6px 0 4px; font-size:1.75rem;">{city.name}, Uttarakhand</h2>
+            <div id="cwMeta" style="font-size:0.95rem; opacity:0.88;">Loading real-time temperature, humidity &amp; wind...</div>
+          </div>
+          <div style="text-align:right;">
+            <div id="cwTemp" style="font-size:3rem; font-weight:800; line-height:1;">⛅ --°C</div>
+            <div id="cwCond" style="font-size:0.95rem; color:#BAE6FD; font-weight:700; margin-top:4px;">Fetching live data...</div>
+          </div>
+        </div>
+
+        <div id="cwTomorrow" class="tomorrow-highlight" style="display:none;"></div>
+
+        <h3 style="margin: 22px 0 12px; font-size:1.05rem; color:#BAE6FD;">📅 7-Day Weather Forecast for {city.name}</h3>
+        <div class="forecast-7-grid" id="cw7Days">
+          <div class="forecast-day-box">Loading 7-day forecast...</div>
+        </div>
+      </div>
+
+      <!-- SEO Informative Weather Guide -->
+      <div class="article-prose" style="margin-top: 28px;">
+        <h2>{city.name} Weather Guide (Today, Tomorrow &amp; Travel Tips)</h2>
+        <p>
+          Planning a visit or checking local conditions in <strong>{city.name}</strong> ({city.district}, Uttarakhand)? Located at an elevation of <strong>{city.elevation}</strong>, {city.name} experiences crisp Himalayan air, cool evenings, and seasonal rain or winter chill depending on western disturbances across Uttarakhand.
+        </p>
+        <p>
+          Our live forecast above updates automatically using meteorological data so you can check <strong>{city.name} today’s weather</strong>, <strong>{city.name} tomorrow’s temperature</strong>, rain/snowfall probability, and the full <strong>7-day weather prediction</strong> before travelling.
+        </p>
+      </div>
+
+      <!-- Other Uttarakhand Cities -->
+      <div style="margin-top: 36px;">
+        <h3 style="color: var(--navy); margin-bottom: 14px;">Check Other Uttarakhand Locations</h3>
+        <div class="quick-tags">
+          {nearbyCities.map((c) => (
+            <a href={`/weather/${c.slug}/`} class="quick-tag">{c.name} Weather →</a>
+          ))}
+          <a href="/weather/" class="quick-tag" style="background:#1E3A8A; color:#fff; border-color:#1E3A8A;">Search Any Village / Town →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const WMO_MAP: Record<number, { icon: string; label: string }> = {
+      0: { icon: '☀️', label: 'Clear Sky' },
+      1: { icon: '🌤️', label: 'Mainly Clear' },
+      2: { icon: '⛅', label: 'Partly Cloudy' },
+      3: { icon: '☁️', label: 'Overcast' },
+      45: { icon: '🌫️', label: 'Foggy' },
+      48: { icon: '🌫️', label: 'Rime Fog' },
+      51: { icon: '🌦️', label: 'Light Drizzle' },
+      53: { icon: '🌦️', label: 'Drizzle' },
+      61: { icon: '🌧️', label: 'Light Rain' },
+      63: { icon: '🌧️', label: 'Moderate Rain' },
+      65: { icon: '🌧️', label: 'Heavy Rain' },
+      71: { icon: '❄️', label: 'Light Snowfall' },
+      73: { icon: '❄️', label: 'Snowfall' },
+      75: { icon: '🌨️', label: 'Heavy Snowfall' },
+      80: { icon: '🌦️', label: 'Rain Showers' },
+      85: { icon: '🌨️', label: 'Snow Showers' },
+      95: { icon: '⛈️', label: 'Thunderstorm' },
+    };
+
+    async function loadCityWeather() {
+      const panel = document.getElementById('cityWeatherPanel');
+      if (!panel) return;
+      const lat = panel.dataset.lat;
+      const lon = panel.dataset.lon;
+      const name = panel.dataset.name || '';
+      try {
+        const res = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=7`
+        );
+        const f = await res.json();
+        const cur = f.current;
+        const w = WMO_MAP[cur.weather_code] || { icon: '⛅', label: 'Partly Cloudy' };
+
+        const tempEl = document.getElementById('cwTemp');
+        const condEl = document.getElementById('cwCond');
+        const metaEl = document.getElementById('cwMeta');
+        const tomEl = document.getElementById('cwTomorrow');
+        const daysEl = document.getElementById('cw7Days');
+
+        if (tempEl) tempEl.textContent = `${w.icon} ${Math.round(cur.temperature_2m)}°C`;
+        if (condEl) condEl.textContent = w.label;
+        if (metaEl) {
+          metaEl.textContent = `Feels like ${Math.round(cur.apparent_temperature)}°C • Humidity ${cur.relative_humidity_2m}% • Wind ${Math.round(cur.wind_speed_10m)} km/h`;
+        }
+
+        if (tomEl && f.daily?.time?.length >= 2) {
+          const tw = WMO_MAP[f.daily.weather_code[1]] || { icon: '⛅', label: 'Partly Cloudy' };
+          tomEl.style.display = 'block';
+          tomEl.innerHTML = `<strong>Tomorrow in ${name}:</strong> ${tw.icon} ${tw.label} • High <strong>${Math.round(f.daily.temperature_2m_max[1])}°C</strong> / Low <strong>${Math.round(f.daily.temperature_2m_min[1])}°C</strong> • Rain/Snow chance: <strong>${f.daily.precipitation_probability_max[1] ?? 0}%</strong>`;
+        }
+
+        if (daysEl && f.daily?.time) {
+          daysEl.innerHTML = f.daily.time
+            .map((d: string, idx: number) => {
+              const dw = WMO_MAP[f.daily.weather_code[idx]] || { icon: '⛅', label: 'Cloudy' };
+              const label =
+                idx === 0
+                  ? 'Today'
+                  : idx === 1
+                    ? 'Tomorrow'
+                    : new Date(d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+              return `
+                <div class="forecast-day-box">
+                  <div class="fd-day">${label}</div>
+                  <div class="fd-icon">${dw.icon}</div>
+                  <div class="fd-cond">${dw.label}</div>
+                  <div class="fd-temps"><strong>${Math.round(f.daily.temperature_2m_max[idx])}°</strong> / ${Math.round(f.daily.temperature_2m_min[idx])}°</div>
+                  <div class="fd-rain">💧 ${f.daily.precipitation_probability_max[idx] ?? 0}%</div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      } catch (e) {
+        console.warn('City weather fetch error:', e);
+      }
+    }
+
+    loadCityWeather();
+  </script>
+</BaseLayout>

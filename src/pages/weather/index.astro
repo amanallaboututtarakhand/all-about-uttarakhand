@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UTTARAKHAND_CITIES } from '../../data/uttarakhand-weather';
+---
+
+<BaseLayout
+  title="Uttarakhand Live Weather & 7-Day Forecast — All Cities, Towns & Villages"
+  description="Check live Uttarakhand weather today, tomorrow, and 7-day forecast for Dehradun, Rajpur Road, Nainital, Mussoorie, Lansdowne, Kedarnath, Haridwar, Rishikesh, Haldwani, and every town & village."
+>
+  <section class="page-banner">
+    <div class="container">
+      <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.14); padding:6px 14px; border-radius:999px; font-size:0.78rem; font-weight:700; margin-bottom:12px;">
+        <span class="live-dot" style="background:#38BDF8;"></span> LIVE METEOROLOGICAL FORECAST
+      </div>
+      <h1>Uttarakhand Weather &amp; 7-Day Forecast 🌦️</h1>
+      <p>
+        Search any city, town, road, or village in Uttarakhand (e.g., <strong>Rajpur Road Dehradun</strong>, <strong>Lansdowne</strong>, <strong>Chopta</strong>, <strong>Bhimtal</strong>) for live today, tomorrow &amp; 7-day weather predictions.
+      </p>
+
+      <!-- Live Universal Town/Village Search -->
+      <div class="weather-search-wrap">
+        <input
+          type="search"
+          id="ukLocationSearch"
+          class="weather-search-input"
+          placeholder="Search any Uttarakhand town, village, or road (e.g. Lansdowne, Rajpur Road, Mukteshwar)..."
+          autocomplete="off"
+        />
+        <button id="ukLocationBtn" class="btn btn-primary" type="button">Check Live Weather →</button>
+      </div>
+      <div id="searchStatus" style="margin-top:10px; font-size:0.88rem; color:#BAE6FD;"></div>
+    </div>
+  </section>
+
+  <!-- Dynamic Search Result Box -->
+  <section class="section" id="customWeatherSection" style="display:none; padding-bottom: 10px;">
+    <div class="container">
+      <div class="weather-hero-panel" id="customWeatherPanel"></div>
+    </div>
+  </section>
+
+  <!-- All 28 Uttarakhand Cities & Towns Live Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">All 13 Districts &amp; Major Hill Stations</div>
+          <h2 class="section-title">Uttarakhand Mukhya Shehar — Live Mausam</h2>
+        </div>
+        <span style="font-size:0.84rem; color:var(--ink-muted); font-weight:600;">Click any city for Today, Tomorrow &amp; 7-Day Forecast →</span>
+      </div>
+
+      <div class="weather-city-grid" id="weatherCityGrid">
+        {UTTARAKHAND_CITIES.map((city) => (
+          <a
+            href={`/weather/${city.slug}/`}
+            class="weather-city-card reveal"
+            data-lat={city.lat}
+            data-lon={city.lon}
+          >
+            <div class="wc-top">
+              <div>
+                <h3 class="wc-name">{city.name}</h3>
+                <div class="wc-meta">{city.district} • {city.elevation}</div>
+              </div>
+              <div class="wc-icon" data-role="icon">⛅</div>
+            </div>
+            <div class="wc-temp-row">
+              <span class="wc-temp" data-role="temp">--°C</span>
+              <span class="wc-cond" data-role="cond">Loading live...</span>
+            </div>
+            <div class="wc-footer">
+              <span data-role="minmax">Today &amp; Tomorrow Forecast</span>
+              <span style="color:#1D4ED8; font-weight:800;">7-Day →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const WMO_MAP: Record<number, { icon: string; label: string }> = {
+      0: { icon: '☀️', label: 'Clear Sky' },
+      1: { icon: '🌤️', label: 'Mainly Clear' },
+      2: { icon: '⛅', label: 'Partly Cloudy' },
+      3: { icon: '☁️', label: 'Overcast' },
+      45: { icon: '🌫️', label: 'Foggy' },
+      48: { icon: '🌫️', label: 'Rime Fog' },
+      51: { icon: '🌦️', label: 'Light Drizzle' },
+      53: { icon: '🌦️', label: 'Drizzle' },
+      55: { icon: '🌧️', label: 'Heavy Drizzle' },
+      61: { icon: '🌧️', label: 'Light Rain' },
+      63: { icon: '🌧️', label: 'Moderate Rain' },
+      65: { icon: '🌧️', label: 'Heavy Rain' },
+      71: { icon: '❄️', label: 'Light Snowfall' },
+      73: { icon: '❄️', label: 'Snowfall' },
+      75: { icon: '🌨️', label: 'Heavy Snowfall' },
+      77: { icon: '❄️', label: 'Snow Grains' },
+      80: { icon: '🌦️', label: 'Rain Showers' },
+      81: { icon: '🌧️', label: 'Heavy Showers' },
+      85: { icon: '🌨️', label: 'Snow Showers' },
+      95: { icon: '⛈️', label: 'Thunderstorm' },
+    };
+
+    function getWmo(code: number) {
+      return WMO_MAP[code] || { icon: '⛅', label: 'Cloudy' };
+    }
+
+    // Batch fetch live weather for all 28 Uttarakhand cities in ONE ultra-fast Open-Meteo call
+    async function loadAllCities() {
+      const cards = Array.from(document.querySelectorAll('#weatherCityGrid .weather-city-card')) as HTMLElement[];
+      if (!cards.length) return;
+      const lats = cards.map((c) => c.dataset.lat).join(',');
+      const lons = cards.map((c) => c.dataset.lon).join(',');
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FKolkata&forecast_days=2`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : [data];
+        cards.forEach((card, i) => {
+          const item = list[i];
+          if (!item?.current) return;
+          const w = getWmo(item.current.weather_code);
+          const tempEl = card.querySelector('[data-role="temp"]');
+          const iconEl = card.querySelector('[data-role="icon"]');
+          const condEl = card.querySelector('[data-role="cond"]');
+          const mmEl = card.querySelector('[data-role="minmax"]');
+          if (tempEl) tempEl.textContent = `${Math.round(item.current.temperature_2m)}°C`;
+          if (iconEl) iconEl.textContent = w.icon;
+          if (condEl) condEl.textContent = w.label;
+          if (mmEl && item.daily) {
+            const hi = Math.round(item.daily.temperature_2m_max[0]);
+            const lo = Math.round(item.daily.temperature_2m_min[0]);
+            mmEl.textContent = `H: ${hi}° / L: ${lo}°`;
+          }
+        });
+      } catch (e) {
+        console.warn('Weather load error:', e);
+      }
+    }
+
+    // Live Search for ANY Uttarakhand village / town / road
+    const input = document.getElementById('ukLocationSearch') as HTMLInputElement | null;
+    const btn = document.getElementById('ukLocationBtn');
+    const status = document.getElementById('searchStatus');
+    const section = document.getElementById('customWeatherSection');
+    const panel = document.getElementById('customWeatherPanel');
+
+    async function searchLocation() {
+      const q = (input?.value || '').trim();
+      if (!q || !status || !section || !panel) return;
+      status.textContent = `Searching live weather for "${q}"...`;
+      try {
+        const geoRes = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=en&format=json`
+        );
+        const geo = await geoRes.json();
+        const results = geo?.results || [];
+        const pick =
+          results.find((r: any) => (r.admin1 || '').toLowerCase().includes('uttarakhand')) ||
+          results.find((r: any) => r.country_code === 'IN') ||
+          results[0];
+
+        if (!pick) {
+          status.textContent = `Location "${q}" not found. Try a nearby town name (e.g., Dehradun, Lansdowne, Nainital, Almora).`;
+          return;
+        }
+
+        const fRes = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${pick.latitude}&longitude=${pick.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=7`
+        );
+        const f = await fRes.json();
+        const cur = f.current;
+        const w = getWmo(cur.weather_code);
+        const daysHtml = (f.daily.time || [])
+          .map((d: string, idx: number) => {
+            const dw = getWmo(f.daily.weather_code[idx]);
+            const label =
+              idx === 0
+                ? 'Today'
+                : idx === 1
+                  ? 'Tomorrow'
+                  : new Date(d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+            return `
+              <div class="forecast-day-box">
+                <div class="fd-day">${label}</div>
+                <div class="fd-icon">${dw.icon}</div>
+                <div class="fd-cond">${dw.label}</div>
+                <div class="fd-temps"><strong>${Math.round(f.daily.temperature_2m_max[idx])}°</strong> / ${Math.round(f.daily.temperature_2m_min[idx])}°</div>
+                <div class="fd-rain">💧 ${f.daily.precipitation_probability_max[idx] ?? 0}%</div>
+              </div>
+            `;
+          })
+          .join('');
+
+        panel.innerHTML = `
+          <div class="whp-top">
+            <div>
+              <div style="font-size:0.78rem; font-weight:800; color:#7DD3FC; text-transform:uppercase; letter-spacing:0.08em;">Live Weather Forecast</div>
+              <h2 style="margin:4px 0 4px; font-size:1.7rem;">${pick.name}${pick.admin1 ? ', ' + pick.admin1 : ''}</h2>
+              <div style="font-size:0.9rem; opacity:0.86;">${w.label} • Feels like ${Math.round(cur.apparent_temperature)}°C • Humidity ${cur.relative_humidity_2m}% • Wind ${Math.round(cur.wind_speed_10m)} km/h</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:2.8rem; font-weight:800; line-height:1;">${w.icon} ${Math.round(cur.temperature_2m)}°C</div>
+            </div>
+          </div>
+          <div class="forecast-7-grid">${daysHtml}</div>
+        `;
+        section.style.display = 'block';
+        status.textContent = `Showing live 7-day forecast for ${pick.name}.`;
+        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (err) {
+        status.textContent = 'Could not fetch live weather right now. Please try again.';
+      }
+    }
+
+    btn?.addEventListener('click', searchLocation);
+    input?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') searchLocation();
+    });
+
+    loadAllCities();
+  </script>
+</BaseLayout>

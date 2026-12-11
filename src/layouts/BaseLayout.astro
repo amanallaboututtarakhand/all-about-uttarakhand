@@ -10,54 +10,18 @@ interface Props {
 
 const {
   title,
-  description = 'All About Uttarakhand — Devbhumi ताजा खबरें, Uttarakhand News, Election Updates, Pahadi Food recipes, Char Dham Yatra & Himalayan stories.',
-  image = '/og-banner.png',
+  description = 'All About Uttarakhand — Uttarakhand’s Own Voice for Top Headlines, Live Weather Forecasts, Culture, Pahadi Food & Devbhumi Stories.',
+  image = 'https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440',
 } = Astro.props;
-
-const siteOrigin = Astro.site || new URL('https://allaboututtarakhand.com');
-const resolvedOgImage = new URL(image, siteOrigin).toString();
-
-const orgSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'NewsMediaOrganization',
-      '@id': 'https://allaboututtarakhand.com/#organization',
-      name: 'All About Uttarakhand',
-      alternateName: 'All About Uttarakhand News',
-      url: 'https://allaboututtarakhand.com/',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://allaboututtarakhand.com/all-about-uttarakhand-news-logo.png',
-        width: 1024,
-        height: 1024,
-      },
-      image: 'https://allaboututtarakhand.com/og-banner.png',
-      sameAs: [
-        'https://www.instagram.com/all_about_uttarakhand_news/',
-        'https://www.instagram.com/all_about_uttarakhand/',
-        'https://www.youtube.com/channel/UCXDdEDYFssrMen7FhIaYb2Q/featured',
-        'https://www.facebook.com/allaboututtarakhand',
-        'https://twitter.com/All_about_Uttar',
-      ],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://allaboututtarakhand.com/#website',
-      url: 'https://allaboututtarakhand.com/',
-      name: 'All About Uttarakhand',
-      publisher: { '@id': 'https://allaboututtarakhand.com/#organization' },
-      inLanguage: ['hi-IN', 'en-IN'],
-    },
-  ],
-};
 
 const currentPath = Astro.url.pathname;
 const navItems = [
   { label: 'Home', href: '/' },
-  { label: 'ताजा खबरें', href: '/news/' },
+  { label: 'Top Headlines', href: '/news/' },
   { label: 'Blogs', href: '/blogs/' },
   { label: 'Pahadi Food', href: '/pahadi-food/' },
+  { label: 'Weather', href: '/weather/' },
+  { label: 'Fun Quiz', href: '/quiz/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];
@@ -76,7 +40,7 @@ const todayStr = new Date().toLocaleDateString('en-IN', {
 
 const fullTitle =
   title === 'Home'
-    ? 'All About Uttarakhand — ताजा खबरें, Uttarakhand News, Culture & Pahadi Food'
+    ? 'All About Uttarakhand — Uttarakhand’s Own Voice for News, Weather, Culture & Food'
     : `${title} | All About Uttarakhand`;
 ---
 
@@ -87,36 +51,29 @@ const fullTitle =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(currentPath, siteOrigin)} />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0B1C36" />
-    <meta property="og:site_name" content="All About Uttarakhand" />
+    <link rel="canonical" href={new URL(currentPath, Astro.site)} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={resolvedOgImage} />
-    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <link rel="alternate" type="application/rss+xml" title="All About Uttarakhand RSS" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
+    <!-- Smooth Top Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <div class="top-strip">
       <div class="container top-strip-inner">
         <div class="top-strip-left">
           <span class="top-date">🏔️ {todayStr}</span>
-          <span>Uttarakhand’s Digital News, Culture &amp; Pahadi Food Portal</span>
+          <span class="top-tagline">Uttarakhand’s Own Voice — News, Culture &amp; Food</span>
         </div>
         <div class="top-strip-socials">
           <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener">IG News</a>
@@ -131,16 +88,10 @@ const fullTitle =
     <header class="site-header">
       <div class="container header-inner">
         <a href="/" class="brand">
-          <img
-            src="/header-brand-logo.png"
-            alt="All About Uttarakhand — Uttarakhand Live News & Culture"
-            width="96"
-            height="54"
-            class="brand-logo-img"
-          />
+          <div class="brand-mark">UK</div>
           <div class="brand-text">
             <span class="brand-name">All About Uttarakhand</span>
-            <span class="brand-sub">देवभूमि • ताजा खबरें &amp; संस्कृति</span>
+            <span class="brand-sub">Devbhumi • News &amp; Culture</span>
           </div>
         </a>
 
@@ -158,8 +109,14 @@ const fullTitle =
             target="_blank"
             rel="noopener"
             class="nav-ig-btn"
+            aria-label="Follow All About Uttarakhand News on Instagram"
           >
-            IG News ↗
+            <svg class="ig-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>IG News</span>
           </a>
         </nav>
 
@@ -181,17 +138,22 @@ const fullTitle =
             {item.label}
           </a>
         ))}
-        <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener" style="color: #0284C7;">
-          Follow @all_about_uttarakhand_news ↗
+        <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener" class="nav-ig-btn" style="justify-content:center; margin-top:6px;">
+          <svg class="ig-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Follow @all_about_uttarakhand_news</span>
         </a>
       </div>
     </header>
 
-    <!-- Breaking / Latest News Ticker -->
-    <div class="ticker-bar" aria-label="Latest News Ticker">
+    <!-- Breaking / Top Headlines Ticker -->
+    <div class="ticker-bar" aria-label="Top Headlines Ticker">
       <div class="container ticker-inner">
         <span class="ticker-label">
-          <span class="live-dot"></span> ताजा खबरें
+          <span class="live-dot"></span> Top Headlines
         </span>
         <div class="ticker-track-wrap">
           <div class="ticker-track">
@@ -213,27 +175,20 @@ const fullTitle =
       <div class="container">
         <div class="footer-grid">
           <div>
-            <img
-              src="/header-brand-logo.png"
-              alt="All About Uttarakhand Official Brand Logo"
-              width="136"
-              height="76"
-              loading="lazy"
-              class="footer-logo-img"
-            />
             <p class="footer-brand">All About Uttarakhand</p>
             <p style="margin:0 0 16px; max-width: 36ch; font-size: 0.92rem;">
-              Uttarakhand’s independent digital portal for ताजा खबरें, Char Dham Yatra updates, Pahadi cuisine, travel, and Devbhumi culture.
+              Uttarakhand’s Own Voice — bringing you daily Top Headlines, live district &amp; hill-station weather forecasts, Pahadi food, quizzes, and Devbhumi culture.
             </p>
           </div>
           <div>
-            <h4 class="footer-heading">Sections</h4>
+            <h4 class="footer-heading">Explore</h4>
             <ul class="footer-links">
               <li><a href="/">Home</a></li>
-              <li><a href="/news/">ताजा खबरें (News)</a></li>
+              <li><a href="/news/">Top Headlines</a></li>
               <li><a href="/blogs/">Blogs &amp; Stories</a></li>
               <li><a href="/pahadi-food/">Pahadi Food</a></li>
-              <li><a href="/rss.xml">RSS Feed</a></li>
+              <li><a href="/weather/">Uttarakhand Weather</a></li>
+              <li><a href="/quiz/">Uttarakhand Fun Quiz</a></li>
             </ul>
           </div>
           <div>
@@ -254,17 +209,19 @@ const fullTitle =
               <li><a href="/privacy-policy/">Privacy Policy</a></li>
               <li><a href="/disclaimer/">Disclaimer</a></li>
               <li><a href="/terms/">Terms &amp; Conditions</a></li>
+              <li><a href="/rss.xml">RSS Feed</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
           <span>© {new Date().getFullYear()} All About Uttarakhand (allaboututtarakhand.com). All rights reserved.</span>
-          <span>Devbhumi Uttarakhand 🏔️</span>
+          <span>Uttarakhand’s Own Voice 🏔️</span>
         </div>
       </div>
     </footer>
 
     <script>
+      // Mobile menu toggle
       const btn = document.getElementById('mobileMenuBtn');
       const drawer = document.getElementById('mobileDrawer');
       if (btn && drawer) {
@@ -272,6 +229,39 @@ const fullTitle =
           const isOpen = drawer.classList.toggle('open');
           btn.setAttribute('aria-expanded', String(isOpen));
         });
+      }
+
+      // Smooth top reading progress bar
+      const prog = document.getElementById('scrollProgress');
+      if (prog) {
+        window.addEventListener(
+          'scroll',
+          () => {
+            const h = document.documentElement;
+            const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+            prog.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+          },
+          { passive: true }
+        );
+      }
+
+      // Smooth scroll-reveal animation
+      const reveals = document.querySelectorAll('.reveal');
+      if (reveals.length && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
       }
     </script>
   </body>

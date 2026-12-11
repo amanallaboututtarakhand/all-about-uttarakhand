@@ -2,27 +2,33 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import { UTTARAKHAND_CITIES } from '../data/uttarakhand-weather';
 
 const allPosts = (await getCollection('posts')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-// Pick featured lead story if pinned, otherwise the latest post with an image
+// 1. Big Lead Story (pinned or latest with image)
 const leadPost =
   allPosts.find((p) => p.data.featured) ||
   allPosts.find((p) => p.data.image && p.data.category === 'news') ||
   allPosts[0];
 
-const topStack = allPosts.filter((p) => p.id !== leadPost.id).slice(0, 4);
-const usedHeroIds = new Set([leadPost.id, ...topStack.map((p) => p.id)]);
+// 2. Top 4 Headlines Stack (strictly excluding leadPost)
+const topStack = allPosts
+  .filter((p) => p.id !== leadPost.id && p.data.category === 'news')
+  .slice(0, 4);
 
-const latestNews = allPosts
-  .filter((p) => p.data.category === 'news' && !usedHeroIds.has(p.id))
+const usedIds = new Set([leadPost.id, ...topStack.map((p) => p.id)]);
+
+// 3. More Uttarakhand News Feed (strictly excluding ALL hero posts — ZERO duplicates!)
+const moreNews = allPosts
+  .filter((p) => p.data.category === 'news' && !usedIds.has(p.id))
   .slice(0, 6);
 
-const trendingSidebar = allPosts.slice(0, 5);
 const pahadiFood = allPosts.filter((p) => p.data.category === 'pahadi-food').slice(0, 4);
 const featuredBlogs = allPosts.filter((p) => p.data.category === 'blogs').slice(0, 6);
+const homeWeatherCities = UTTARAKHAND_CITIES.filter((c) => c.featuredOnHome);
 
 const formatDate = (d: Date) =>
   d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -46,7 +52,7 @@ const formatDate = (d: Date) =>
           <div class="lead-story-overlay"></div>
           <div class="lead-story-content">
             <div class="lead-badges">
-              <span class="lead-pill">🔥 Top Story • ताजा खबरें</span>
+              <span class="lead-pill">🔥 Top Story</span>
               <span class="lead-date">{formatDate(leadPost.data.date)}</span>
             </div>
             <h1 class="lead-title">{leadPost.data.title}</h1>
@@ -87,93 +93,140 @@ const formatDate = (d: Date) =>
     </div>
   </section>
 
-  <!-- Main 2-Column News Feed + Sticky Sidebar -->
-  <section class="section" style="padding-top: 10px;">
+  <!-- Live Uttarakhand Mukhya Shehar Weather Strip -->
+  <section class="home-weather-band reveal">
+    <div class="container">
+      <div class="hw-card">
+        <div class="hw-header">
+          <div>
+            <div class="section-kicker" style="color:#7DD3FC;">Live Mausam Update</div>
+            <h2 style="margin:0; font-size:1.25rem; color:#FFFFFF; font-weight:800;">
+              🌦️ उत्तराखंड के मुख्य शहरों का ताज़ा मौसम
+            </h2>
+          </div>
+          <a href="/weather/" class="btn" style="background:#FFFFFF; color:#071936; padding:8px 16px; font-size:0.84rem;">
+            7-Day Forecast &amp; Village Search →
+          </a>
+        </div>
+
+        <div class="hw-strip" id="homeWeatherStrip">
+          {homeWeatherCities.map((city) => (
+            <a
+              href={`/weather/${city.slug}/`}
+              class="hw-pill"
+              data-lat={city.lat}
+              data-lon={city.lon}
+            >
+              <span class="hw-icon" data-role="icon">⛅</span>
+              <div>
+                <div class="hw-city">{city.name}</div>
+                <div class="hw-val" data-role="temp">--°C</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 2-Column News Feed + Sticky Sidebar (ZERO Duplicates!) -->
+  <section class="section" style="padding-top: 24px;">
     <div class="container">
       <div class="portal-layout">
-        <!-- Left: Latest News Feed -->
+        <!-- Left: More Uttarakhand News -->
         <div>
           <div class="section-header">
             <div>
               <div class="section-kicker">Uttarakhand Updates</div>
-              <h2 class="section-title">ताजा खबरें • Latest News</h2>
+              <h2 class="section-title">More From Uttarakhand</h2>
             </div>
-            <a href="/news/" class="section-link">View all news →</a>
+            <a href="/news/" class="section-link">View all headlines →</a>
           </div>
 
           <div class="posts-grid posts-grid-2">
-            {latestNews.map((post) => (
-              <PostCard
-                slug={post.id}
-                title={post.data.title}
-                date={post.data.date}
-                category={post.data.category}
-                description={post.data.description}
-                image={post.data.image}
-              />
+            {moreNews.map((post) => (
+              <div class="reveal">
+                <PostCard
+                  slug={post.id}
+                  title={post.data.title}
+                  date={post.data.date}
+                  category={post.data.category}
+                  description={post.data.description}
+                  image={post.data.image}
+                />
+              </div>
             ))}
           </div>
         </div>
 
-        <!-- Right: Sticky News Sidebar -->
+        <!-- Right: Sticky Sidebar with Live Instagram Feed + Fun Quiz Card -->
         <aside class="sidebar">
-          <!-- Instagram News Spotlight -->
-          <div class="sidebar-card sidebar-ig-card">
-            <div style="font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #BAE6FD; margin-bottom: 6px;">
-              Official News Feed
+          <!-- Live Instagram Feed Widget (@all_about_uttarakhand_news) -->
+          <div class="sidebar-card sidebar-ig-feed">
+            <div class="ig-feed-head">
+              <span class="ig-mini-badge">
+                <svg class="ig-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </span>
+              <div>
+                <div style="font-size:0.72rem; font-weight:800; color:#1D4ED8; text-transform:uppercase; letter-spacing:0.06em;">Live Instagram Feed</div>
+                <div style="font-weight:800; font-size:0.95rem; color:var(--navy);">@all_about_uttarakhand_news</div>
+              </div>
             </div>
-            <h3>@all_about_uttarakhand_news</h3>
-            <p>
-              Daily Uttarakhand breaking news, reels, election updates, and Devbhumi headlines straight on Instagram.
-            </p>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
+
+            <div class="ig-live-embed-wrap">
+              <blockquote
+                class="instagram-media"
+                data-instgrm-permalink="https://www.instagram.com/all_about_uttarakhand_news/"
+                data-instgrm-version="14"
+                style="width:100%; min-width:260px; margin:0 auto;"
+              >
+                <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener">
+                  View @all_about_uttarakhand_news on Instagram
+                </a>
+              </blockquote>
+              <script async src="https://www.instagram.com/embed.js"></script>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
               <a
                 href="https://www.instagram.com/all_about_uttarakhand_news/"
                 target="_blank"
                 rel="noopener"
-                class="btn"
-                style="background: #FFFFFF; color: #0B1F33; width: 100%;"
+                class="nav-ig-btn"
+                style="justify-content:center; padding:10px 14px; border-radius:999px; font-weight:700; font-size:0.88rem; margin-left:0;"
               >
-                Follow News Page ↗
+                Follow News Page on Instagram ↗
               </a>
               <a
                 href="https://www.instagram.com/all_about_uttarakhand/"
                 target="_blank"
                 rel="noopener"
-                class="btn"
-                style="background: rgba(255,255,255,0.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); width: 100%; font-size: 0.85rem;"
+                class="btn btn-outline"
+                style="padding:8px 14px; font-size:0.83rem; width:100%;"
               >
                 Main Page (@all_about_uttarakhand)
               </a>
             </div>
           </div>
 
-          <!-- Trending Numbered List -->
-          <div class="sidebar-card">
-            <h3 class="sidebar-title">🔥 Trending Now</h3>
-            <ol class="trending-list">
-              {trendingSidebar.map((post, idx) => (
-                <li>
-                  <a href={`/posts/${post.id}/`}>
-                    <span class="trend-num">0{idx + 1}</span>
-                    <span class="trend-text">{post.data.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <!-- Quick Explore Topics -->
-          <div class="sidebar-card">
-            <h3 class="sidebar-title">🏔️ Explore Devbhumi</h3>
-            <div class="quick-tags">
-              <a href="/news/" class="quick-tag">ताजा खबरें</a>
-              <a href="/blogs/" class="quick-tag">All Blogs</a>
-              <a href="/pahadi-food/" class="quick-tag">Pahadi Food</a>
-              <a href="/blogs/" class="quick-tag">Char Dham</a>
-              <a href="/about/" class="quick-tag">About Us</a>
-              <a href="/contact/" class="quick-tag">Send News Tip</a>
+          <!-- Interactive Fun Quiz Promo Card -->
+          <div class="sidebar-card quiz-promo-card">
+            <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#7DD3FC; margin-bottom:6px;">
+              🎯 Interactive Challenge
             </div>
+            <h3 style="margin:0 0 8px; font-size:1.15rem; font-weight:800; color:#FFFFFF;">
+              Uttarakhand Fun Quiz 🏔️
+            </h3>
+            <p style="margin:0 0 16px; font-size:0.88rem; color:rgba(255,255,255,0.86);">
+              Test how well you know Devbhumi’s culture, peaks, rivers &amp; Pahadi food — and challenge your friends on WhatsApp!
+            </p>
+            <a href="/quiz/" class="btn" style="background:#FFFFFF; color:#071936; width:100%;">
+              Play 10-Question Quiz →
+            </a>
           </div>
         </aside>
       </div>
@@ -181,7 +234,7 @@ const formatDate = (d: Date) =>
   </section>
 
   <!-- Pahadi Food Showcase -->
-  <section class="section section-warm">
+  <section class="section section-warm reveal">
     <div class="container">
       <div class="section-header">
         <div>
@@ -207,7 +260,7 @@ const formatDate = (d: Date) =>
 
   <!-- Featured Stories & Blogs -->
   {featuredBlogs.length > 0 && (
-    <section class="section">
+    <section class="section reveal">
       <div class="container">
         <div class="section-header">
           <div>
@@ -233,7 +286,7 @@ const formatDate = (d: Date) =>
   )}
 
   <!-- Community Hub -->
-  <section class="section section-warm">
+  <section class="section section-warm reveal">
     <div class="container">
       <div class="section-header">
         <div>
@@ -247,7 +300,7 @@ const formatDate = (d: Date) =>
           <h3>Instagram News &amp; Culture</h3>
           <p>Daily Uttarakhand news updates, Himalayan photography, and trending reels on our two official Instagram pages.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px; font-size:0.82rem;">@all_about_uttarakhand_news</a>
+            <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener" class="nav-ig-btn" style="padding:8px 14px; font-size:0.82rem; border-radius:999px; font-weight:700; margin-left:0;">@all_about_uttarakhand_news</a>
             <a href="https://www.instagram.com/all_about_uttarakhand/" target="_blank" rel="noopener" class="btn btn-outline" style="padding:8px 14px; font-size:0.82rem;">@all_about_uttarakhand</a>
           </div>
         </div>
@@ -271,4 +324,40 @@ const formatDate = (d: Date) =>
       </div>
     </div>
   </section>
+
+  <!-- Live Weather Script for Homepage Strip -->
+  <script>
+    const HW_ICONS: Record<number, string> = {
+      0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️',
+      45: '🌫️', 48: '🌫️', 51: '🌦️', 53: '🌦️',
+      61: '🌧️', 63: '🌧️', 65: '🌧️', 71: '❄️',
+      73: '❄️', 75: '🌨️', 80: '🌦️', 85: '🌨️', 95: '⛈️',
+    };
+
+    async function loadHomeWeather() {
+      const pills = Array.from(document.querySelectorAll('#homeWeatherStrip .hw-pill')) as HTMLElement[];
+      if (!pills.length) return;
+      const lats = pills.map((p) => p.dataset.lat).join(',');
+      const lons = pills.map((p) => p.dataset.lon).join(',');
+      try {
+        const res = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&timezone=Asia%2FKolkata`
+        );
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : [data];
+        pills.forEach((pill, i) => {
+          const item = list[i];
+          if (!item?.current) return;
+          const tempEl = pill.querySelector('[data-role="temp"]');
+          const iconEl = pill.querySelector('[data-role="icon"]');
+          if (tempEl) tempEl.textContent = `${Math.round(item.current.temperature_2m)}°C`;
+          if (iconEl) iconEl.textContent = HW_ICONS[item.current.weather_code] || '⛅';
+        });
+      } catch (e) {
+        console.warn('Home weather load warning:', e);
+      }
+    }
+
+    loadHomeWeather();
+  </script>
 </BaseLayout>
