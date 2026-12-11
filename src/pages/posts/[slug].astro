@@ -72,14 +72,16 @@ function extractYouTubeId(input = ''): string {
 }
 
 const rawBody = post.body || '';
-const fieldYtId = extractYouTubeId(post.data.youtubeUrl || '');
+const rawIgInput = (post.data.instagramUrl || '').trim();
+const igIsYoutube = /(?:youtube\.com|youtu\.be)/i.test(rawIgInput);
+const fieldYtId = extractYouTubeId(post.data.youtubeUrl || (igIsYoutube ? rawIgInput : ''));
 const bodyYtMatch = rawBody.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})/);
 const bodyYtId = bodyYtMatch ? bodyYtMatch[1] : '';
 const showAutoYtEmbed = Boolean(fieldYtId && fieldYtId !== bodyYtId);
 const schemaYtId = fieldYtId || bodyYtId;
 
 // Clean Instagram permalink if user pasted an Instagram post/reel URL in CMS
-const rawIg = (post.data.instagramUrl || '').trim();
+const rawIg = igIsYoutube ? '' : rawIgInput;
 const cleanIgUrl = rawIg ? rawIg.split('?')[0].replace(/\/$/, '') + '/' : '';
 
 const articleUrl = `https://allaboututtarakhand.com/posts/${post.id}/`;
