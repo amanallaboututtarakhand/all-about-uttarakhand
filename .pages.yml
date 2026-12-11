@@ -7,7 +7,7 @@ content:
     label: Posts (ताजा खबरें, Blogs & Pahadi Food)
     type: collection
     path: src/content/posts
-    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    filename: "{fields.urlSlug}.md"
     view:
       fields: [ title, category, date ]
       primary: title
@@ -18,6 +18,11 @@ content:
     fields:
       - name: title
         label: Headline / Title (Hindi or English)
+        type: string
+        required: true
+      - name: urlSlug
+        label: SEO URL Link Name (English words with '-', e.g. pahadi-gathudi-ka-saag)
+        description: "Google SEO के लिए छोटा English लिंक नाम लिखें (छोटे अक्षरों में, स्पेस की जगह - लगाएं)"
         type: string
         required: true
       - name: date
@@ -45,9 +50,16 @@ content:
       - name: image
         label: Cover Thumbnail Image (Upload photo)
         type: image
+      - name: youtubeUrl
+        label: YouTube Video Link (Optional — auto-embeds YouTube player inside article)
+        type: string
       - name: instagramUrl
         label: Instagram Post / Reel Link (Optional — auto-embeds inside article)
         type: string
+      - name: tags
+        label: SEO Tags / Keywords (Optional — 4-6 keywords, bina '#' ke)
+        type: string
+        list: true
       - name: featured
         label: Pin as Big Lead Story on Homepage?
         type: boolean

@@ -5,10 +5,12 @@ const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
     title: z.string(),
+    urlSlug: z.string().optional().default(''),
     date: z.coerce.date(),
     category: z.enum(['news', 'blogs', 'pahadi-food']).default('news'),
     description: z.string().default(''),
     image: z.string().optional().default(''),
+    youtubeUrl: z.string().optional().default(''),
     instagramUrl: z.string().optional().default(''),
     featured: z.boolean().optional().default(false),
     tags: z.array(z.string()).optional().default([]),

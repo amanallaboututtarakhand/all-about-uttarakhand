@@ -29,6 +29,20 @@ const categoryLabel =
       ? 'Blogs'
       : 'ताजा खबरें';
 
+const categoryPath =
+  post.data.category === 'pahadi-food'
+    ? '/pahadi-food/'
+    : post.data.category === 'blogs'
+      ? '/blogs/'
+      : '/news/';
+
+const shareHeading =
+  post.data.category === 'pahadi-food'
+    ? 'Share this recipe:'
+    : post.data.category === 'blogs'
+      ? 'Share this article:'
+      : 'Share this news:';
+
 const formattedDate = post.data.date.toLocaleDateString('en-IN', {
   day: 'numeric',
   month: 'long',
@@ -38,6 +52,32 @@ const formattedDate = post.data.date.toLocaleDateString('en-IN', {
 const shareUrl = encodeURIComponent(`https://allaboututtarakhand.com/posts/${post.id}/`);
 const shareTitle = encodeURIComponent(post.data.title);
 
+// Clean tags (strip accidental leading '#' and empty entries)
+const cleanTags = Array.from(
+  new Set(
+    (post.data.tags || [])
+      .map((t) => String(t).replace(/^#+/, '').trim())
+      .filter(Boolean)
+  )
+);
+
+// Extract YouTube video ID if pasted in Pages CMS (supports watch?v=, youtu.be/, shorts/, embed/)
+function extractYouTubeId(input = ''): string {
+  const s = input.trim();
+  if (!s) return '';
+  const m =
+    s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/) ||
+    s.match(/^([A-Za-z0-9_-]{11})$/);
+  return m ? m[1] : '';
+}
+
+const rawBody = post.body || '';
+const fieldYtId = extractYouTubeId(post.data.youtubeUrl || '');
+const bodyYtMatch = rawBody.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})/);
+const bodyYtId = bodyYtMatch ? bodyYtMatch[1] : '';
+const showAutoYtEmbed = Boolean(fieldYtId && fieldYtId !== bodyYtId);
+const schemaYtId = fieldYtId || bodyYtId;
+
 // Clean Instagram permalink if user pasted an Instagram post/reel URL in CMS
 const rawIg = (post.data.instagramUrl || '').trim();
 const cleanIgUrl = rawIg ? rawIg.split('?')[0].replace(/\/$/, '') + '/' : '';
@@ -45,41 +85,149 @@ const cleanIgUrl = rawIg ? rawIg.split('?')[0].replace(/\/$/, '') + '/' : '';
 const articleUrl = `https://allaboututtarakhand.com/posts/${post.id}/`;
 const articleImg = post.data.image
   ? new URL(post.data.image, 'https://allaboututtarakhand.com').toString()
-  : 'https://allaboututtarakhand.com/og-banner.png';
+  : schemaYtId
+    ? `https://i.ytimg.com/vi/${schemaYtId}/hqdefault.jpg`
+    : 'https://allaboututtarakhand.com/og-banner.png';
 
-const articleSchema = {
+const publisherOrg = {
+  '@type': 'NewsMediaOrganization',
+  name: 'All About Uttarakhand',
+  logo: {
+    '@type': 'ImageObject',
+    url: 'https://allaboututtarakhand.com/all-about-uttarakhand-news-logo.png',
+    width: 1024,
+    height: 1024,
+  },
+};
+
+const authorOrg = {
+  '@type': 'Organization',
+  name: 'All About Uttarakhand',
+  url: 'https://allaboututtarakhand.com/',
+};
+
+const articleSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': post.data.category === 'news' ? 'NewsArticle' : 'Article',
   headline: post.data.title,
   description: post.data.description || post.data.title,
   image: [articleImg],
+  articleSection: categoryLabel,
+  ...(cleanTags.length > 0 ? { keywords: cleanTags.join(', ') } : {}),
   datePublished: post.data.date.toISOString(),
   dateModified: post.data.date.toISOString(),
   mainEntityOfPage: articleUrl,
-  author: {
-    '@type': 'Organization',
-    name: 'All About Uttarakhand',
-    url: 'https://allaboututtarakhand.com/',
-  },
-  publisher: {
-    '@type': 'NewsMediaOrganization',
-    name: 'All About Uttarakhand',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://allaboututtarakhand.com/all-about-uttarakhand-news-logo.png',
-      width: 1024,
-      height: 1024,
-    },
-  },
+  author: authorOrg,
+  publisher: publisherOrg,
 };
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://allaboututtarakhand.com/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: categoryLabel,
+      item: `https://allaboututtarakhand.com${categoryPath}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: post.data.title,
+      item: articleUrl,
+    },
+  ],
+};
+
+// Parse ingredients & method cleanly from Pahadi Food markdown/HTML for Google Recipe Rich Cards
+function buildRecipeSchema(): Record<string, unknown> | null {
+  if (post.data.category !== 'pahadi-food') return null;
+
+  const plain = rawBody
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/p>/gi, '\n\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#8211;|&ndash;/g, '–')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\r/g, '');
+
+  const ingMatch = plain.match(
+    /(?:सामग्री|Ingredients[^:\n]*)\s*:?\s*\n+([\s\S]*?)(?=\n\s*(?:विधि|बनाने की विधि|How to [Mm]ake)|$)/i
+  );
+  const ingredients = ingMatch
+    ? ingMatch[1]
+        .split(/\n|,/)
+        .map((s) => s.replace(/^[-*•]\s*/, '').trim())
+        .filter((s) => s.length > 1 && s.length < 120)
+    : [];
+
+  const methodMatch = plain.match(
+    /(?:^|\n)\s*(?:विधि|बनाने की विधि|How to [Mm]ake[^\n:]*)\s*[:–-]\s*([\s\S]*?)(?=\n\s*(?:All About Uttarakhand|Watch the Video)|$)/i
+  );
+  const steps = methodMatch
+    ? methodMatch[1]
+        .split(/\n+/)
+        .map((s) => s.replace(/^(?:विधि|बनाने की विधि)\s*[:–-]\s*/i, '').trim())
+        .filter((s) => s.length > 15 && !/औल अबाउट उत्तराखंड|All About Uttarakhand/i.test(s))
+        .map((text) => ({ '@type': 'HowToStep', text }))
+    : [];
+
+  const schema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Recipe',
+    name: post.data.title,
+    description: post.data.description || post.data.title,
+    image: [articleImg],
+    author: authorOrg,
+    datePublished: post.data.date.toISOString(),
+    recipeCuisine: 'Pahadi, Garhwali, Uttarakhandi, Indian',
+    recipeCategory: 'Traditional Uttarakhand Recipe',
+    keywords:
+      cleanTags.length > 0
+        ? cleanTags.join(', ')
+        : 'Pahadi Food, Garhwali Food, Uttarakhand Recipe',
+  };
+
+  if (ingredients.length >= 2) {
+    schema.recipeIngredient = ingredients;
+  }
+  if (steps.length >= 1) {
+    schema.recipeInstructions = steps;
+  }
+  if (schemaYtId) {
+    schema.video = {
+      '@type': 'VideoObject',
+      name: post.data.title,
+      description: post.data.description || post.data.title,
+      thumbnailUrl: [`https://i.ytimg.com/vi/${schemaYtId}/hqdefault.jpg`],
+      uploadDate: post.data.date.toISOString(),
+      contentUrl: `https://www.youtube.com/watch?v=${schemaYtId}`,
+      embedUrl: `https://www.youtube.com/embed/${schemaYtId}`,
+    };
+  }
+  return schema;
+}
+
+const recipeSchema = buildRecipeSchema();
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} image={post.data.image || undefined}>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  {recipeSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify(recipeSchema)} />
+  )}
   <article class="article-wrap">
     <div class="article-header">
       <div class="article-meta">
-        <a href="/news/" style="color: #0284C7; font-weight: 700;">← Back to News</a>
+        <a href={categoryPath} style="color: #0284C7; font-weight: 700;">← Back to {categoryLabel}</a>
         <span>•</span>
         <span>{categoryLabel}</span>
         <span>•</span>
@@ -96,6 +244,24 @@ const articleSchema = {
 
     <div class="article-prose">
       <Content />
+
+      {showAutoYtEmbed && (
+        <div style="margin-top: 26px;">
+          <p style="font-weight: 800; color: var(--navy); margin-bottom: 12px;">
+            Watch the Video on YouTube :
+          </p>
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: var(--shadow-sm);">
+            <iframe
+              loading="lazy"
+              title={post.data.title}
+              src={`https://www.youtube.com/embed/${fieldYtId}`}
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; margin: 0;"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            />
+          </div>
+        </div>
+      )}
 
       {cleanIgUrl && (
         <div class="ig-embed-box">
@@ -115,8 +281,17 @@ const articleSchema = {
       )}
     </div>
 
+    {cleanTags.length > 0 && (
+      <div class="quick-tags" style="margin-top: 20px; align-items: center;">
+        <strong style="font-size: 0.85rem; color: var(--ink-muted); margin-right: 4px;">Tags:</strong>
+        {cleanTags.map((tag) => (
+          <span class="quick-tag">#{tag}</span>
+        ))}
+      </div>
+    )}
+
     <div class="share-bar">
-      <strong style="color: var(--navy); margin-right: 6px;">Share this news:</strong>
+      <strong style="color: var(--navy); margin-right: 6px;">{shareHeading}</strong>
       <a
         href={`https://api.whatsapp.com/send?text=${shareTitle}%20${shareUrl}`}
         target="_blank"
@@ -155,7 +330,7 @@ const articleSchema = {
             <div class="section-kicker">Keep Reading</div>
             <h2 class="section-title">More From {categoryLabel}</h2>
           </div>
-          <a href="/blogs/" class="section-link">View all →</a>
+          <a href={categoryPath} class="section-link">View all →</a>
         </div>
         <div class="posts-grid">
           {related.map((p) => (
