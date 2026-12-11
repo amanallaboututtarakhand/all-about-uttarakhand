@@ -7,6 +7,7 @@ content:
     label: Posts (ताजा खबरें, Blogs & Pahadi Food)
     type: collection
     path: src/content/posts
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
     view:
       fields: [ title, category, date ]
       primary: title
