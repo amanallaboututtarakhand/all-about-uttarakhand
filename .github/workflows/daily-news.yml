@@ -1,0 +1,35 @@
+name: Auto Publish Daily Uttarakhand News
+
+on:
+  schedule:
+    # Runs twice daily: 8:00 AM IST (02:30 UTC) and 6:00 PM IST (12:30 UTC)
+    - cron: '30 2 * * *'
+    - cron: '30 12 * * *'
+  workflow_dispatch: # Allows manual 1-click run anytime from GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  publish-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch & generate daily Uttarakhand news
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/auto-news.mjs
+
+      - name: Commit & push new articles
+        run: |
+          git config user.name "All About Uttarakhand"
+          git config user.email "team@allaboututtarakhand.com"
+          git add src/content/posts/
+          git diff --staged --quiet || (git commit -m "Auto-publish daily Uttarakhand news" && git push)
