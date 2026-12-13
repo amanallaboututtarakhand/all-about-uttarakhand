@@ -5,7 +5,7 @@ category: "news"
 description: "उत्तरकाशी में भारी बर्फबारी और हिमस्खलन के खतरे के चलते जसपुर-पुराली के पास गंगोत्री हाईवे बंद। हर्षिल और भटवाड़ी के स्कूलों व आंगनवाड़ी केंद्रों में छुट्टी घोषित।"
 image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Gangotri_glacier_snout.jpg/1280px-Gangotri_glacier_snout.jpg"
 instagramUrl: ""
-featured: true
+featured: false
 tags: ["Uttarakhand News", "Uttarkashi", "Gangotri Highway", "Snowfall", "Weather Alert"]
 originalUrl: ""
 ---

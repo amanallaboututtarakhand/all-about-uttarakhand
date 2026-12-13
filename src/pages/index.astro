@@ -8,10 +8,14 @@ const allPosts = (await getCollection('posts')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-// 1. Big Lead Story (pinned or latest with image)
+// 1. Big Lead Story: always show the newest news post (or a featured post if published within the last 24h)
+const newestDateMs = allPosts[0]?.data.date.valueOf() || 0;
+const recentPinned = allPosts.find(
+  (p) => p.data.featured && newestDateMs - p.data.date.valueOf() <= 24 * 60 * 60 * 1000
+);
 const leadPost =
-  allPosts.find((p) => p.data.featured) ||
-  allPosts.find((p) => p.data.image && p.data.category === 'news') ||
+  recentPinned ||
+  allPosts.find((p) => p.data.category === 'news') ||
   allPosts[0];
 
 // 2. Top 4 Headlines Stack (strictly excluding leadPost)
