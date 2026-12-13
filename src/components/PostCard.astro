@@ -34,7 +34,7 @@ const formattedDate = date.toLocaleDateString('en-IN', {
 <article class="post-card" data-category={category} data-title={title.toLowerCase()}>
   <a href={`/posts/${slug}/`} class="post-card-media">
     {image ? (
-      <img src={image} alt={title} loading="lazy" />
+      <img src={image} alt={title} loading="lazy" decoding="async" />
     ) : (
       <div class="post-card-placeholder">
         <span>🏔️ All About Uttarakhand</span>

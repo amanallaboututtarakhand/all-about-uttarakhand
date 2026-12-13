@@ -220,7 +220,12 @@ function buildRecipeSchema(): Record<string, unknown> | null {
 const recipeSchema = buildRecipeSchema();
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description} image={post.data.image || undefined}>
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.image || undefined}
+  preloadImage={post.data.image || undefined}
+>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   {recipeSchema && (
@@ -240,7 +245,7 @@ const recipeSchema = buildRecipeSchema();
 
     {post.data.image && (
       <div class="article-hero-img">
-        <img src={post.data.image} alt={post.data.title} />
+        <img src={post.data.image} alt={post.data.title} loading="eager" fetchpriority="high" />
       </div>
     )}
 

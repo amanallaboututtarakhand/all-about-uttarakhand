@@ -36,9 +36,13 @@ const homeWeatherCities = UTTARAKHAND_CITIES.filter((c) => c.featuredOnHome);
 
 const formatDate = (d: Date) =>
   d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+const leadImage =
+  leadPost.data.image ||
+  'https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440';
 ---
 
-<BaseLayout title="Home">
+<BaseLayout title="Home" preloadImage={leadImage}>
   <!-- Magazine Mosaic Hero -->
   <section class="news-hero">
     <div class="container">
@@ -46,12 +50,11 @@ const formatDate = (d: Date) =>
         <!-- Big Lead Story -->
         <a href={`/posts/${leadPost.id}/`} class="lead-story">
           <img
-            src={
-              leadPost.data.image ||
-              'https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440'
-            }
+            src={leadImage}
             alt={leadPost.data.title}
             class="lead-story-bg"
+            loading="eager"
+            fetchpriority="high"
           />
           <div class="lead-story-overlay"></div>
           <div class="lead-story-content">
@@ -78,7 +81,7 @@ const formatDate = (d: Date) =>
               <a href={`/posts/${post.id}/`} class="stack-item">
                 <div class="stack-thumb">
                   {post.data.image ? (
-                    <img src={post.data.image} alt={post.data.title} loading="lazy" />
+                    <img src={post.data.image} alt={post.data.title} loading="eager" decoding="async" />
                   ) : (
                     <div class="post-card-placeholder" style="padding: 8px;">
                       <span style="font-size: 0.72rem;">🏔️ UK</span>
