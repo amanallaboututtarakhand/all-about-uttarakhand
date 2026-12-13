@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/06/m
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/06/06/a-team-of-mountaineers-led-by-col-amit-bisht-principal-of-nehru-institute-of-mountaineering-nimuttarkashi-scaled-mt-everest-on-june-1/"
+urlSlug: "a-team-of-mountaineers-led-by-col-amit-bisht-principal-of-nehru-instit"
 ---
 
 <p class="wp-block-paragraph">A team of mountaineers led by Col Amit Bisht, Principal of Nehru Institute of Mountaineering (NIM),Uttarkashi scaled Mt. Everest on June 1. The team constitutes of six members including climbers from Jawahar Institute of Mountaineering and Winter Sports. (Video source: NIM) &#8221; Congratulations to the brilliant team of mountaineers from NIM, Uttarkashi &amp; JIM, Pahalgam for scaling the world&#8217;s highest peak, Mount Everest. Their indomitable spirit &amp; immense courage played great role in achieving this amazing feat. The nation is proud of these brave men! &#8221; : CM Rawat</p>

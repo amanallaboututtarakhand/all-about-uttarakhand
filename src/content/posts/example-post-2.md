@@ -7,6 +7,7 @@ image: ""
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2020/03/17/example-post-2/"
+urlSlug: "example-post-2"
 ---
 
 <p class="has-text-align-justify wp-block-paragraph">Uttarakhand is known as Devbhoomi due to its religious and spiritual significance since eternities. Uttarakhand is divided into two regions Garhwal and Kumaun. Due to regional diversity there is little difference in pattern of celebration in both regions. And there are many festivals which are locally celebrated among both communities. Some festivals are celebrated in both and community and some are celebrated only in single community either in Garhwal or in Kumaun region.</p>

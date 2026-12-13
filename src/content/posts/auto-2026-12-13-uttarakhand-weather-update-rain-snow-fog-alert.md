@@ -8,6 +8,7 @@ instagramUrl: ""
 featured: false
 tags: ["Uttarakhand","Uttarakhand News","Uttarakhand Weather","All About Uttarakhand"]
 originalUrl: "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNb3lDcjFDUEJQWkFaandKRHN2VFNLUlV6bl9uUkNZMDNLd01kazR6ekM2OWZXd2pNc2RSQzJrNFEwcHhSMUNQTGdLWFFtY2xHMURWMjlXcVY5VzlYa3Izc0I1b29lNU9FOWpZRUQ5SDRKRTduNVBwZ29YcDNyN1ZFckF0WWRqQjdhc2tFVS1HWnhNUklVbWYtODlQU3hHVHIwV2tSMTVQckprT0w2SVJCUENaWWpoY1pnRVNNenJXalpiX0lFUmdrUXdjb1lNQkJv0gHWAUFVX3lxTE1CR2pPdVhUaUZSbXRXbEcyd0djTnRJXzVoeUQtbGFqNHNYcDVzMzBRZ2kyOWlkQl95T3FudE5ucE1yZXY4Q0tlNW5QMFN4d25LUXJPNE9QTHNzRGlEMWg5ZG10c1pmYmlPcXozMTEyLTluSVBqdlBTUDVWbWtmem1HTjJlUE5vWlRHeGFPektCcVpzMk02VEdIaEVtcXJ3NGpHM2NhUF9ibXV6UThsM0JEeXVFNWdsWG5Rck11SVB0Nkl2U3B2RGF1UThOUnc2RldSeHJXa0E?oc=5"
+urlSlug: "uttarakhand-weather-update-rain-snow-fog-alert"
 ---
 
 देवभूमि उत्तराखंड में मौसम का मिजाज एक बार फिर करवट ले रहा है। मौसम विभाग की चेतावनी के अनुसार, राज्य के पर्वतीय क्षेत्रों में ठंड और बढ़ने की संभावना है, जबकि मैदानी इलाकों में कोहरे और गलन ने ठिठुरन बढ़ा दी है। आइए जानते हैं क्या है ताज़ा अपडेट।

@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/09/1
 featured: false
 tags: ["#pahadi food","aam","aam ka achar","aam ki chatni","chicken recipe","food","food recipe","garhwali food"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/09/09/khatte-meethe-pahadi-aam-ka-saag/"
+urlSlug: "khatte-meethe-pahadi-aam-ka-saag"
 ---
 
 <div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">

@@ -8,6 +8,7 @@ instagramUrl: ""
 featured: false
 tags: ["Uttarakhand Politics", "Uttarakhand Election", "Dehradun", "SVEEP", "Uttarakhand News"]
 originalUrl: ""
+urlSlug: "uttarakhand-election-preparations-booth-campaign-sveep"
 ---
 
 उत्तराखंड में कड़ाके की सर्दी के बीच सियासी पारा लगातार चढ़ता जा रहा है। आगामी चुनावों को ध्यान में रखते हुए राज्य की राजधानी **देहरादून** से लेकर गढ़वाल और कुमाऊं के पहाड़ी जिलों तक राजनीतिक दलों ने अपनी संगठनात्मक गतिविधियां तेज कर दी हैं।

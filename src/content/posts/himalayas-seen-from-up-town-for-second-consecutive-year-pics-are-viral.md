@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/f
 featured: false
 tags: ["about uttarakhand","abp live news","abp news","abp news live","all about uttarakhand","allaboututtarakhand","breaking news","chamoli uttarakhand"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/05/25/himalayas-seen-from-up-town-for-second-consecutive-year-pics-are-viral/"
+urlSlug: "himalayas-seen-from-up-town-for-second-consecutive-year-pics-are-viral"
 ---
 
 <p class="wp-block-paragraph">Residents of Saharanpur were in for a surprise when, for the second time in a row, snow-clad Himalayas were visible from the Uttar Pradesh town. Breathtaking pictures have since flooded Twitter and are going all kinds of viral.</p>

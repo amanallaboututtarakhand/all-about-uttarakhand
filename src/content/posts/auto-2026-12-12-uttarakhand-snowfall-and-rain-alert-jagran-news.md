@@ -8,6 +8,7 @@ instagramUrl: ""
 featured: false
 tags: ["Uttarakhand","Uttarakhand News","Snowfall","Weather Update"]
 originalUrl: "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQM1ZpWUJtRXZzYUxiTXBsUVFDblhNTW9idkFOYVBnbWc3M09lcmdZOGhtMDhzUWpaZXU4VE5GZDNWTVNnb3Rxams2ajI1ajQ2emFpMDEyMWw1aG9aaUxjdGxqX0tRXzZ2S0RjcEYtTjh5aFR3OEdaVlNGajI5b0c1RnYxTGdPakIzbDlrOEJ5eHNidkhybExhZVR0dlEtN2JGdzA3eDNiUjBybHBTUTFKN0NqZlpBMVdCRnhTU1BfMkJvQ0lUZ2otbFRTY0ZNVlZrdXpLYkl0M1A0MjJFaVQ5WV9FQkNCN28?oc=5"
+urlSlug: "uttarakhand-snowfall-and-rain-alert-jagran-news"
 ---
 
 # पहाड़ों पर बर्फबारी का कहर

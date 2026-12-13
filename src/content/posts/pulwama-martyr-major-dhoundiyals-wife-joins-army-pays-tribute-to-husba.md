@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/n
 featured: false
 tags: ["2019 pulwama attack","all about uttarakhand","allaboututtarakhand","army","Dehradun","Indian army","indian army motivation","major dhoundiyal wife"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/05/29/pulwama-martyr-major-dhoundiyals-wife-joins-army-pays-tribute-to-husband-indianarmy-uttarakhand/"
+urlSlug: "pulwama-martyr-major-dhoundiyals-wife-joins-army-pays-tribute-to-husba"
 ---
 
 <p class="wp-block-paragraph">The wife of a Pulwama martyr paid a befitting tribute to him as she joined the Indian Army to serve the nation. It was a proud moment for her today when she donned the Army uniform for the first time. Major Vibhuti Shankar Dhoundiyal was martyred during a terrorist attack in Jammu and Kashmir&#8217;s Pulwama in 2018. He was awarded Shaurya Chakra posthumously for his sacrifice for the nation. Today, his wife Nikita Kaul paid a befitting tribute to him by joining the ranks of the Indian Army. It was indeed a proud moment for her as she got the stars on her shoulders pipped from Army Commander Northern Command Lt Gen YK Joshi himself. </p>

@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2022/12/p
 featured: false
 tags: ["all about uttarakhand","garhwal","kedarnath dham","kedarnath uttarakhand","On this day Sushant Singh Rajput's Kedarnath movie was released; Here is the VFX Breakdown of the movie you must watch to see the beauty of Uttarakhand","pahadi","rudraprayag","sara Ali Khan"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2022/12/08/on-this-day-sushant-singh-rajputs-kedarnath-movie-was-released-here-is-the-vfx-breakdown-of-the-movie-you-must-watch-to-see-the-beauty-of-uttarakhand/"
+urlSlug: "on-this-day-sushant-singh-rajputs-kedarnath-movie-was-released-here-is"
 ---
 
 <figure class="wp-block-embed is-type-rich is-provider-instagram wp-block-embed-instagram"><div class="wp-block-embed__wrapper">

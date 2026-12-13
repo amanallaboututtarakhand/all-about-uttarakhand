@@ -7,6 +7,7 @@ image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/ThomasonColleg
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2020/03/17/example-post-3/"
+urlSlug: "example-post-3"
 ---
 
 <p class="wp-block-paragraph">College is one of the most interesting phase of a student’s life. You just don’t go to college you live there &amp; form memories that last a lifetime. While every college campus is beautiful as it is filled with lots of memories Uttarakhand have several beautiful college campus where hanging out in the campus feels like a Vacation. Here is our top 10 college campus list.</p>

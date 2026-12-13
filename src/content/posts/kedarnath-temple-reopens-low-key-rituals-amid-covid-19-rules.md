@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/s
 featured: false
 tags: ["all about uttarakhand","allaboututtarakhand","केदारनाथ धाम के कपाट खुले","kedarnath 2021 opening","kedarnath 2021 opening dates","uttarakhand corona news"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/05/17/kedarnath-temple-reopens-low-key-rituals-amid-covid-19-rules/"
+urlSlug: "kedarnath-temple-reopens-low-key-rituals-amid-covid-19-rules"
 ---
 
 <p class="wp-block-paragraph">Portals of Kedarnath Temple were opened today for devotees, after the opening ceremony which was held at 5 am. The famous temple was closed last year on November 16. On May 14, the idol of Lord Shiva was moved out of its winter abode at Ukhimath&#8217;s Omkareshwar temple. Today, it was opened for devotees after opening ceremony. Gangotri and Yamunotri temples were reopened on May 14. Watch the Video of Opening ceremony of <a href="https://youtu.be/C6Ck7BDclYs">Baba Kedar </a> </p>

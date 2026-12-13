@@ -8,6 +8,7 @@ instagramUrl: ""
 featured: false
 tags: ["Nainital", "Uttarakhand Tourism", "Fake News Warning", "Nainital Police", "Winter"]
 originalUrl: ""
+urlSlug: "nainital-fake-snowfall-videos-admin-warning"
 ---
 
 सर्दियां शुरू होते ही सरोवर नगरी **नैनीताल** में बर्फबारी देखने के लिए देश के अलग-अलग राज्यों से पर्यटकों का आना बढ़ जाता है। इसी बीच सोशल मीडिया पर पिछले सालों के पुराने बर्फबारी वाले वीडियो को "आज का ताजा वीडियो" बताकर वायरल करने के मामले सामने आए हैं, जिस पर नैनीताल प्रशासन और पुलिस ने कड़ा रुख अपनाया है।

@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/11/s
 featured: false
 tags: ["about uttarakhand","about uttarkhand","aboututtarakhand","all about uttarakhand","all about uttarakhand in hindi","all about uttarakhand official account","allaboututtarakhand","auli uttarakhand"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/11/20/ranveer-singh-deepika-padukone-share-romantic-pics-from-their-anniversary-trip-to-uttarakhand/"
+urlSlug: "ranveer-singh-deepika-padukone-share-romantic-pics-from-their-annivers"
 ---
 
 <p class="wp-block-paragraph">On November 14, Bollywood celebrities Ranveer Singh and Deepika Padukone completed three years of marriage. Ranveer Singh took to Instagram to share beautiful pics of himself and his wife Deepika Padukone. In a matter of minutes, Ranveer Singh&#8217;s post went viral. The couple may be seen in these images enjoying moments of nature and simplicity away from the spotlight and all the attention.</p>

@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/06/1
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/06/05/sdg-uttarakhand-4th-in-quality-education/"
+urlSlug: "sdg-uttarakhand-4th-in-quality-education"
 ---
 
 <div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">

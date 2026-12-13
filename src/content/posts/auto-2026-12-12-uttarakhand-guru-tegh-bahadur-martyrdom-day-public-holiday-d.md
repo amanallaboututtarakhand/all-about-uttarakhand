@@ -8,6 +8,7 @@ instagramUrl: ""
 featured: false
 tags: ["Uttarakhand","Uttarakhand News","Guru Tegh Bahadur","Public Holiday"]
 originalUrl: "https://news.google.com/rss/articles/CBMizwFBVV95cUxNN19nWUZSay1waGhudUFCLXZPNGc2YW9leFRMS01BVHhEYnJhXzVVcmJYNThnNUQxWTZUeGp6eW9ETVNtNFRxeWl6SUxoSVVqWkV4bHdFb0VQbWhIbWp2LTFJUTJZV2pOSk8xZnI5VTU0Qm82aE1CMnhVY0xRQTdXU1dYbmRHVUU3cXliWmYzNmU2UjhITGpGd1dIQzJ0ZUdMYlJIc01iS0cyQ05mWUI4U1RaQ2lZVTV5akZIdl9VcEg3dlJwd2hyUDQwb21nUW8?oc=5"
+urlSlug: "uttarakhand-guru-tegh-bahadur-martyrdom-day-public-holiday-d"
 ---
 
 उत्तराखंड के लोगों के लिए एक महत्वपूर्ण प्रशासनिक अपडेट सामने आया है। राज्य सरकार ने सिख धर्म के नौवें गुरु, गुरु तेग बहादुर जी के शहीदी दिवस के अवसर पर सार्वजनिक अवकाश की घोषणा की है। अब इस दिन पूरे राज्य में सरकारी कार्यालय और शिक्षण संस्थान बंद रहेंगे।

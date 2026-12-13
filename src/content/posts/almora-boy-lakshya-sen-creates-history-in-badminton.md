@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/12/v
 featured: false
 tags: ["Almora boy Lakshya Sen creates history in Badminton -\"From being one of India's most promising shuttlers to finally arriving on the big stage","Lakshya Sen IS THE NEXT BIG THING you need to watch out for! A World Championship bronze at 20","not too bad huh? #indianbadminton #sports #indiansports #sportsnews #huelva2021 #bwf #pahadi #bwfworldchampionships #india #uttarakhand #allaboututtarakhand #almora #kumaon"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/12/21/almora-boy-lakshya-sen-creates-history-in-badminton/"
+urlSlug: "almora-boy-lakshya-sen-creates-history-in-badminton"
 ---
 
 <p class="wp-block-paragraph">Almora boy Lakshya Sen creates history in Badminton -&#8220;From being one of India&#8217;s most promising shuttlers to finally arriving on the big stage, Lakshya Sen IS THE NEXT BIG THING you need to watch out for!<br><br>A World Championship bronze at 20, not too bad huh?</p>

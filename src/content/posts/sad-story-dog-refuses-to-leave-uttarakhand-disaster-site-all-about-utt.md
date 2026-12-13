@@ -7,6 +7,7 @@ image: "https://i.ytimg.com/vi/F8G98BQE4iI/hqdefault.jpg"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/02/17/sad-story-dog-refuses-to-leave-uttarakhand-disaster-site-all-about-uttarakhand/"
+urlSlug: "sad-story-dog-refuses-to-leave-uttarakhand-disaster-site-all-about-utt"
 ---
 
 <p class="wp-block-paragraph">More than a week ago, a massive flash flood wreaked havoc in Uttarakhand after the water level in Dhauliganga river rose suddenly due to the breakdown of a glacier near a power project at Raini village in the Tapovan area of Chamoli district. </p>

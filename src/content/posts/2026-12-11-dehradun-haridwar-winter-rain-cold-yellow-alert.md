@@ -8,6 +8,7 @@ instagramUrl: ""
 featured: false
 tags: ["Dehradun", "Haridwar", "Uttarakhand Weather", "Yellow Alert", "Winter"]
 originalUrl: ""
+urlSlug: "dehradun-haridwar-winter-rain-cold-yellow-alert"
 ---
 
 उत्तराखंड के पहाड़ी इलाकों में हो रही बर्फबारी का सीधा असर अब मैदानी जिलों में भी दिखने लगा है। राजधानी **देहरादून**, **हरिद्वार**, रुड़की और उधम सिंह नगर के कई हिस्सों में सीजन की पहली तेज बारिश दर्ज की गई है, जिसके बाद तापमान में अचानक भारी गिरावट आ गई है।

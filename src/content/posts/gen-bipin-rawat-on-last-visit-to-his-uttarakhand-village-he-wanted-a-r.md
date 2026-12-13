@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/12/2
 featured: false
 tags: ["all weather road uttarakhand","army","bipin rawat","bipin rawat accident","bipin rawat chopper crash","bipin rawat crash","bipin rawat death","bipin rawat death news"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/12/11/gen-bipin-rawat-on-last-visit-to-his-uttarakhand-village-he-wanted-a-road-it-is-nearly-complete-now/"
+urlSlug: "gen-bipin-rawat-on-last-visit-to-his-uttarakhand-village-he-wanted-a-r"
 ---
 
 <p class="wp-block-paragraph">Born in Sainj village, in Uttarakhand’s Pauri Garhwal district, in 1958, Gen Bipin Rawat belonged to a family of Army officers – his father Laxman Singh Rawat had retired as Lieutenant General in the Army.Sainj is situated at a significant height and is around 42 km from the district headquarters and approximately 4 km from Yamkeshwar. While 2011 Census data shows Sainj had 21 households and a population of 93, most of the people have by now migrated from the  mall village.</p>

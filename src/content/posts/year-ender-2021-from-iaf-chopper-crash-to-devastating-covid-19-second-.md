@@ -7,6 +7,7 @@ image: ""
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/12/31/year-ender-2021-from-iaf-chopper-crash-to-devastating-covid-19-second-wave-heres-a-look-back-to-the-2021/"
+urlSlug: "year-ender-2021-from-iaf-chopper-crash-to-devastating-covid-19-second-"
 ---
 
 <figure class="wp-block-embed is-type-rich is-provider-instagram wp-block-embed-instagram"><div class="wp-block-embed__wrapper">

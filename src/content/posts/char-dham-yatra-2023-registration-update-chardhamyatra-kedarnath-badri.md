@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/w
 featured: false
 tags: ["all about uttarakhand","badrinath","chadam yatra","chardham yatra 2023","chardham yatra registration","chardham yatra registration 2023","kedarnath l","kedarnath yatra"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2023/02/23/char-dham-yatra-2023-registration-update-chardhamyatra-kedarnath-badrinath-gangotri-yamunotri-uttarakhand/"
+urlSlug: "char-dham-yatra-2023-registration-update-chardhamyatra-kedarnath-badri"
 ---
 
 <div class="wp-block-jetpack-story wp-story aligncenter" data-id="wp-story-882-1" data-settings="{&#34;slides&#34;:[{&#34;alt&#34;:&#34;&#34;,&#34;caption&#34;:&#34;&#34;,&#34;id&#34;:&#34;884&#34;,&#34;link&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/wp_story1677166633748_0-1.mp4&#34;,&#34;mime&#34;:&#34;video/mp4&#34;,&#34;type&#34;:&#34;video&#34;,&#34;url&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/wp_story1677166633748_0-1.mp4&#34;,&#34;width&#34;:720,&#34;height&#34;:1280,&#34;title&#34;:&#34;wp_story1677166633748_0&#34;,&#34;poster&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/wp_story1677166633748_0-1_mp4_std.original.jpg?w=360&#34;}]}">

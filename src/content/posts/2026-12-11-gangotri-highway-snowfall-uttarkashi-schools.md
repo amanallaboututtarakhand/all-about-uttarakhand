@@ -8,6 +8,7 @@ instagramUrl: ""
 featured: false
 tags: ["Uttarakhand News", "Uttarkashi", "Gangotri Highway", "Snowfall", "Weather Alert"]
 originalUrl: ""
+urlSlug: "gangotri-highway-snowfall-uttarkashi-schools"
 ---
 
 उत्तराखंड के सीमांत जिले **उत्तरकाशी** में सक्रिय पश्चिमी विक्षोभ के चलते मौसम ने अचानक तीखे तेवर दिखाने शुरू कर दिए हैं। गंगोत्री धाम, हर्षिल घाटी और ऊंचाई वाले पहाड़ी इलाकों में लगातार हो रही बर्फबारी से जनजीवन प्रभावित हो गया है।

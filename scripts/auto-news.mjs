@@ -196,10 +196,12 @@ async function main() {
       const frontmatter = [
         '---',
         `title: ${JSON.stringify(article.title)}`,
+        `urlSlug: ${JSON.stringify(safeSlug)}`,
         `date: ${JSON.stringify(new Date().toISOString())}`,
         `category: "news"`,
         `description: ${JSON.stringify((article.description || '').slice(0, 165))}`,
         `image: ${JSON.stringify(coverImage)}`,
+        `youtubeUrl: ""`,
         `instagramUrl: ""`,
         `featured: false`,
         `tags: ${JSON.stringify(Array.isArray(article.tags) ? article.tags.slice(0, 6) : ['Uttarakhand News'])}`,

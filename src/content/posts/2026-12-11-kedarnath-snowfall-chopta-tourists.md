@@ -10,6 +10,7 @@ description: >-
   का आनंद लेने के लिए पर्यटक चोपता पहुंचने लगे हैं।
 image: /uploads/katharanatha-ma-brafabra_9f78077230e59497472859ea04371836.avif
 featured: false
+urlSlug: "kedarnath-snowfall-chopta-tourists"
 ---
 # उत्तराखंड में बर्फबारी से बदला पहाड़ों का नजारा, केदारनाथ में 3 फीट तक जमी बर्फ
 

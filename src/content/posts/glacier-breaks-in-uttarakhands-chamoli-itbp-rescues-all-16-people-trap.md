@@ -7,6 +7,7 @@ image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/02/p
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/02/08/glacier-breaks-in-uttarakhands-chamoli-itbp-rescues-all-16-people-trapped-inside-tapovan-tunnel/"
+urlSlug: "glacier-breaks-in-uttarakhands-chamoli-itbp-rescues-all-16-people-trap"
 ---
 
 <figure class="wp-block-embed is-type-rich is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
