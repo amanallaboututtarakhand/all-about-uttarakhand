@@ -1,13 +1,13 @@
 ---
 title: उत्तराखंड में आज मौसम साफ, कल से बारिश और बर्फबारी के आसार
+urlSlug: uttarakhand-weather-update-rain-snowfall-expected
 date: 2026-12-11T00:00:00Z
 category: news
 description: >-
   उत्तराखंड में आज मौसम शुष्क बना हुआ है, लेकिन कल से मौसम करवट ले सकता है।
   राज्य के पहाड़ी जिलों में 7 दिसंबर तक बर्फबारी की संभावना जताई जा रही है।
-image: /uploads/Gemini_Generated_Image_5beo1i5beo1i5beo.png
+image: /uploads/uttarakhand-weather-update-rain-snowfall-expected.png
 featured: false
-urlSlug: "uttarakhand-weather-update-rain-snowfall-expected"
 ---
 देहरादून सहित पूरे उत्तराखंड में इन दिनों ठंड लगातार बढ़ती जा रही है। मौसम विभाग के पूर्वानुमान के अनुसार, राज्य में आज मौसम पूरी तरह शुष्क और साफ बना हुआ है। हालांकि, आने वाले कुछ घंटों में मौसमी बदलाव देखने को मिल सकता है, जिससे तापमान में और अधिक गिरावट दर्ज की जाएगी।
 
