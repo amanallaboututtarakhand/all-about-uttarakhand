@@ -648,8 +648,8 @@ a {
 /* Main 2-Column Magazine Layout (Feed + Sticky Sidebar) */
 .portal-layout {
   display: grid;
-  grid-template-columns: 1fr 330px;
-  gap: 28px;
+  grid-template-columns: 1fr 410px;
+  gap: 26px;
   align-items: start;
 }
 
@@ -1578,7 +1578,7 @@ a {
 }
 
 .ig-live-embed-wrap {
-  max-height: 430px;
+  max-height: 520px;
   overflow-y: auto;
   border-radius: 12px;
   background: #F8FAFC;
