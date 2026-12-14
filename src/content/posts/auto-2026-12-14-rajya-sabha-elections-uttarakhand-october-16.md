@@ -1,17 +1,21 @@
 ---
-title: "उत्तराखंड समेत तीन राज्यों में राज्यसभा चुनाव का ऐलान, 16 अक्टूबर को होगी वोटिंग"
-urlSlug: "rajya-sabha-elections-uttarakhand-october-16"
-date: "2026-12-14T14:30:06.045Z"
-category: "news"
-description: "उत्तराखंड, उत्तर प्रदेश और पश्चिम बंगाल में राज्यसभा की खाली सीटों के लिए चुनाव की घोषणा कर दी गई है। इन सीटों पर आगामी 16 अक्टूबर को मतदान संपन्न होगा।"
-image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Auli_Uttarakhand.jpg/1280px-Auli_Uttarakhand.jpg"
-youtubeUrl: ""
-instagramUrl: ""
+title: >-
+  उत्तराखंड समेत तीन राज्यों में राज्यसभा चुनाव का ऐलान, 16 अक्टूबर को होगी
+  वोटिंग
+urlSlug: rajya-sabha-elections-uttarakhand-october-16
+date: 2026-12-14T00:00:00Z
+category: news
+description: >-
+  उत्तराखंड, उत्तर प्रदेश और पश्चिम बंगाल में राज्यसभा की खाली सीटों के लिए
+  चुनाव की घोषणा कर दी गई है। इन सीटों पर आगामी 16 अक्टूबर को मतदान संपन्न होगा।
+image: /uploads/rajya-sabha-elections-uttarakhand-october-16.png
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - Rajya Sabha Elections
+  - Political News
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","Rajya Sabha Elections","Political News"]
-originalUrl: "https://news.google.com/rss/articles/CBMivgFBVV95cUxPeE01UFJUeFR3NEZBYlpsR2lia3RqYmRDMDZ4THU0Q3duaW9zX2dMNFFlWGRGbjB2SXJCQnhQb0VrY3d1cmIweWNHYzViOGo1VWVwRmJzUWt1QjcwYjZicFBTSUNGRERmcGk5b3BBMFdhb1h6dUNpLVB0UmNTLUNCQW9pek8telYwZHYzR2RNLTRla1RZdU1FNnhGMDhjV2luM18ySzFsUHhsbndhWDRHa0N2OHV3dXFFNkc4QXRn?oc=5"
 ---
-
 उत्तराखंड के राजनीतिक गलियारों से एक बड़ी खबर सामने आ रही है। चुनाव आयोग ने देश के तीन प्रमुख राज्यों—उत्तराखंड, उत्तर प्रदेश और पश्चिम बंगाल में राज्यसभा चुनावों की आधिकारिक घोषणा कर दी है। इन राज्यों की रिक्त सीटों को भरने के लिए अब चुनावी प्रक्रिया तेजी से आगे बढ़ रही है।
 
 ## 16 अक्टूबर को होगी मतदान प्रक्रिया
