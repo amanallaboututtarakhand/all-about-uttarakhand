@@ -1,17 +1,22 @@
 ---
-title: "उत्तराखंड चुनाव: बागेश्वर में सीमाओं पर चौकसी सख्त, मतदान केंद्रों का वेरिफिकेशन शुरू"
-urlSlug: "bageshwar-borders-vigilance-increased-election-verification"
-date: "2026-12-14T04:09:47.680Z"
-category: "news"
-description: "उत्तराखंड में आगामी चुनावों के मद्देनजर बागेश्वर जिले में प्रशासनिक तैयारियां तेज कर दी गई हैं। सीमाओं पर निगरानी बढ़ाने के साथ ही मतदान केंद्रों का सत्यापन शुरू हो "
-image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Changuch%2C_Uttarakhand%2C_India.jpg/1280px-Changuch%2C_Uttarakhand%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-youtubeUrl: ""
-instagramUrl: ""
+title: >-
+  उत्तराखंड चुनाव: बागेश्वर में सीमाओं पर चौकसी सख्त, मतदान केंद्रों का
+  वेरिफिकेशन शुरू
+urlSlug: bageshwar-borders-vigilance-increased-election-verification
+date: 2026-12-14T00:00:00Z
+category: news
+description: >-
+  उत्तराखंड में आगामी चुनावों के मद्देनजर बागेश्वर जिले में प्रशासनिक तैयारियां
+  तेज कर दी गई हैं। सीमाओं पर निगरानी बढ़ाने के साथ ही मतदान केंद्रों का सत्यापन
+  शुरू हो 
+image: /uploads/Gemini_Generated_Image_gt2xs7gt2xs7gt2x.pnggvh.jpg
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - Bageshwar
+  - Uttarakhand Elections
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","Bageshwar","Uttarakhand Elections"]
-originalUrl: "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMTREZ3pXMW5MeWdlVlNrNlR4emlsUXFtQnh3V1E3Q1ltemxIalNEY2puLXhBcVhWWlFOVXBidW5VTXkyclBFY3VmNllNckJ5OF8xbS12cy1QeU9wNThhSFZfUkNnSFNHYVhJMFcyMzlBWHI3OW91bURIU2M4cWVJVU9Cb1c0TjNid0thVUhIbF9ndVdyUE5KZ0kzeGwxYlJwXzc5WGw0WUt1MHdWUjZmTFF0SV9RTXd3dDZzOQ?oc=5"
 ---
-
 ऑल अबाउट उत्तराखंड (allaboututtarakhand.com) की विशेष रिपोर्ट के अनुसार, उत्तराखंड में आगामी चुनावी तैयारियों को लेकर प्रशासन पूरी तरह से मुस्तैद नजर आ रहा है। इसी क्रम में पर्वतीय जिले बागेश्वर में सुरक्षा व्यवस्था और प्रशासनिक तैयारियों को अंतिम रूप देना शुरू कर दिया गया है। चुनाव को शांतिपूर्ण और निष्पक्ष ढंग से संपन्न कराने के लिए सीमावर्ती इलाकों में चौकसी बढ़ा दी गई है।
 
 ## सीमाओं पर बढ़ाई गई कड़ी चौकसी
