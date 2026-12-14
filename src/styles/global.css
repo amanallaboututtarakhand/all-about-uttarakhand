@@ -119,15 +119,206 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
-  gap: 16px;
+  height: 76px;
+  gap: 12px;
+  max-width: 1280px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
+  flex-shrink: 0;
 }
+
+.brand-svg-wrap {
+  width: 96px;
+  height: 54px;
+  flex-shrink: 0;
+}
+
+.aau-svg-card {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 11px;
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  box-shadow: 0 6px 18px rgba(11, 28, 54, 0.20);
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 280ms ease, box-shadow 280ms ease;
+}
+
+/* 1. Continuous Live Snowfall (Normal State) */
+.snow-layer {
+  opacity: 1;
+  transition: opacity 360ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.snow-layer circle {
+  will-change: transform, opacity;
+}
+
+@keyframes snowFallSwayA {
+  0%   { transform: translate(0px, -12px); opacity: 0; }
+  12%  { opacity: 0.95; }
+  50%  { transform: translate(-6px, 28px); opacity: 0.90; }
+  88%  { opacity: 0.82; }
+  100% { transform: translate(-2px, 68px); opacity: 0; }
+}
+@keyframes snowFallSwayB {
+  0%   { transform: translate(0px, -12px); opacity: 0; }
+  15%  { opacity: 0.76; }
+  50%  { transform: translate(6px, 28px); opacity: 0.70; }
+  88%  { opacity: 0.62; }
+  100% { transform: translate(2px, 68px); opacity: 0; }
+}
+
+.sf-1  { animation: snowFallSwayA 2.4s linear -0.1s infinite both; }
+.sf-2  { animation: snowFallSwayB 3.1s linear -1.4s infinite both; }
+.sf-3  { animation: snowFallSwayA 2.7s linear -0.8s infinite both; }
+.sf-4  { animation: snowFallSwayB 3.4s linear -2.2s infinite both; }
+.sf-5  { animation: snowFallSwayA 2.2s linear -1.6s infinite both; }
+.sf-6  { animation: snowFallSwayB 2.9s linear -0.5s infinite both; }
+.sf-7  { animation: snowFallSwayA 2.6s linear -1.9s infinite both; }
+.sf-8  { animation: snowFallSwayB 3.3s linear -1.1s infinite both; }
+.sf-9  { animation: snowFallSwayA 2.5s linear -2.3s infinite both; }
+.sf-10 { animation: snowFallSwayB 2.8s linear -0.3s infinite both; }
+.sf-11 { animation: snowFallSwayA 3.0s linear -1.7s infinite both; }
+.sf-12 { animation: snowFallSwayB 2.3s linear -0.9s infinite both; }
+.sf-13 { animation: snowFallSwayA 3.2s linear -2.6s infinite both; }
+.sf-14 { animation: snowFallSwayB 2.6s linear -1.3s infinite both; }
+
+/* 2. Sunrise + Realistic Himalayan Clouds & Valley Mist (Hover State) */
+.dawn-sky {
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.rising-sun-grp {
+  transform: translateY(25px) scale(0.74);
+  transition: transform 580ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sun-rays {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 400ms ease 90ms;
+  animation: spinSunRays 10s linear infinite;
+}
+.mtn-back {
+  transition: transform 440ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mtn-front {
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center bottom;
+}
+.snow-gold-tint {
+  opacity: 0;
+  transition: opacity 420ms ease 80ms;
+}
+.clouds-mid-plane,
+.clouds-fore-plane {
+  opacity: 0;
+  transition: opacity 550ms cubic-bezier(0.23, 1, 0.32, 1) 80ms;
+}
+.cloud-drift-1 { animation: realCloudA 6.5s ease-in-out infinite; }
+.cloud-drift-2 { animation: realCloudB 7.5s ease-in-out infinite; }
+.cloud-drift-3 { animation: realFogC   5.5s ease-in-out infinite; }
+
+@keyframes spinSunRays { from { transform: rotate(0deg); } to { transform: rotate(180deg); } }
+@keyframes realCloudA  { 0%, 100% { transform: translateX(-10px); } 50% { transform: translateX(12px); } }
+@keyframes realCloudB  { 0%, 100% { transform: translateX(11px); }  50% { transform: translateX(-11px); } }
+@keyframes realFogC    { 0%, 100% { transform: translateX(-6px) scaleX(1); } 50% { transform: translateX(8px) scaleX(1.06); } }
+
+/* 3. Badge Internal Wordmark Shine */
+.svg-txt-top,
+.svg-txt-main {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.svg-shine-beam {
+  opacity: 0;
+  transform: translateX(-160px);
+}
+.svg-bar-streak {
+  opacity: 0;
+  transform: translateX(-190px);
+}
+
+@keyframes badgeTextShine {
+  0%   { transform: translateX(-150px); opacity: 0; }
+  15%  { opacity: 0.95; }
+  85%  { opacity: 0.95; }
+  100% { transform: translateX(240px); opacity: 0; }
+}
+@keyframes svgMainPulsePop {
+  0%   { transform: scale(1) translateY(0); }
+  40%  { transform: scale(1.075) translateY(-2px); }
+  100% { transform: scale(1.04) translateY(-1px); }
+}
+
+/* 4. Signature Header Brand Title Wave ("All About Uttarakhand") */
+.w-space {
+  display: inline-block;
+  width: 0.28em;
+}
+.w-ch {
+  display: inline-block;
+  color: var(--navy);
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), color 220ms ease;
+  transform-origin: center bottom;
+}
+.brand-underline {
+  display: block;
+  height: 2.5px;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1D4ED8 0%, #EF4444 50%, #F59E0B 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-top: 1px;
+}
+
+@keyframes heroWordLoop {
+  0%, 100% { transform: translateY(-0.5px) scale(1.02); color: #071936; }
+  45%      { transform: translateY(-4.5px) scale(1.13); color: #DC2626; text-shadow: 0 4px 10px rgba(220, 38, 38, 0.22); }
+  75%      { transform: translateY(0.5px) scale(1.01);  color: #1D4ED8; }
+}
+
+.aau-logo-trigger:hover .aau-svg-card {
+  transform: translateY(-2px) scale(1.03);
+  border-color: rgba(251, 191, 36, 0.78);
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.26);
+}
+.aau-logo-trigger:hover .snow-layer { opacity: 0; }
+.aau-logo-trigger:hover .dawn-sky { opacity: 1; }
+.aau-logo-trigger:hover .rising-sun-grp { transform: translateY(-3px) scale(1.05); }
+.aau-logo-trigger:hover .sun-rays { opacity: 0.85; }
+.aau-logo-trigger:hover .mtn-back { transform: translateY(-2px); }
+.aau-logo-trigger:hover .mtn-front { transform: translateY(-3.5px) scale(1.02); }
+.aau-logo-trigger:hover .snow-gold-tint { opacity: 1; }
+.aau-logo-trigger:hover .clouds-mid-plane,
+.aau-logo-trigger:hover .clouds-fore-plane { opacity: 1; }
+.aau-logo-trigger:hover .svg-txt-top { transform: translateY(-1.2px) scale(1.05); }
+.aau-logo-trigger:hover .svg-txt-main { animation: svgMainPulsePop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.aau-logo-trigger:hover .svg-shine-beam { animation: badgeTextShine 1.35s ease-in-out infinite; }
+.aau-logo-trigger:hover .svg-bar-streak { animation: badgeTextShine 1.35s ease-in-out 0.12s infinite; }
+.aau-logo-trigger:hover .w-ch { animation: heroWordLoop 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+.aau-logo-trigger:hover .brand-underline { transform: scaleX(1); }
+.aau-logo-trigger:hover .brand-sub { letter-spacing: 0.105em; color: #DC2626; }
 
 .brand-mark {
   width: 42px;
@@ -166,6 +357,10 @@ a {
   .brand {
     gap: 9px;
   }
+  .brand-svg-wrap {
+    width: 84px;
+    height: 47px;
+  }
   .brand-logo-img {
     height: 42px;
   }
@@ -184,40 +379,183 @@ a {
 }
 
 .brand-name {
+  display: inline-flex;
+  align-items: baseline;
   font-weight: 800;
-  font-size: 1.18rem;
+  font-size: 1.1rem;
   color: var(--navy);
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .brand-sub {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #1D4ED8;
+  transition: letter-spacing 260ms cubic-bezier(0.23, 1, 0.32, 1), color 220ms ease;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
 }
 
-.nav-links a {
-  padding: 7px 11px;
+.nav-links a.nav-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5.5px;
+  padding: 6.5px 10.5px;
   border-radius: 999px;
-  font-size: 0.87rem;
-  font-weight: 700;
-  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #071936;
+  background: #F1F5FB;
+  border: 1.5px solid #D4E0F3;
   white-space: nowrap;
-  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 180ms ease;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  background: var(--pine-light);
+.nav-links a.nav-pill-item.active {
+  background: #DBEAFE;
+  border-color: #60A5FA;
   color: #1E3A8A;
+}
+
+.nav-links a.nav-pill-item:hover {
+  background: #071936;
+  color: #FFFFFF;
+  border-color: #38BDF8;
+  transform: translate(-1.5px, -2.5px);
+  box-shadow: 2.5px 3.5px 0 #EF4444;
+}
+
+.nav-ico {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* Expressive Animated Menu Icon Keyframes */
+@keyframes roofBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40%      { transform: translateY(-2.5px) scale(1.16); }
+  70%      { transform: translateY(1px) scale(0.97); }
+}
+@keyframes boltCrackle {
+  0%, 100% { transform: rotate(0deg) scale(1.14); }
+  25%      { transform: rotate(-15deg) scale(1.28) translate(-1px, -1px); }
+  50%      { transform: rotate(8deg) scale(1.20); }
+  75%      { transform: rotate(-11deg) scale(1.26) translate(1px, -1px); }
+}
+@keyframes pageFlutter {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(0.72) skewY(-8deg); }
+}
+@keyframes steamRise {
+  0%   { transform: translateY(2px); opacity: 0.2; }
+  50%  { opacity: 1; }
+  100% { transform: translateY(-4.5px); opacity: 0; }
+}
+@keyframes bowlRock {
+  0%, 100% { transform: rotate(0deg); }
+  35%      { transform: rotate(-7deg); }
+  70%      { transform: rotate(7deg); }
+}
+@keyframes sunSpin {
+  0%   { transform: rotate(0deg) scale(1.08); }
+  100% { transform: rotate(180deg) scale(1.14); }
+}
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(2.5px); }
+}
+@keyframes starPopSpin {
+  0%   { transform: rotate(0deg) scale(1); }
+  45%  { transform: rotate(22deg) scale(1.26); }
+  100% { transform: rotate(0deg) scale(1.1); }
+}
+@keyframes flagWave {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50%      { transform: skewY(-14deg) scaleX(1.18); }
+}
+@keyframes planeFly {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%      { transform: translate(3px, -3px) rotate(-8deg) scale(1.14); }
+}
+
+.nav-pill-item[data-kind="home"]:hover .ico-home-body,
+.mobile-nav-item[data-kind="home"]:hover .ico-home-body {
+  animation: roofBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  color: #38BDF8;
+}
+.nav-pill-item[data-kind="home"]:hover .ico-home-door {
+  fill: #FBBF24;
+  fill-opacity: 1;
+}
+.nav-pill-item[data-kind="news"]:hover .ico-bolt,
+.mobile-nav-item[data-kind="news"]:hover .ico-bolt {
+  animation: boltCrackle 0.5s ease-in-out infinite;
+  color: #FBBF24;
+}
+.nav-pill-item[data-kind="blogs"]:hover .ico-book-page,
+.mobile-nav-item[data-kind="blogs"]:hover .ico-book-page {
+  transform-origin: left center;
+  animation: pageFlutter 0.55s ease-in-out infinite;
+  color: #38BDF8;
+}
+.nav-pill-item[data-kind="food"]:hover .ico-steam-1,
+.mobile-nav-item[data-kind="food"]:hover .ico-steam-1 {
+  animation: steamRise 0.75s ease-out infinite;
+  stroke: #FBBF24;
+}
+.nav-pill-item[data-kind="food"]:hover .ico-steam-2,
+.mobile-nav-item[data-kind="food"]:hover .ico-steam-2 {
+  animation: steamRise 0.75s ease-out 0.28s infinite;
+  stroke: #F87171;
+}
+.nav-pill-item[data-kind="food"]:hover .ico-bowl,
+.mobile-nav-item[data-kind="food"]:hover .ico-bowl {
+  transform-origin: center bottom;
+  animation: bowlRock 0.7s ease-in-out infinite;
+  color: #FBBF24;
+}
+.nav-pill-item[data-kind="weather"]:hover .ico-sun,
+.mobile-nav-item[data-kind="weather"]:hover .ico-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunSpin 1.6s linear infinite;
+  color: #FBBF24;
+}
+.nav-pill-item[data-kind="weather"]:hover .ico-cloud,
+.mobile-nav-item[data-kind="weather"]:hover .ico-cloud {
+  animation: cloudDrift 0.9s ease-in-out infinite;
+  color: #7DD3FC;
+}
+.nav-pill-item[data-kind="quiz"]:hover .ico-star,
+.mobile-nav-item[data-kind="quiz"]:hover .ico-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starPopSpin 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  color: #FBBF24;
+}
+.nav-pill-item[data-kind="about"]:hover .ico-flag,
+.mobile-nav-item[data-kind="about"]:hover .ico-flag {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: flagWave 0.45s ease-in-out infinite;
+  fill: #EF4444;
+}
+.nav-pill-item[data-kind="about"]:hover .ico-mtn {
+  color: #38BDF8;
+}
+.nav-pill-item[data-kind="contact"]:hover .ico-plane,
+.mobile-nav-item[data-kind="contact"]:hover .ico-plane {
+  animation: planeFly 0.65s ease-in-out infinite;
+  color: #38BDF8;
 }
 
 .nav-ig-btn {
@@ -308,6 +646,9 @@ a {
 }
 
 .mobile-drawer a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 11px 14px;
   border-radius: 10px;
   font-weight: 700;
@@ -1316,13 +1657,16 @@ a {
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 1150px) {
   .nav-links {
     display: none;
   }
   .mobile-menu-btn {
     display: inline-flex;
   }
+}
+
+@media (max-width: 680px) {
   .posts-grid,
   .posts-grid-2,
   .posts-grid-4,

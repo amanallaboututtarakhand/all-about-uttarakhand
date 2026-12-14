@@ -56,15 +56,20 @@ const orgSchema = {
 
 const currentPath = Astro.url.pathname;
 const navItems = [
-  { label: 'Home', href: '/' },
-  { label: 'Top Headlines', href: '/news/' },
-  { label: 'Blogs', href: '/blogs/' },
-  { label: 'Pahadi Food', href: '/pahadi-food/' },
-  { label: 'Weather', href: '/weather/' },
-  { label: 'Fun Quiz', href: '/quiz/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Home', href: '/', kind: 'home' },
+  { label: 'Top Headlines', href: '/news/', kind: 'news' },
+  { label: 'Blogs', href: '/blogs/', kind: 'blogs' },
+  { label: 'Pahadi Food', href: '/pahadi-food/', kind: 'food' },
+  { label: 'Weather', href: '/weather/', kind: 'weather' },
+  { label: 'Fun Quiz', href: '/quiz/', kind: 'quiz' },
+  { label: 'About', href: '/about/', kind: 'about' },
+  { label: 'Contact', href: '/contact/', kind: 'contact' },
 ];
+
+const brandTitleChars = [...'All About Uttarakhand'].map((ch, idx) => ({
+  ch,
+  delayMs: idx * 30,
+}));
 
 const tickerPosts = (await getCollection('posts'))
   .filter((p) => p.data.category === 'news')
@@ -148,16 +153,162 @@ const fullTitle =
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="brand">
-          <img
-            src="/header-brand-logo.png"
-            alt="All About Uttarakhand — Uttarakhand Live News & Culture"
-            width="96"
-            height="54"
-            class="brand-logo-img"
-          />
+        <a href="/" class="brand aau-logo-trigger" aria-label="All About Uttarakhand — Home">
+          <div class="brand-svg-wrap" aria-hidden="true">
+            <svg class="aau-svg-card" width="100" height="56" viewBox="0 0 220 124" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="aauNightSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#071529" />
+                  <stop offset="100%" stop-color="#102C57" />
+                </linearGradient>
+                <linearGradient id="aauDawnSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1E293B" />
+                  <stop offset="35%" stop-color="#9F1239" />
+                  <stop offset="72%" stop-color="#EA580C" />
+                  <stop offset="100%" stop-color="#FDE047" />
+                </linearGradient>
+                <radialGradient id="aauSunHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.80" />
+                  <stop offset="55%" stop-color="#FB923C" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#EA580C" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="aauCloudLit" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+                  <stop offset="52%" stop-color="#FEF3C7" stop-opacity="0.72" />
+                  <stop offset="85%" stop-color="#FBCFE8" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#FDE68A" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="aauValleyMist" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.68" />
+                  <stop offset="55%" stop-color="#FDE68A" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#0B1C36" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="aauWordBeam" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FDE047" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#FEF08A" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#FDE047" stop-opacity="0" />
+                </linearGradient>
+                <filter id="aauSoftCloud" x="-20%" y="-30%" width="140%" height="160%">
+                  <feGaussianBlur stdDeviation="1.15" />
+                </filter>
+                <filter id="aauValleyBlur" x="-25%" y="-40%" width="150%" height="180%">
+                  <feGaussianBlur stdDeviation="2.8" />
+                </filter>
+                <clipPath id="aauCardClip">
+                  <rect width="220" height="124" rx="18" />
+                </clipPath>
+                <mask id="aauTextMask">
+                  <rect width="220" height="124" fill="#000" />
+                  <g class="svg-txt-top">
+                    <text x="110" y="85" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17.5" font-weight="900" letter-spacing="0.8" fill="#FFF">ALL ABOUT</text>
+                  </g>
+                  <g class="svg-txt-main">
+                    <text x="110" y="105" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="21" font-weight="900" letter-spacing="-0.3" fill="#FFF">UTTARAKHAND</text>
+                  </g>
+                </mask>
+                <clipPath id="aauBarClip">
+                  <rect x="18" y="112" width="184" height="5.2" rx="2.5" />
+                </clipPath>
+              </defs>
+
+              <g clip-path="url(#aauCardClip)">
+                <rect width="220" height="124" fill="#0B1C36" />
+                <rect width="220" height="70" fill="url(#aauNightSky)" />
+                <rect class="dawn-sky" width="220" height="72" fill="url(#aauDawnSky)" />
+
+                <g class="rising-sun-grp">
+                  <circle cx="142" cy="24" r="28" fill="url(#aauSunHalo)" />
+                  <g class="sun-rays" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.8">
+                    <line x1="142" y1="3" x2="142" y2="9" />
+                    <line x1="142" y1="39" x2="142" y2="45" />
+                    <line x1="121" y1="24" x2="127" y2="24" />
+                    <line x1="157" y1="24" x2="163" y2="24" />
+                    <line x1="127" y1="9" x2="131.5" y2="13.5" />
+                    <line x1="152.5" y1="34.5" x2="157" y2="39" />
+                    <line x1="157" y1="9" x2="152.5" y2="13.5" />
+                    <line x1="131.5" y1="34.5" x2="127" y2="39" />
+                  </g>
+                  <circle cx="142" cy="24" r="11.8" fill="#EF4444" stroke="#FDE047" stroke-width="1.4" />
+                  <text x="142" y="27.3" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="7.8" font-weight="900" fill="#FFFFFF">LIVE</text>
+                </g>
+
+                <g class="mtn-back">
+                  <polygon points="6,68 50,34 90,60 134,42 170,27 214,68" fill="#1D4ED8" />
+                  <polygon points="50,34 37,45 45,43 50,49 57,42 64,44" fill="#DBEAFE" />
+                  <polygon points="170,27 155,40 164,38 170,44 177,38 185,41" fill="#E0F2FE" />
+                </g>
+
+                <g class="clouds-mid-plane">
+                  <g class="cloud-drift-1" filter="url(#aauSoftCloud)">
+                    <path d="M 8 52 C 14 52, 17 45, 25 45 C 28 39, 38 38, 44 43 C 49 41, 57 43, 60 48 C 66 48, 72 51, 76 55 L 6 56 Z" fill="url(#aauCloudLit)" />
+                  </g>
+                  <g class="cloud-drift-2" filter="url(#aauValleyBlur)">
+                    <ellipse cx="148" cy="49" rx="46" ry="8.5" fill="url(#aauValleyMist)" />
+                  </g>
+                </g>
+
+                <g class="mtn-front">
+                  <polygon points="28,70 98,14 168,70" fill="#0F2952" />
+                  <polygon points="98,14 168,70 128,70 98,36" fill="#1E3A8A" />
+                  <polygon points="98,14 68,40 80,37 89,46 98,33 109,45 117,37 129,40" fill="#FFFFFF" />
+                  <polygon class="snow-gold-tint" points="98,14 129,40 117,37 109,45 98,33" fill="#FDE047" fill-opacity="0.72" />
+                </g>
+
+                <g class="clouds-fore-plane">
+                  <g class="cloud-drift-2" filter="url(#aauSoftCloud)">
+                    <path d="M 122 59 C 128 58, 132 53, 140 53 C 144 47, 156 46, 163 51 C 169 49, 177 51, 181 55 C 188 55, 195 57, 200 60 L 120 61 Z" fill="url(#aauCloudLit)" />
+                  </g>
+                  <g class="cloud-drift-3" filter="url(#aauValleyBlur)">
+                    <path d="M 16 66 Q 45 55, 78 61 T 142 60 T 206 65 L 206 70 L 16 70 Z" fill="url(#aauValleyMist)" />
+                  </g>
+                </g>
+
+                <g class="snow-layer">
+                  <circle class="sf-1" cx="24" cy="2" r="2.3" fill="#FFFFFF" />
+                  <circle class="sf-2" cx="42" cy="2" r="1.7" fill="#E0F2FE" />
+                  <circle class="sf-3" cx="58" cy="2" r="2.6" fill="#FFFFFF" />
+                  <circle class="sf-4" cx="74" cy="2" r="1.6" fill="#BAE6FD" />
+                  <circle class="sf-5" cx="90" cy="2" r="2.4" fill="#FFFFFF" />
+                  <circle class="sf-6" cx="106" cy="2" r="1.8" fill="#E0F2FE" />
+                  <circle class="sf-7" cx="122" cy="2" r="2.5" fill="#FFFFFF" />
+                  <circle class="sf-8" cx="138" cy="2" r="1.6" fill="#BAE6FD" />
+                  <circle class="sf-9" cx="154" cy="2" r="2.3" fill="#FFFFFF" />
+                  <circle class="sf-10" cx="170" cy="2" r="1.8" fill="#E0F2FE" />
+                  <circle class="sf-11" cx="186" cy="2" r="2.5" fill="#FFFFFF" />
+                  <circle class="sf-12" cx="200" cy="2" r="1.7" fill="#BAE6FD" />
+                  <circle class="sf-13" cx="66" cy="2" r="2.1" fill="#FFFFFF" />
+                  <circle class="sf-14" cx="146" cy="2" r="2.1" fill="#FFFFFF" />
+                </g>
+
+                <rect x="0" y="68" width="220" height="56" fill="#0B1C36" />
+                <g class="svg-txt-top">
+                  <text x="110" y="85" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17.5" font-weight="900" letter-spacing="0.8" fill="#38BDF8">ALL ABOUT</text>
+                </g>
+                <g class="svg-txt-main">
+                  <text x="110" y="105" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="21" font-weight="900" letter-spacing="-0.3" fill="#FFFFFF">UTTARAKHAND</text>
+                </g>
+                <g mask="url(#aauTextMask)">
+                  <polygon class="svg-shine-beam" points="0,68 48,68 28,112 -20,112" fill="url(#aauWordBeam)" />
+                </g>
+                <rect x="18" y="112" width="184" height="5.2" rx="2.5" fill="#EF4444" />
+                <g clip-path="url(#aauBarClip)">
+                  <rect class="svg-bar-streak" x="0" y="112" width="52" height="5.2" fill="url(#aauWordBeam)" />
+                </g>
+              </g>
+            </svg>
+          </div>
           <div class="brand-text">
-            <span class="brand-name">All About Uttarakhand</span>
+            <span class="sr-only">All About Uttarakhand</span>
+            <span class="brand-name" aria-hidden="true">
+              {brandTitleChars.map((item) =>
+                item.ch === ' ' ? (
+                  <span class="w-space">&nbsp;</span>
+                ) : (
+                  <span class="w-ch" style={`animation-delay:${item.delayMs}ms`}>{item.ch}</span>
+                )
+              )}
+            </span>
+            <span class="brand-underline" aria-hidden="true"></span>
             <span class="brand-sub">Devbhumi • News &amp; Culture</span>
           </div>
         </a>
@@ -166,9 +317,60 @@ const fullTitle =
           {navItems.map((item) => (
             <a
               href={item.href}
-              class={currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'active' : ''}
+              data-kind={item.kind}
+              class={`nav-pill-item ${currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'active' : ''}`}
             >
-              {item.label}
+              {item.kind === 'home' && (
+                <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path class="ico-home-body" d="M12 3 2.5 11h2.8v9.2h13.4V11h2.8L12 3z" />
+                  <rect class="ico-home-door" x="10.2" y="13.8" width="3.6" height="6.4" rx="1" fill="#FFFFFF" fill-opacity="0.35" />
+                </svg>
+              )}
+              {item.kind === 'news' && (
+                <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path class="ico-bolt" d="M13.8 2 4.8 13.5h6.3L9.6 22 19.2 10.2h-6.4L13.8 2z" />
+                </svg>
+              )}
+              {item.kind === 'blogs' && (
+                <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 5a2 2 0 0 1 2-2h6v17H5a2 2 0 0 0-2 2V5z" />
+                  <path class="ico-book-page" d="M13 3h6a2 2 0 0 1 2 2v17a2 2 0 0 0-2-2h-6V3z" />
+                </svg>
+              )}
+              {item.kind === 'food' && (
+                <svg class="nav-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path class="ico-steam-1" d="M9.2 7.5c0-1.5 1.5-2 1.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                  <path class="ico-steam-2" d="M14.4 7.5c0-1.5 1.5-2 1.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                  <path class="ico-bowl" d="M3 10.5h18a8 8 0 0 1-7 7.93V20h3v2H7v-2h3v-1.57a8 8 0 0 1-7-7.93z" fill="currentColor" />
+                </svg>
+              )}
+              {item.kind === 'weather' && (
+                <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <g class="ico-sun">
+                    <circle cx="16.5" cy="7.5" r="3.2" />
+                    <path d="M16.5 2v1.6M16.5 11.4V13M11 7.5h1.6M20.4 7.5H22M12.6 3.6l1.1 1.1M19.3 10.3l1.1 1.1M20.4 3.6l-1.1 1.1M13.7 10.3l-1.1 1.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+                  <path class="ico-cloud" d="M6.2 19.5a4.2 4.2 0 0 1-.4-8.38A5.4 5.4 0 0 1 16.3 12a3.6 3.6 0 1 1 .5 7.5H6.2z" />
+                </svg>
+              )}
+              {item.kind === 'quiz' && (
+                <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path class="ico-star" d="m12 2 2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 16.4 6.4 19.4l1.1-6.3L3 8.7l6.2-.9L12 2z" />
+                </svg>
+              )}
+              {item.kind === 'about' && (
+                <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path class="ico-mtn" d="M12 6.5 21 20H3l5.5-8.5 2.2 3.2L12 6.5z" />
+                  <rect x="11.4" y="2.2" width="1.5" height="5.5" />
+                  <polygon class="ico-flag" points="12.9,2.2 18.5,4.2 12.9,6.2" />
+                </svg>
+              )}
+              {item.kind === 'contact' && (
+                <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path class="ico-plane" d="M2.5 11.6 21 3.5l-4.8 17-5.2-4.4-3.3 3v-4.8l9.3-7.6-10.7 6.3-3.8-1.4z" />
+                </svg>
+              )}
+              <span>{item.label}</span>
             </a>
           ))}
           <a
@@ -200,9 +402,34 @@ const fullTitle =
         {navItems.map((item) => (
           <a
             href={item.href}
-            class={currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'active' : ''}
+            data-kind={item.kind}
+            class={`mobile-nav-item ${currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) ? 'active' : ''}`}
           >
-            {item.label}
+            {item.kind === 'home' && (
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ico-home-body" d="M12 3 2.5 11h2.8v9.2h13.4V11h2.8L12 3z" /></svg>
+            )}
+            {item.kind === 'news' && (
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ico-bolt" d="M13.8 2 4.8 13.5h6.3L9.6 22 19.2 10.2h-6.4L13.8 2z" /></svg>
+            )}
+            {item.kind === 'blogs' && (
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h6v17H5a2 2 0 0 0-2 2V5z" /><path class="ico-book-page" d="M13 3h6a2 2 0 0 1 2 2v17a2 2 0 0 0-2-2h-6V3z" /></svg>
+            )}
+            {item.kind === 'food' && (
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="ico-steam-1" d="M9.2 7.5c0-1.5 1.5-2 1.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><path class="ico-steam-2" d="M14.4 7.5c0-1.5 1.5-2 1.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><path class="ico-bowl" d="M3 10.5h18a8 8 0 0 1-7 7.93V20h3v2H7v-2h3v-1.57a8 8 0 0 1-7-7.93z" fill="currentColor" /></svg>
+            )}
+            {item.kind === 'weather' && (
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle class="ico-sun" cx="16.5" cy="7.5" r="3.4" /><path class="ico-cloud" d="M6.2 19.5a4.2 4.2 0 0 1-.4-8.38A5.4 5.4 0 0 1 16.3 12a3.6 3.6 0 1 1 .5 7.5H6.2z" /></svg>
+            )}
+            {item.kind === 'quiz' && (
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ico-star" d="m12 2 2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 16.4 6.4 19.4l1.1-6.3L3 8.7l6.2-.9L12 2z" /></svg>
+            )}
+            {item.kind === 'about' && (
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ico-mtn" d="M12 6.5 21 20H3l5.5-8.5 2.2 3.2L12 6.5z" /><rect x="11.4" y="2.2" width="1.5" height="5.5" /><polygon class="ico-flag" points="12.9,2.2 18.5,4.2 12.9,6.2" /></svg>
+            )}
+            {item.kind === 'contact' && (
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ico-plane" d="M2.5 11.6 21 3.5l-4.8 17-5.2-4.4-3.3 3v-4.8l9.3-7.6-10.7 6.3-3.8-1.4z" /></svg>
+            )}
+            <span>{item.label}</span>
           </a>
         ))}
         <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener" class="nav-ig-btn" style="justify-content:center; margin-top:6px;">
