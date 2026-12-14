@@ -23,7 +23,7 @@
   --radius-lg: 22px;
   --font-display: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-  --container: 1220px;
+  --container: 1400px;
 }
 
 *, *::before, *::after {
@@ -61,7 +61,7 @@ a {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 clamp(16px, 2vw, 24px);
 }
 
 /* Top Utility Bar */
