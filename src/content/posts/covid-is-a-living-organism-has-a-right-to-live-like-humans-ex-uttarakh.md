@@ -3,14 +3,14 @@ title: "Covid is a living organism, has a right to live like humans, ex-Uttarakh
 date: "2021-05-14T19:03:00+00:00"
 category: "news"
 description: "Former Uttarakhand chief minister Trivendra Singh Rawat on Thursday said that coronavirus is a living organism which has a right to live. “Seen from a philosophical angle..."
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/pti03092021000138a-1-985720-1620974786.jpg"
+image: "/uploads/wp/2021/05/pti03092021000138a-1-985720-1620974786.jpg"
 featured: false
 tags: ["all about uttarakhand","allaboututtarakhand","trivendra singh rawat","uttarakhand"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/05/14/covid-is-a-living-organism-has-a-right-to-live-like-humans-ex-uttarakhand-cm-rawat-says/"
 urlSlug: "covid-is-a-living-organism-has-a-right-to-live-like-humans-ex-uttarakh"
 ---
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="700" height="394" data-attachment-id="503" data-permalink="https://allaboututtarakhandin.wordpress.com/pti03092021000138a-1-985720-1620974786/" data-orig-file="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/pti03092021000138a-1-985720-1620974786.jpg" data-orig-size="700,394" data-comments-opened="1" data-image-title="pti03092021000138a-1-985720-1620974786" data-image-description="" data-image-caption="" data-large-file="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/pti03092021000138a-1-985720-1620974786.jpg?w=700" src="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/pti03092021000138a-1-985720-1620974786.jpg?w=700" alt="" class="wp-image-503" srcset="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/pti03092021000138a-1-985720-1620974786.jpg 700w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/pti03092021000138a-1-985720-1620974786.jpg?w=150 150w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/pti03092021000138a-1-985720-1620974786.jpg?w=300 300w" sizes="auto, (max-width: 700px) 100vw, 700px" /></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="700" height="394" data-attachment-id="503" data-permalink="https://allaboututtarakhandin.wordpress.com/pti03092021000138a-1-985720-1620974786/" data-orig-file="/uploads/wp/2021/05/pti03092021000138a-1-985720-1620974786.jpg" data-orig-size="700,394" data-comments-opened="1" data-image-title="pti03092021000138a-1-985720-1620974786" data-image-description="" data-image-caption="" data-large-file="/uploads/wp/2021/05/pti03092021000138a-1-985720-1620974786.jpg" src="/uploads/wp/2021/05/pti03092021000138a-1-985720-1620974786.jpg" alt="" class="wp-image-503" srcset="/uploads/wp/2021/05/pti03092021000138a-1-985720-1620974786.jpg 700w, /uploads/wp/2021/05/pti03092021000138a-1-985720-1620974786.jpg 150w, /uploads/wp/2021/05/pti03092021000138a-1-985720-1620974786.jpg 300w" sizes="auto, (max-width: 700px) 100vw, 700px" /></figure>
 
 
 

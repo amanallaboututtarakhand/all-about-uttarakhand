@@ -3,14 +3,14 @@ title: "Amid COVID surge, portals of Gangotri Dham opens in Uttarakhand"
 date: "2021-05-15T18:33:15+00:00"
 category: "news"
 description: "Amid deadly second wave of COVID-19 across country, portals of Gangotri Dham, the main pilgrimage of Chardham Yatra, were opened on the morning of May 15. The ‘doli yatra..."
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/e1z-9y9xoaadlk0.jpg"
+image: "/uploads/wp/2021/05/e1z-9y9xoaadlk0.jpg"
 featured: false
 tags: ["all about utttarakhand","allaboututtarakhand","char dham","chardham yatra","chardham yatra 2021","gangotri dham 2021","gangotri temple 2021","gangotri yamunotri 2021"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/05/15/amid-covid-surge-portals-of-gangotri-dham-opens-in-uttarakhand/"
 urlSlug: "amid-covid-surge-portals-of-gangotri-dham-opens-in-uttarakhand"
 ---
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="768" height="1024" data-attachment-id="487" data-permalink="https://allaboututtarakhandin.wordpress.com/e1z-9y9xoaadlk0/" data-orig-file="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/e1z-9y9xoaadlk0.jpg" data-orig-size="780,1040" data-comments-opened="1" data-image-title="e1z-9y9xoaadlk0" data-image-description="" data-image-caption="" data-large-file="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/e1z-9y9xoaadlk0.jpg?w=768" src="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/e1z-9y9xoaadlk0.jpg?w=768" alt="" class="wp-image-487" srcset="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/e1z-9y9xoaadlk0.jpg?w=768 768w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/e1z-9y9xoaadlk0.jpg?w=112 112w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/e1z-9y9xoaadlk0.jpg?w=225 225w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/e1z-9y9xoaadlk0.jpg 780w" sizes="auto, (max-width: 768px) 100vw, 768px" /></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="768" height="1024" data-attachment-id="487" data-permalink="https://allaboututtarakhandin.wordpress.com/e1z-9y9xoaadlk0/" data-orig-file="/uploads/wp/2021/05/e1z-9y9xoaadlk0.jpg" data-orig-size="780,1040" data-comments-opened="1" data-image-title="e1z-9y9xoaadlk0" data-image-description="" data-image-caption="" data-large-file="/uploads/wp/2021/05/e1z-9y9xoaadlk0.jpg" src="/uploads/wp/2021/05/e1z-9y9xoaadlk0.jpg" alt="" class="wp-image-487" srcset="/uploads/wp/2021/05/e1z-9y9xoaadlk0.jpg 768w, /uploads/wp/2021/05/e1z-9y9xoaadlk0.jpg 112w, /uploads/wp/2021/05/e1z-9y9xoaadlk0.jpg 225w, /uploads/wp/2021/05/e1z-9y9xoaadlk0.jpg 780w" sizes="auto, (max-width: 768px) 100vw, 768px" /></figure>
 
 
 

@@ -3,7 +3,7 @@ title: "On this day Sushant Singh Rajput's Kedarnath movie was released; Here is
 date: "2022-12-08T10:59:04+00:00"
 category: "blogs"
 description: "On this day in 2018 Sushant Singh Rajput'sKedarnath movie was released.The movie 'Kedarnath' directed by Abhishek Kapoor was shot in Uttarakhand.Here is the Kedarnath Mov..."
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2022/12/polish_20221208_162715781.jpg"
+image: "/uploads/wp/2022/12/polish_20221208_162715781.jpg"
 featured: false
 tags: ["all about uttarakhand","garhwal","kedarnath dham","kedarnath uttarakhand","On this day Sushant Singh Rajput's Kedarnath movie was released; Here is the VFX Breakdown of the movie you must watch to see the beauty of Uttarakhand","pahadi","rudraprayag","sara Ali Khan"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2022/12/08/on-this-day-sushant-singh-rajputs-kedarnath-movie-was-released-here-is-the-vfx-breakdown-of-the-movie-you-must-watch-to-see-the-beauty-of-uttarakhand/"

@@ -3,14 +3,14 @@ title: "‘America enslaved India for 200 years’: Uttarakhand CM’s gaffe tri
 date: "2021-03-23T10:50:13+00:00"
 category: "news"
 description: "In a gaffe during his speech at an event in Nainital, the new Uttarakhand CM apparently confused Britain with the US, saying that America ruled over India for over 200 ye..."
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/dvdsgsd.jpg"
+image: "/uploads/wp/2021/03/dvdsgsd.jpg"
 featured: false
 tags: ["all about utttarakhand","allaboututtarakhand","uttarakhand","uttarakhand chief minister","uttarakhand cm","uttarakhand latest updates","uttarakhand news","uttarakhand tirath singh rawat"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/03/23/america-enslaved-india-for-200-years-uttarakhand-cms-gaffe-triggers-meme-fest-online/"
 urlSlug: "america-enslaved-india-for-200-years-uttarakhand-cms-gaffe-triggers-me"
 ---
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="1024" height="569" data-attachment-id="379" data-permalink="https://allaboututtarakhandin.wordpress.com/dvdsgsd/" data-orig-file="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/dvdsgsd.jpg" data-orig-size="1200,667" data-comments-opened="1" data-image-title="dvdsgsd" data-image-description="" data-image-caption="" data-large-file="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/dvdsgsd.jpg?w=1024" src="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/dvdsgsd.jpg?w=1024" alt="" class="wp-image-379" srcset="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/dvdsgsd.jpg?w=1024 1024w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/dvdsgsd.jpg?w=150 150w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/dvdsgsd.jpg?w=300 300w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/dvdsgsd.jpg?w=768 768w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/dvdsgsd.jpg 1200w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="1024" height="569" data-attachment-id="379" data-permalink="https://allaboututtarakhandin.wordpress.com/dvdsgsd/" data-orig-file="/uploads/wp/2021/03/dvdsgsd.jpg" data-orig-size="1200,667" data-comments-opened="1" data-image-title="dvdsgsd" data-image-description="" data-image-caption="" data-large-file="/uploads/wp/2021/03/dvdsgsd.jpg" src="/uploads/wp/2021/03/dvdsgsd.jpg" alt="" class="wp-image-379" srcset="/uploads/wp/2021/03/dvdsgsd.jpg 1024w, /uploads/wp/2021/03/dvdsgsd.jpg 150w, /uploads/wp/2021/03/dvdsgsd.jpg 300w, /uploads/wp/2021/03/dvdsgsd.jpg 768w, /uploads/wp/2021/03/dvdsgsd.jpg 1200w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
 
 
 

@@ -3,7 +3,7 @@ title: "Uttarakhand government appoints Rishabh pant as state brand ambassador"
 date: "2021-12-21T04:27:20+00:00"
 category: "news"
 description: "Indian wicket-keeper batter Rishabh Pant has vowed to give his best in promoting sports and general health among the people of Uttarakhand. Uttarakhand Chief Minister Pus..."
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/12/pant.webp"
+image: "/uploads/wp/2021/12/pant.jpg"
 featured: false
 tags: ["\" he added. News Source : ANI / Twitter #rishabpant #ipl #msdhoni #viratkohli #rohitsharma #cricket #kumaon #garhwal #urvashirautela #indiancricketteam #shikhardhawan #Dehradun #mumbaiindians #pahadi","\" Pant said in a tweet. \"Coming from a small town of Roorkee","I am confident that the people here have the ability to make the country proud in various fields of life","Reposted from @all_about_uttarakhand_news Indian wicket-keeper batter Rishabh Pant has vowed to give his best in promoting sports and general health among the people of Uttarakhand. Uttarakhand Chief"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/12/21/uttarakhand-government-appoints-rishabh-pant-as-state-brand-ambassador/"

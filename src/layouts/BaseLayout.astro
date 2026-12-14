@@ -7,6 +7,7 @@ interface Props {
   description?: string;
   image?: string;
   preloadImage?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -14,6 +15,7 @@ const {
   description = 'All About Uttarakhand — Uttarakhand’s Own Voice for Top Headlines, Live Weather Forecasts, Culture, Pahadi Food & Devbhumi Stories.',
   image = '/og-banner.png',
   preloadImage,
+  noindex = false,
 } = Astro.props;
 
 const siteOrigin = Astro.site || new URL('https://allaboututtarakhand.com');
@@ -107,6 +109,7 @@ const fullTitle =
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={new URL(currentPath, siteOrigin)} />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />

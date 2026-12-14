@@ -3,7 +3,7 @@ title: "Khatte Meethe Pahadi Aam Ka Saag"
 date: "2021-09-09T05:30:28+00:00"
 category: "pahadi-food"
 description: "Recipe ( पहाड़ी आम का साग बनाने की विधि) :सामग्री:खट्टे – मीठे पके हुए पहाड़ी आम,२ चम्मच तेल,लहसुन,अदरक,जीरा,हल्दी,मिर्च,नमक विधि – पके हुए आमों को धोकर छील लें। कढ़ाई को..."
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/09/1111111.png"
+image: "/uploads/wp/2021/09/1111111.jpg"
 featured: false
 tags: ["#pahadi food","aam","aam ka achar","aam ki chatni","chicken recipe","food","food recipe","garhwali food"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/09/09/khatte-meethe-pahadi-aam-ka-saag/"
@@ -12,7 +12,7 @@ urlSlug: "khatte-meethe-pahadi-aam-ka-saag"
 
 <div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:50%;">
-<figure class="wp-block-image size-large is-resized"><img loading="lazy" data-attachment-id="686" data-permalink="https://allaboututtarakhandin.wordpress.com/1111111/" data-orig-file="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/09/1111111.png" data-orig-size="800,800" data-comments-opened="1" data-image-title="1111111" data-image-description="" data-image-caption="" data-large-file="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/09/1111111.png?w=800" src="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/09/1111111.png?w=750" alt="" class="wp-image-686" width="321" height="321" srcset="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/09/1111111.png?w=321 321w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/09/1111111.png?w=642 642w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/09/1111111.png?w=150 150w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/09/1111111.png?w=300 300w" sizes="auto, (max-width: 321px) 100vw, 321px" /></figure>
+<figure class="wp-block-image size-large is-resized"><img loading="lazy" data-attachment-id="686" data-permalink="https://allaboututtarakhandin.wordpress.com/1111111/" data-orig-file="/uploads/wp/2021/09/1111111.jpg" data-orig-size="800,800" data-comments-opened="1" data-image-title="1111111" data-image-description="" data-image-caption="" data-large-file="/uploads/wp/2021/09/1111111.jpg" src="/uploads/wp/2021/09/1111111.jpg" alt="" class="wp-image-686" width="321" height="321" srcset="/uploads/wp/2021/09/1111111.jpg 321w, /uploads/wp/2021/09/1111111.jpg 642w, /uploads/wp/2021/09/1111111.jpg 150w, /uploads/wp/2021/09/1111111.jpg 300w" sizes="auto, (max-width: 321px) 100vw, 321px" /></figure>
 </div>
 
 

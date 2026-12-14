@@ -7,7 +7,7 @@ image: ""
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2020/03/17/example-post/"
-urlSlug: "example-post"
+urlSlug: "devbhumi-uttarakhand-bollywood-stars-lockdown"
 ---
 
 <div class="wp-block-jetpack-layout-grid alignfull column1-desktop-grid__span-6 column1-desktop-grid__row-1 column2-desktop-grid__span-6 column2-desktop-grid__start-7 column2-desktop-grid__row-1 column1-tablet-grid__span-5 column1-tablet-grid__row-1 column2-tablet-grid__span-3 column2-tablet-grid__start-6 column2-tablet-grid__row-1 column1-mobile-grid__span-4 column1-mobile-grid__row-1 column2-mobile-grid__span-4 column2-mobile-grid__row-2">

@@ -3,7 +3,7 @@ title: "Gen Bipin Rawat: ‘On last visit to his Uttarakhand village, he wanted 
 date: "2021-12-11T06:14:34+00:00"
 category: "news"
 description: "Born in Sainj village, in Uttarakhand’s Pauri Garhwal district, in 1958, Gen Bipin Rawat belonged to a family of Army officers – his father Laxman Singh Rawat had retired..."
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/12/222222222222.jpg"
+image: "/uploads/wp/2021/12/222222222222.jpg"
 featured: false
 tags: ["all weather road uttarakhand","army","bipin rawat","bipin rawat accident","bipin rawat chopper crash","bipin rawat crash","bipin rawat death","bipin rawat death news"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/12/11/gen-bipin-rawat-on-last-visit-to-his-uttarakhand-village-he-wanted-a-road-it-is-nearly-complete-now/"

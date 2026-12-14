@@ -3,7 +3,7 @@ title: "Pulwama martyr Major Dhoundiyal's wife joins Army, pays tribute to husba
 date: "2021-05-29T14:34:27+00:00"
 category: "news"
 description: "The wife of a Pulwama martyr paid a befitting tribute to him as she joined the Indian Army to serve the nation. It was a proud moment for her today when she donned the Ar..."
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/05/nikita-kaul-jpgfasfasfa.jpg"
+image: "/uploads/wp/2021/05/nikita-kaul-jpgfasfasfa.jpg"
 featured: false
 tags: ["2019 pulwama attack","all about uttarakhand","allaboututtarakhand","army","Dehradun","Indian army","indian army motivation","major dhoundiyal wife"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/05/29/pulwama-martyr-major-dhoundiyals-wife-joins-army-pays-tribute-to-husband-indianarmy-uttarakhand/"

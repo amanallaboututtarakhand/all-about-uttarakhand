@@ -3,7 +3,7 @@ title: "Badrinath Dham Receives Fresh Snowfall"
 date: "2022-11-10T06:54:23+00:00"
 category: "news"
 description: "आज श्री बद्रीनाथ धाम में चारो तरफ प्रकृति द्वारा बर्फ से बद्रीनाथ जी का श्रृंगार हुआ ।🙏🏻जय बद्री विशाल 🙏🏻❤️ #Uttarakhand #allaboututtarakhand #pahadi #joshimath #cham..."
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2022/11/polish_20221110_095506756.png"
+image: "/uploads/wp/2022/11/polish_20221110_095506756.jpg"
 featured: false
 tags: ["all about uttarakhand","badrinath dham","badrinath dham snowfall","badrinath temple","badrinatha 2022","chamoli","chamoli Garhwal","chardham yatra"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2022/11/10/badrinath-dham-receives-fresh-snowfall/"

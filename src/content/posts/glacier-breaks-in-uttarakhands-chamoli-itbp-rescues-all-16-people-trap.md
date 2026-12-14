@@ -3,7 +3,7 @@ title: "Glacier breaks in Uttarakhand's Chamoli, ITBP rescues all 16 people trap
 date: "2021-02-08T03:15:25+00:00"
 category: "news"
 description: "At least 7 people were killed while 120 others remain missing after a glacier broke off at Joshimath in Uttarakhand's Chamoli district, triggering massive floods in the r..."
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/02/pooooooo.jpg?w=1024"
+image: "/uploads/wp/2021/02/pooooooo.jpg"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/02/08/glacier-breaks-in-uttarakhands-chamoli-itbp-rescues-all-16-people-trapped-inside-tapovan-tunnel/"
@@ -114,7 +114,7 @@ urlSlug: "glacier-breaks-in-uttarakhands-chamoli-itbp-rescues-all-16-people-trap
 
 
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="940" height="788" data-attachment-id="355" data-permalink="https://allaboututtarakhandin.wordpress.com/pooooooo/" data-orig-file="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/02/pooooooo.jpg" data-orig-size="940,788" data-comments-opened="1" data-image-meta="{&quot;orientation&quot;:&quot;1&quot;}" data-image-title="pooooooo" data-image-description="" data-image-caption="" data-large-file="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/02/pooooooo.jpg?w=940" src="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/02/pooooooo.jpg?w=940" alt="" class="wp-image-355" srcset="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/02/pooooooo.jpg 940w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/02/pooooooo.jpg?w=150 150w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/02/pooooooo.jpg?w=300 300w, https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/02/pooooooo.jpg?w=768 768w" sizes="auto, (max-width: 940px) 100vw, 940px" /></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="940" height="788" data-attachment-id="355" data-permalink="https://allaboututtarakhandin.wordpress.com/pooooooo/" data-orig-file="/uploads/wp/2021/02/pooooooo.jpg" data-orig-size="940,788" data-comments-opened="1" data-image-meta="{&quot;orientation&quot;:&quot;1&quot;}" data-image-title="pooooooo" data-image-description="" data-image-caption="" data-large-file="/uploads/wp/2021/02/pooooooo.jpg" src="/uploads/wp/2021/02/pooooooo.jpg" alt="" class="wp-image-355" srcset="/uploads/wp/2021/02/pooooooo.jpg 940w, /uploads/wp/2021/02/pooooooo.jpg 150w, /uploads/wp/2021/02/pooooooo.jpg 300w, /uploads/wp/2021/02/pooooooo.jpg 768w" sizes="auto, (max-width: 940px) 100vw, 940px" /></figure>
 
 
 

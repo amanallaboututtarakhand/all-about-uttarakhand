@@ -2,7 +2,7 @@
 title: "Latest Visuals of Adi Kailash in the Pithoragarh District of Uttarakhand."
 date: "2022-11-13T04:38:52+00:00"
 category: "blogs"
-description: "View this post on Instagram"
+description: "Watch the latest visuals of Adi Kailash in Uttarakhand’s Pithoragarh district — breathtaking Himalayan peaks and serene mountain scenery."
 image: ""
 featured: false
 tags: ["adi kailash","adi kailash pithoragarh","adi kailash yatra","bholenath","Chota Kailash at Himalayan mountain range in the Pithoragarh District of Uttarakhand. Wonderful","kumaon","Latest Visuals of Adi Kailash also known as Shiva Kailash","lord Shiva"]

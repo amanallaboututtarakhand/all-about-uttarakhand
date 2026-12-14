@@ -3,20 +3,20 @@ title: "Char Dham Yatra 2023 Registration Update #Chardhamyatra #Kedarnath #badr
 date: "2023-02-23T15:39:00+00:00"
 category: "news"
 description: "Story"
-image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/wp_story1677166633748_0-1_mp4_std.original.jpg?w=1024"
+image: "/uploads/wp/2023/02/wp_story1677166633748_0-1_mp4_std.original.jpg"
 featured: false
 tags: ["all about uttarakhand","badrinath","chadam yatra","chardham yatra 2023","chardham yatra registration","chardham yatra registration 2023","kedarnath l","kedarnath yatra"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2023/02/23/char-dham-yatra-2023-registration-update-chardhamyatra-kedarnath-badrinath-gangotri-yamunotri-uttarakhand/"
 urlSlug: "char-dham-yatra-2023-registration-update-chardhamyatra-kedarnath-badri"
 ---
 
-<div class="wp-block-jetpack-story wp-story aligncenter" data-id="wp-story-882-1" data-settings="{&#34;slides&#34;:[{&#34;alt&#34;:&#34;&#34;,&#34;caption&#34;:&#34;&#34;,&#34;id&#34;:&#34;884&#34;,&#34;link&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/wp_story1677166633748_0-1.mp4&#34;,&#34;mime&#34;:&#34;video/mp4&#34;,&#34;type&#34;:&#34;video&#34;,&#34;url&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/wp_story1677166633748_0-1.mp4&#34;,&#34;width&#34;:720,&#34;height&#34;:1280,&#34;title&#34;:&#34;wp_story1677166633748_0&#34;,&#34;poster&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/wp_story1677166633748_0-1_mp4_std.original.jpg?w=360&#34;}]}">
+<div class="wp-block-jetpack-story wp-story aligncenter" data-id="wp-story-882-1" data-settings="{&#34;slides&#34;:[{&#34;alt&#34;:&#34;&#34;,&#34;caption&#34;:&#34;&#34;,&#34;id&#34;:&#34;884&#34;,&#34;link&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/wp_story1677166633748_0-1.mp4&#34;,&#34;mime&#34;:&#34;video/mp4&#34;,&#34;type&#34;:&#34;video&#34;,&#34;url&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/wp_story1677166633748_0-1.mp4&#34;,&#34;width&#34;:720,&#34;height&#34;:1280,&#34;title&#34;:&#34;wp_story1677166633748_0&#34;,&#34;poster&#34;:&#34;/uploads/wp/2023/02/wp_story1677166633748_0-1_mp4_std.original.jpg">
 			<div class="wp-story-app">
 				<div class="wp-story-display-contents" style="display: contents;">
 					<a class="wp-story-container" href="https://allaboututtarakhandin.wordpress.com/2023/02/23/char-dham-yatra-2023-registration-update-chardhamyatra-kedarnath-badrinath-gangotri-yamunotri-uttarakhand/?wp-story-load-in-fullscreen=true&amp;wp-story-play-on-load=true" title="Play story in new tab">
 						<div class="wp-story-meta">
 							<div class="wp-story-icon">
-								<img loading="lazy" alt="Site icon" src="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2020/04/final.jpg?w=80" width="40" height="40">
+								<img loading="lazy" alt="Site icon" src="/uploads/wp/2020/04/final.jpg" width="40" height="40">
 							</div>
 							<div>
 								<div class="wp-story-title">
@@ -30,7 +30,7 @@ urlSlug: "char-dham-yatra-2023-registration-update-chardhamyatra-kedarnath-badri
 				title="wp_story1677166633748_0"
 				alt=""
 				class="wp-block-jetpack-story_image wp-story-image wp-story-crop-wide"
-				src="https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2023/02/wp_story1677166633748_0-1_mp4_std.original.jpg?w=360"
+				src="/uploads/wp/2023/02/wp_story1677166633748_0-1_mp4_std.original.jpg"
 			/></figure>
 		</div>
 						</div>

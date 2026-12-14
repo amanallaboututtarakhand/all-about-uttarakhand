@@ -2,7 +2,7 @@
 title: "Year Ender 2021 : From IAF chopper crash to Devastating Covid-19 Second Wave, here's a look back to the 2021"
 date: "2021-12-31T18:30:14+00:00"
 category: "news"
-description: "View this post on Instagram"
+description: "Year Ender 2021 Uttarakhand recap: from the tragic IAF chopper crash involving Gen. Bipin Rawat to the Covid-19 second wave and key moments of the year."
 image: ""
 featured: false
 tags: []

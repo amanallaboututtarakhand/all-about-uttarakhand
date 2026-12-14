@@ -218,6 +218,19 @@ function buildRecipeSchema(): Record<string, unknown> | null {
 }
 
 const recipeSchema = buildRecipeSchema();
+
+// Auto-protect thin / embed-only posts (<80 readable words) from AdSense "Low Value Content" rejections
+const readableText = rawBody
+  .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+  .replace(/<blockquote[^>]*instagram-media[\s\S]*?<\/blockquote>/gi, ' ')
+  .replace(/<iframe[\s\S]*?<\/iframe>/gi, ' ')
+  .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/[#*_`>|[\]()!]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+const readableWordCount = readableText ? readableText.split(' ').length : 0;
+const isThinPost = readableWordCount < 80;
 ---
 
 <BaseLayout
@@ -225,6 +238,7 @@ const recipeSchema = buildRecipeSchema();
   description={post.data.description}
   image={post.data.image || undefined}
   preloadImage={post.data.image || undefined}
+  noindex={isThinPost}
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
