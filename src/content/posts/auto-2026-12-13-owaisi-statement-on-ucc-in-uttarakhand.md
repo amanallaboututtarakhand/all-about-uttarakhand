@@ -1,17 +1,19 @@
 ---
-title: "उत्तराखंड में यूसीसी पर ओवैसी का तीखा बयान, चुनावी घोषणाओं पर चर्चा तेज"
-urlSlug: "owaisi-statement-on-ucc-in-uttarakhand"
-date: "2026-12-13T13:56:10.995Z"
-category: "news"
-description: "एआईएमआईएम प्रमुख असदुद्दीन ओवैसी ने उत्तराखंड में समान नागरिक संहिता (UCC) पर बड़ा बयान दिया है, जिससे राजनीतिक सरगर्मी बढ़ गई है।"
-image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Mountains_%28Camel_back_road%2C_Mussoorie%2C_Dehradun%2C_Uttarakhand%2C_India%29_2013.jpg/1280px-Mountains_%28Camel_back_road%2C_Mussoorie%2C_Dehradun%2C_Uttarakhand%2C_India%29_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-youtubeUrl: ""
-instagramUrl: ""
+title: उत्तराखंड में यूसीसी पर ओवैसी का तीखा बयान, चुनावी घोषणाओं पर चर्चा तेज
+urlSlug: owaisi-statement-on-ucc-in-uttarakhand
+date: 2026-12-13T00:00:00Z
+category: news
+description: >-
+  एआईएमआईएम प्रमुख असदुद्दीन ओवैसी ने उत्तराखंड में समान नागरिक संहिता (UCC) पर
+  बड़ा बयान दिया है, जिससे राजनीतिक सरगर्मी बढ़ गई है।
+image: /uploads/Screenshot 2026-12-14 220221.pngcsdv.png
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - UCC Uttarakhand
+  - Asaduddin Owaisi
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","UCC Uttarakhand","Asaduddin Owaisi"]
-originalUrl: "https://news.google.com/rss/articles/CBMizAFBVV95cUxNVXh5dTJZNjRIdWxyQTN2cjBXVl9TWURjNWpEcXpaTWsxMHY2VGdZdW5heWZDWVh3d2k3Um14ZThGc2hPcUFYX1NoT0VzT2dGN0thTVRpNGtTLUN2LVJhYkhSM09vdURMUjRkeHd4Q19zeDNXSHhHc0I4cm9vUUo1WU9wOGRpcVU5eUR5b3RGUXVkQUU5U0hjTjFfTDM4V0JyelZxRGkyV2hYYTFBWnAxRTUyUThlWUdRXzlTUmJVUTVyVWZabEFDWU5rVGI?oc=5"
 ---
-
 उत्तराखंड की राजनीति में समान नागरिक संहिता यानी यूसीसी (UCC) को लेकर चर्चाएं एक बार फिर से तेज हो गई हैं। हाल ही में ऑल इंडिया मजलिस-ए-इत्तेहादुल मुस्लिमइन (AIMIM) के प्रमुख असदुद्दीन ओवैसी ने उत्तराखंड के संदर्भ में यूसीसी को लेकर एक बड़ा बयान दिया है। उनके इस बयान के बाद राज्य के राजनीतिक गलियारों में सुगबुगाहट शुरू हो गई है।
 
 ## यूसीसी और राजनीतिक सरगर्मी
