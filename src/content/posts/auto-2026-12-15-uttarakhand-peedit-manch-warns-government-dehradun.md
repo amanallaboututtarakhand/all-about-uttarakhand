@@ -1,17 +1,21 @@
 ---
-title: "उत्तराखंड पीड़ित मंच की सरकार को चेतावनी, 4 दिन में मांगें पूरी न होने पर उग्र आंदोलन"
-urlSlug: "uttarakhand-peedit-manch-warns-government-dehradun"
-date: "2026-12-15T14:25:36.966Z"
-category: "news"
-description: "उत्तराखंड पीड़ित मंच ने सरकार को 4 दिन का अल्टीमेटम दिया है। मांगें पूरी न होने पर सामूहिक मुंडन कराकर आंदोलन की चेतावनी दी गई है।"
-image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Changuch%2C_Uttarakhand%2C_India.jpg/1280px-Changuch%2C_Uttarakhand%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-youtubeUrl: ""
-instagramUrl: ""
+title: >-
+  उत्तराखंड पीड़ित मंच की सरकार को चेतावनी, 4 दिन में मांगें पूरी न होने पर उग्र
+  आंदोलन
+urlSlug: uttarakhand-peedit-manch-warns-government-dehradun
+date: 2026-12-15T00:00:00Z
+category: news
+description: >-
+  उत्तराखंड पीड़ित मंच ने सरकार को 4 दिन का अल्टीमेटम दिया है। मांगें पूरी न
+  होने पर सामूहिक मुंडन कराकर आंदोलन की चेतावनी दी गई है।
+image: /uploads/Screenshot_20261215-210151_Facebook.png
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - Dehradun News
+  - Uttarakhand Peedit Manch
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","Dehradun News","Uttarakhand Peedit Manch"]
-originalUrl: "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNaFVWeDh4Mks4ZXpkcmFkLU95ZWstelY2MHZYTTRDWEN6WkhjOTBKRVJjVWFlMWl0SHpiZ3UxVVJKbTRYM280blpoRkhSZjBocVdHeDNfQXlHTC1vN2VKT2VDS2JyT0R6NnV4TFFQZVBDeXo3VWlGNlJvdEw1b3l3MUFFZVg3M0JJY0ZHNHNvd2dZMzlxakhSV0gweDNFM3p0bW13TXQwaWd1ZnotMUdzdDBaSWFSNVFDQVZNajhTLVZKNms0MFZpSU4yTEV1VnU1TGxPUU8wbkNIaHN60gHiAUFVX3lxTE5najJZQmM4ZjVNSVEta1VTcG16dGo5NkdMaGNxYkVNVTk3WW5CQW1RUm5OQUlqSm9pT19rTWViMGg0RDBmd2k1aW9BR1VzeGVUZUdyN1kzS2FYcVkwMldFUnNiaGcteDV2S3lhV2ZmUGY1T3hET3JpTlZZT3YzWVp6Wk5iNnBZeUVya2trOW9JZGJ4TnNOTjdDWUtKQ0JBbGZCTGVzZW04NVpycThHcGZJaElid1RWR3lRS1NVellwVk9VMWZWTG02b3ZiSk9Qb0hOeGk4dTBkdDdiZWVRMXZDSXc?oc=5"
 ---
-
 उत्तराखंड में अपनी विभिन्न मांगों को लेकर आंदोलित विभिन्न संगठनों और पीड़ितों का गुस्सा लगातार बढ़ता जा रहा है। इसी क्रम में 'उत्तराखंड पीड़ित मंच' ने राज्य सरकार को एक बार फिर कड़ा अल्टीमेटम जारी किया है। मंच की ओर से साफ कहा गया है कि यदि तय समय सीमा के भीतर उनकी समस्याओं का समाधान नहीं किया गया, तो वे बड़े और कड़े कदम उठाने के लिए बाध्य होंगे।
 
 ## सरकार को मिला 4 दिन का अल्टीमेटम
