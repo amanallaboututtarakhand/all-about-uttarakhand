@@ -1,0 +1,1310 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import {
+  UTTARAKHAND_DISTRICTS,
+  DATA_VERIFIED_LABEL,
+  type DistrictInfo,
+} from '../../data/uttarakhand-districts';
+
+export function getStaticPaths() {
+  return UTTARAKHAND_DISTRICTS.map((district) => ({
+    params: { slug: district.slug },
+    props: { district },
+  }));
+}
+
+interface Props {
+  district: DistrictInfo;
+}
+
+const { district } = Astro.props;
+
+const allPosts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const relatedPosts = allPosts
+  .filter((post) => {
+    const haystack = [
+      post.data.title,
+      post.data.description || '',
+      ...(post.data.tags || []),
+      post.id,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return district.newsKeywords.some((kw) => haystack.includes(kw.toLowerCase()));
+  })
+  .slice(0, 3);
+
+const otherDistricts = [
+  ...UTTARAKHAND_DISTRICTS.filter((d) => d.division === district.division && d.slug !== district.slug),
+  ...UTTARAKHAND_DISTRICTS.filter((d) => d.division !== district.division),
+];
+
+const partyClass = (party: string) => {
+  if (party === 'BJP') return 'party-bjp';
+  if (party === 'INC') return 'party-inc';
+  if (party === 'BSP') return 'party-bsp';
+  return 'party-ind';
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://allaboututtarakhand.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Blogs', item: 'https://allaboututtarakhand.com/blogs/' },
+    { '@type': 'ListItem', position: 3, name: 'Know Your District', item: 'https://allaboututtarakhand.com/districts/' },
+    { '@type': 'ListItem', position: 4, name: `${district.name} District`, item: `https://allaboututtarakhand.com/districts/${district.slug}/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${district.name} District (${district.hindiName}) — Know Your District | Geography, MLAs, MPs & Guide`}
+  description={`Complete interactive guide to ${district.name} district (${district.division} Division, Uttarakhand): tehsils, blocks, rivers, highways, verified Lok Sabha MP & Vidhan Sabha MLAs, official ${district.officialDomain} portal, top places, and mini quiz.`}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <!-- Custom Gradient District Hero -->
+  <section
+    class="kd-hero"
+    style={`background: linear-gradient(135deg, ${district.accentFrom} 0%, ${district.accentTo} 100%);`}
+  >
+    <svg class="kd-hero-peaks" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,180 L0,120 L140,65 L280,112 L430,38 L610,104 L790,46 L980,108 L1110,58 L1200,96 L1200,180 Z" fill="rgba(255,255,255,0.08)" />
+      <path d="M0,180 L0,140 L190,92 L360,136 L540,74 L740,128 L930,82 L1200,130 L1200,180 Z" fill="rgba(255,255,255,0.06)" />
+    </svg>
+
+    <div class="container kd-hero-inner">
+      <nav class="kd-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/blogs/">Blogs</a>
+        <span>›</span>
+        <a href="/districts/">Know Your District</a>
+        <span>›</span>
+        <span>{district.name}</span>
+      </nav>
+
+      <div class="kd-hero-top">
+        <div>
+          <div class="kd-badge-row">
+            <span class="kd-badge">{district.division} Division</span>
+            <span class="kd-badge">RTO: {district.rtoCode}</span>
+            <span class="kd-badge">Est. {district.formedYear}</span>
+          </div>
+          <h1>
+            <span class="kd-hero-emoji" aria-hidden="true">{district.badgeEmoji}</span>
+            {district.name} District <span class="kd-hindi-title">({district.hindiName})</span>
+          </h1>
+          <p class="kd-hero-tagline">{district.tagline}</p>
+        </div>
+
+        <div class="kd-hero-actions">
+          <a href={`/weather/${district.weatherSlug}/`} class="kd-weather-btn">
+            ⛅ Live {district.name} Weather →
+          </a>
+          <a href={district.officialPortal} target="_blank" rel="noopener noreferrer" class="kd-nic-btn">
+            🏛️ Official Portal ({district.officialDomain}) ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Facts Strip -->
+      <div class="kd-stats-strip">
+        <div class="kd-stat-box">
+          <span>Headquarters</span>
+          <strong>{district.headquarters}</strong>
+        </div>
+        <div class="kd-stat-box">
+          <span>Area</span>
+          <strong>{district.areaSqKm.toLocaleString('en-IN')} km²</strong>
+        </div>
+        <div class="kd-stat-box">
+          <span>Elevation</span>
+          <strong>{district.elevation}</strong>
+        </div>
+        <div class="kd-stat-box">
+          <span>Tehsils</span>
+          <strong>{district.tehsils.length}</strong>
+        </div>
+        <div class="kd-stat-box">
+          <span>Blocks</span>
+          <strong>{district.blocks.length}</strong>
+        </div>
+        <div class="kd-stat-box">
+          <span>Assembly Seats</span>
+          <strong>{district.vidhanSabha.length}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section kd-main-section">
+    <div class="container">
+      <!-- Interactive Section Filter Tabs (All sections remain in DOM for SEO) -->
+      <div class="kd-tabs-bar" id="sectionTabs" role="tablist" aria-label="District sections">
+        <button type="button" class="kd-tab active" data-panel="all">✨ Complete Overview</button>
+        <button type="button" class="kd-tab" data-panel="geo">🗺️ Geography &amp; Connectivity</button>
+        <button type="button" class="kd-tab" data-panel="politics">🏛️ Politics &amp; Admin</button>
+        <button type="button" class="kd-tab" data-panel="tourism">🏔️ Places &amp; Culture</button>
+        <button type="button" class="kd-tab" data-panel="quiz">🎯 Mini Quiz (3 Qs)</button>
+      </div>
+
+      <div class="kd-layout">
+        <!-- Primary Content Column -->
+        <div class="kd-primary">
+          <!-- 1. Overview & Highlights -->
+          <article class="kd-card" data-section="overview">
+            <div class="kd-card-head">
+              <h2>About {district.name} District</h2>
+              <button type="button" class="kd-copy-pin" data-copy={district.pinRange} title="Copy PIN code range">
+                📮 PIN: {district.pinRange} <span class="kd-copy-hint">Copy</span>
+              </button>
+            </div>
+            <p class="kd-prose">{district.overview}</p>
+            <div class="kd-highlights">
+              {district.highlights.map((item) => (
+                <div class="kd-highlight-pill">✓ {item}</div>
+              ))}
+            </div>
+          </article>
+
+          <!-- 2. Geography, Rivers, Highways & Tehsils/Blocks -->
+          <article class="kd-card" data-section="geo">
+            <div class="kd-card-head">
+              <h2>🗺️ Geography, Connectivity &amp; Subdivisions</h2>
+            </div>
+
+            <div class="kd-geo-grid">
+              <div class="kd-sub-box">
+                <h3>🌊 Major Rivers</h3>
+                <div class="kd-tag-list">
+                  {district.rivers.map((r) => (
+                    <span class="kd-tag kd-tag-river">{r}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="kd-sub-box">
+                <h3>🛣️ National Highways</h3>
+                <div class="kd-tag-list">
+                  {district.highways.map((h) => (
+                    <span class="kd-tag kd-tag-hwy">{h}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="kd-sub-box">
+                <h3>🚆 Nearest Railway Access</h3>
+                <p>{district.nearestRail}</p>
+              </div>
+
+              <div class="kd-sub-box">
+                <h3>✈️ Nearest Airport</h3>
+                <p>{district.nearestAirport}</p>
+              </div>
+            </div>
+
+            <!-- Interactive Tehsils / Blocks Toggle -->
+            <div class="kd-subdiv-wrap">
+              <div class="kd-subdiv-header">
+                <div class="kd-seg-toggle" id="subdivToggle">
+                  <button type="button" class="kd-seg-btn active" data-sub="tehsils">
+                    Tehsils ({district.tehsils.length})
+                  </button>
+                  <button type="button" class="kd-seg-btn" data-sub="blocks">
+                    Development Blocks ({district.blocks.length})
+                  </button>
+                </div>
+                <span class="kd-subdiv-hint">Click to switch view</span>
+              </div>
+
+              <div id="tehsilsList" class="kd-tag-list">
+                {district.tehsils.map((t) => (
+                  <span class="kd-tag kd-tag-neutral">{t}</span>
+                ))}
+              </div>
+              <div id="blocksList" class="kd-tag-list" style="display:none;">
+                {district.blocks.map((b) => (
+                  <span class="kd-tag kd-tag-block">{b} Block</span>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Politics & District Administration -->
+          <article class="kd-card" data-section="politics">
+            <div class="kd-card-head">
+              <h2>🏛️ Politics, MPs, MLAs &amp; Administration</h2>
+              <span class="kd-verified-pill">✓ Verified Records</span>
+            </div>
+
+            <!-- Lok Sabha -->
+            <div class="kd-mp-strip">
+              <div class="kd-mp-label">Lok Sabha (Parliament — 18th LS)</div>
+              <div class="kd-mp-list">
+                {district.lokSabha.map((ls) => (
+                  <div class="kd-mp-item">
+                    <div>
+                      <strong>{ls.mp}</strong>
+                      <span class="kd-mp-seat">{ls.constituency} Constituency</span>
+                      {ls.note && <span class="kd-mp-note">{ls.note}</span>}
+                    </div>
+                    <span class={`kd-party-badge ${partyClass(ls.party)}`}>{ls.party}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Vidhan Sabha MLAs Table -->
+            <div class="kd-mla-wrap">
+              <div class="kd-mla-top">
+                <h3>Vidhan Sabha (Assembly Constituencies — {district.vidhanSabha.length} Seats)</h3>
+              </div>
+              <div class="kd-table-scroll">
+                <table class="kd-table">
+                  <thead>
+                    <tr>
+                      <th>Constituency</th>
+                      <th>Current MLA</th>
+                      <th>Party</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {district.vidhanSabha.map((row) => (
+                      <tr>
+                        <td><strong>{row.constituency}</strong></td>
+                        <td>
+                          {row.mla}
+                          {row.note && <span class="kd-row-note">{row.note}</span>}
+                        </td>
+                        <td>
+                          <span class={`kd-party-badge ${partyClass(row.party)}`}>{row.party}</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Administration & DM Transparency Box -->
+            <div class="kd-admin-box">
+              <div>
+                <h3>📋 District Administration (DM / Collector &amp; Official Services)</h3>
+                <p>
+                  District Magistrates (IAS) and Police Superintendents (SSP/SP) are transferred periodically by the
+                  Government of Uttarakhand. To make sure you always see the <strong>exact current officer</strong>,
+                  check the live official directory on the Government of India NIC portal for {district.name}.
+                </p>
+              </div>
+              <div class="kd-admin-links">
+                <a href={district.officialPortal} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Open {district.officialDomain} (Who’s Who) ↗
+                </a>
+                <a href="https://bhulekh.uk.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                  Uttarakhand Bhulekh (Land Records) ↗
+                </a>
+              </div>
+            </div>
+
+            <p class="kd-source-foot">
+              Source note: {DATA_VERIFIED_LABEL}. For official election records visit <code>eci.gov.in</code> or <code>ukvidhansabha.uk.gov.in</code>.
+            </p>
+          </article>
+
+          <!-- 4. Tourism, Culture & Pahadi Food -->
+          <article class="kd-card" data-section="tourism">
+            <div class="kd-card-head">
+              <h2>🏔️ Top Places, Culture &amp; Local Heritage</h2>
+              <span class="kd-season-pill">🗓️ Best Time: {district.bestTime}</span>
+            </div>
+
+            <div class="kd-places-grid">
+              {district.topPlaces.map((place) => (
+                <div class="kd-place-card">
+                  <span class="kd-place-type">{place.type}</span>
+                  <h3>{place.name}</h3>
+                  <p>{place.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div class="kd-culture-box">
+              <h3>🍲 Culture, Festivals &amp; Local Flavors</h3>
+              <p>{district.localCultureAndFood}</p>
+            </div>
+          </article>
+
+          <!-- 5. Interactive Mini Quiz (3 Quick Questions per District) -->
+          <article class="kd-card kd-quiz-card" data-section="quiz" id="districtQuizCard">
+            <div class="kd-card-head">
+              <div>
+                <h2>🎯 Test Your {district.name} IQ</h2>
+                <p class="kd-quiz-sub">3 quick questions — tap an option to unlock the fact!</p>
+              </div>
+              <span id="kdQuizScore" class="kd-score-pill">Score: 0 / {district.quiz.length}</span>
+            </div>
+
+            <div class="kd-quiz-list" id="kdQuizList">
+              {district.quiz.map((item, qIdx) => (
+                <div class="kd-q-item" data-ans={item.ans} data-answered="false">
+                  <div class="kd-q-title">
+                    <span class="kd-q-num">Q{qIdx + 1}</span>
+                    <span>{item.q}</span>
+                  </div>
+                  <div class="kd-q-opts">
+                    {item.opts.map((opt, oIdx) => (
+                      <button type="button" class="kd-opt-btn" data-idx={oIdx}>
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                  <div class="kd-q-fact" style="display:none;">
+                    <strong>💡 Fact:</strong> {item.fact}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div class="kd-quiz-footer">
+              <button type="button" id="kdQuizReset" class="btn btn-outline">↻ Retry Mini Quiz</button>
+              <a href="/quiz/" class="btn btn-primary">Play Full Uttarakhand XP Quiz →</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sticky Right Sidebar -->
+        <aside class="kd-sidebar">
+          <!-- Weather & Quick Utility Card -->
+          <div class="kd-side-card kd-side-dark">
+            <div class="kd-side-eyebrow">LIVE UTILITY</div>
+            <h3>{district.name} Weather &amp; Forecast</h3>
+            <p>Check real-time temperature, rain/snowfall alerts, and 7-day forecast for {district.name}.</p>
+            <a href={`/weather/${district.weatherSlug}/`} class="kd-side-cta">
+              Open {district.name} Weather →
+            </a>
+          </div>
+
+          <!-- Quick Facts Card -->
+          <div class="kd-side-card">
+            <h3>Quick Reference</h3>
+            <ul class="kd-ref-list">
+              <li><span>Division</span><strong>{district.division}</strong></li>
+              <li><span>Headquarters</span><strong>{district.headquarters}</strong></li>
+              <li><span>RTO Code</span><strong>{district.rtoCode}</strong></li>
+              <li><span>PIN Range</span><strong>{district.pinRange}</strong></li>
+              <li><span>Lok Sabha</span><strong>{district.lokSabha.map((m) => m.constituency).join(', ')}</strong></li>
+              <li><span>Vidhan Sabha</span><strong>{district.vidhanSabha.length} Seats</strong></li>
+            </ul>
+          </div>
+
+          <!-- Other Districts Navigator -->
+          <div class="kd-side-card">
+            <h3>Explore Other Districts</h3>
+            <div class="kd-other-pills">
+              {otherDistricts.map((od) => (
+                <a href={`/districts/${od.slug}/`} class="kd-other-pill">
+                  <span>{od.name}</span>
+                  <small>{od.division === 'Kumaon' ? 'K' : 'G'}</small>
+                </a>
+              ))}
+            </div>
+            <a href="/districts/" class="kd-all-link">← View All 13 Districts &amp; Compare</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Auto-Matched Latest News & Blogs from This District -->
+      {relatedPosts.length > 0 && (
+        <div class="kd-related-news">
+          <div class="section-header" style="margin-bottom: 18px;">
+            <div>
+              <h2 class="section-title">📰 Latest from {district.name} on All About Uttarakhand</h2>
+              <p class="section-sub">Recent news, stories, and regional updates mentioning {district.name}</p>
+            </div>
+            <a href="/blogs/" class="section-link">All Blogs &amp; News →</a>
+          </div>
+          <div class="posts-grid">
+            {relatedPosts.map((post) => (
+              <PostCard
+                slug={post.id}
+                title={post.data.title}
+                date={post.data.date}
+                category={post.data.category}
+                description={post.data.description}
+                image={post.data.image}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <script>
+    // 1. Section Filter Tabs (keeps DOM intact for SEO while letting users focus)
+    const tabBtns = Array.from(document.querySelectorAll('#sectionTabs .kd-tab')) as HTMLButtonElement[];
+    const sections = Array.from(document.querySelectorAll('.kd-primary [data-section]')) as HTMLElement[];
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.panel || 'all';
+        sections.forEach((sec) => {
+          if (target === 'all') {
+            sec.style.display = '';
+          } else {
+            sec.style.display = sec.dataset.section === target ? '' : 'none';
+          }
+        });
+      });
+    });
+
+    // 2. Tehsils vs Blocks Toggle
+    const segBtns = Array.from(document.querySelectorAll('#subdivToggle .kd-seg-btn')) as HTMLButtonElement[];
+    const tehsilsList = document.getElementById('tehsilsList');
+    const blocksList = document.getElementById('blocksList');
+    segBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        segBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const isTehsils = btn.dataset.sub === 'tehsils';
+        if (tehsilsList) tehsilsList.style.display = isTehsils ? 'flex' : 'none';
+        if (blocksList) blocksList.style.display = isTehsils ? 'none' : 'flex';
+      });
+    });
+
+    // 3. Copy PIN Code Range
+    document.querySelectorAll('.kd-copy-pin').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const val = (btn as HTMLElement).dataset.copy || '';
+        const hint = btn.querySelector('.kd-copy-hint');
+        try {
+          await navigator.clipboard.writeText(val);
+          if (hint) {
+            hint.textContent = 'Copied ✓';
+            setTimeout(() => (hint.textContent = 'Copy'), 1500);
+          }
+        } catch {
+          // Clipboard fallback ignored silently
+        }
+      });
+    });
+
+    // 4. Interactive District Mini-Quiz
+    const qItems = Array.from(document.querySelectorAll('#kdQuizList .kd-q-item')) as HTMLElement[];
+    const scoreEl = document.getElementById('kdQuizScore');
+    const resetBtn = document.getElementById('kdQuizReset');
+    let score = 0;
+
+    function updateScore() {
+      if (scoreEl) scoreEl.textContent = `Score: ${score} / ${qItems.length}`;
+    }
+
+    qItems.forEach((item) => {
+      const correctIdx = Number(item.dataset.ans);
+      const optBtns = Array.from(item.querySelectorAll('.kd-opt-btn')) as HTMLButtonElement[];
+      const factBox = item.querySelector('.kd-q-fact') as HTMLElement | null;
+
+      optBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (item.dataset.answered === 'true') return;
+          item.dataset.answered = 'true';
+          const picked = Number(btn.dataset.idx);
+          if (picked === correctIdx) {
+            btn.classList.add('is-correct');
+            score++;
+            updateScore();
+          } else {
+            btn.classList.add('is-wrong');
+            optBtns[correctIdx]?.classList.add('is-correct');
+          }
+          optBtns.forEach((b) => (b.disabled = true));
+          if (factBox) factBox.style.display = 'block';
+        });
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      score = 0;
+      updateScore();
+      qItems.forEach((item) => {
+        item.dataset.answered = 'false';
+        item.querySelectorAll('.kd-opt-btn').forEach((b) => {
+          const btn = b as HTMLButtonElement;
+          btn.disabled = false;
+          btn.classList.remove('is-correct', 'is-wrong');
+        });
+        const factBox = item.querySelector('.kd-q-fact') as HTMLElement | null;
+        if (factBox) factBox.style.display = 'none';
+      });
+    });
+  </script>
+
+  <style>
+    .kd-hero {
+      position: relative;
+      color: #fff;
+      padding: 34px 0 36px;
+      overflow: hidden;
+    }
+    .kd-hero-peaks {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 150px;
+      pointer-events: none;
+    }
+    .kd-hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .kd-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #BAE6FD;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .kd-breadcrumb a {
+      color: #E0F2FE;
+      font-weight: 600;
+    }
+    .kd-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .kd-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .kd-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kd-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #F0F9FF;
+    }
+    .kd-hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      line-height: 1.18;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .kd-hindi-title {
+      font-weight: 600;
+      opacity: 0.88;
+      font-size: 0.72em;
+    }
+    .kd-hero-tagline {
+      margin: 0;
+      max-width: 680px;
+      color: #DBEAFE;
+      font-size: 1rem;
+    }
+    .kd-hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 230px;
+    }
+    .kd-weather-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: #071936;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 20px rgba(7, 25, 54, 0.22);
+      transition: transform 0.18s ease;
+    }
+    .kd-weather-btn:hover {
+      transform: translateY(-2px);
+    }
+    .kd-nic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .kd-nic-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .kd-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .kd-stat-box {
+      background: rgba(7, 25, 54, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .kd-stat-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: #BAE6FD;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+    .kd-stat-box strong {
+      display: block;
+      font-size: 1rem;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    /* Section Tabs */
+    .kd-tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 22px;
+      scrollbar-width: none;
+    }
+    .kd-tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .kd-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .kd-tab:hover {
+      border-color: var(--sky-bright);
+      color: var(--navy);
+    }
+    .kd-tab.active {
+      background: linear-gradient(135deg, #0F2D5E, #1D4ED8);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+    }
+
+    /* Main 2-Column Layout */
+    .kd-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 24px;
+      align-items: start;
+    }
+    .kd-primary {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .kd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kd-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .kd-card-head h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      color: var(--navy);
+    }
+    .kd-prose {
+      margin: 0 0 16px;
+      color: var(--ink);
+      font-size: 0.97rem;
+      line-height: 1.72;
+    }
+    .kd-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kd-highlight-pill {
+      background: var(--surface-warm);
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .kd-copy-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .kd-copy-hint {
+      color: var(--saffron);
+    }
+
+    /* Geography */
+    .kd-geo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kd-sub-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kd-sub-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+    .kd-sub-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .kd-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .kd-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .kd-tag-river {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+    .kd-tag-hwy {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+    .kd-tag-neutral {
+      background: var(--surface-warm);
+      color: var(--navy);
+    }
+    .kd-tag-block {
+      background: #ECFDF5;
+      color: #065F46;
+    }
+    .kd-subdiv-wrap {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .kd-subdiv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .kd-seg-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .kd-seg-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .kd-seg-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+    .kd-subdiv-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Politics & Admin */
+    .kd-verified-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #ECFDF5;
+      color: #047857;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .kd-mp-strip {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .kd-mp-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .kd-mp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .kd-mp-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .kd-mp-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.96rem;
+    }
+    .kd-mp-seat {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .kd-mp-note {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--saffron);
+      font-weight: 600;
+    }
+    .kd-mla-top h3 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--navy);
+    }
+    .kd-table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .kd-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+    .kd-table th {
+      background: var(--surface-warm);
+      color: var(--navy);
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kd-table td {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .kd-row-note {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    .kd-party-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .party-bjp { background: #FFEDD5; color: #9A3412; }
+    .party-inc { background: #DBEAFE; color: #1E40AF; }
+    .party-bsp { background: #E0E7FF; color: #3730A3; }
+    .party-ind { background: #F1F5F9; color: #334155; }
+
+    .kd-admin-box {
+      background: linear-gradient(135deg, #F8FAFC, #EFF6FF);
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .kd-admin-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: var(--navy);
+    }
+    .kd-admin-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .kd-admin-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .kd-source-foot {
+      margin: 12px 0 0;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Tourism & Culture */
+    .kd-season-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .kd-places-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kd-place-card {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kd-place-type {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 4px;
+    }
+    .kd-place-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+    .kd-place-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .kd-culture-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kd-culture-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: #78350F;
+    }
+    .kd-culture-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #78350F;
+    }
+
+    /* Mini Quiz */
+    .kd-quiz-sub {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+    .kd-score-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .kd-quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .kd-q-item {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kd-q-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+    }
+    .kd-q-num {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .kd-q-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .kd-opt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .kd-opt-btn:hover:not(:disabled) {
+      border-color: var(--sky-bright);
+      background: #EFF6FF;
+    }
+    .kd-opt-btn.is-correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+      font-weight: 800;
+    }
+    .kd-opt-btn.is-wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+    }
+    .kd-q-fact {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #065F46;
+      background: #ECFDF5;
+      padding: 8px 11px;
+      border-radius: 8px;
+    }
+    .kd-quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Sidebar */
+    .kd-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 86px;
+    }
+    .kd-side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kd-side-card h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .kd-side-dark {
+      background: linear-gradient(135deg, #071936, #0F2D5E);
+      color: #fff;
+      border-color: transparent;
+    }
+    .kd-side-dark h3 {
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .kd-side-dark p {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      color: #DBEAFE;
+    }
+    .kd-side-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #7DD3FC;
+      margin-bottom: 4px;
+    }
+    .kd-side-cta {
+      display: inline-flex;
+      width: 100%;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #3B82F6;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+    .kd-side-cta:hover {
+      background: #2563EB;
+    }
+    .kd-ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.85rem;
+    }
+    .kd-ref-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .kd-ref-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .kd-ref-list span {
+      color: var(--ink-muted);
+    }
+    .kd-ref-list strong {
+      color: var(--navy);
+      text-align: right;
+    }
+    .kd-other-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .kd-other-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      transition: border-color 0.16s ease;
+    }
+    .kd-other-pill:hover {
+      border-color: var(--sky-bright);
+    }
+    .kd-other-pill small {
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+    .kd-all-link {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--saffron);
+    }
+
+    .kd-related-news {
+      margin-top: 38px;
+    }
+
+    @media (max-width: 980px) {
+      .kd-stats-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .kd-layout {
+        grid-template-columns: 1fr;
+      }
+      .kd-sidebar {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .kd-stats-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kd-geo-grid,
+      .kd-places-grid,
+      .kd-q-opts {
+        grid-template-columns: 1fr;
+      }
+      .kd-hero-actions {
+        width: 100%;
+      }
+    }
+  </style>
+</BaseLayout>

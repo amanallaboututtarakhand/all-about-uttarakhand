@@ -1,0 +1,751 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  UTTARAKHAND_DISTRICTS,
+  TOTAL_UTTARAKHAND_STATS,
+  DATA_VERIFIED_LABEL,
+} from '../../data/uttarakhand-districts';
+
+const kumaonCount = UTTARAKHAND_DISTRICTS.filter((d) => d.division === 'Kumaon').length;
+const garhwalCount = UTTARAKHAND_DISTRICTS.filter((d) => d.division === 'Garhwal').length;
+
+const comparePayload = UTTARAKHAND_DISTRICTS.map((d) => ({
+  slug: d.slug,
+  name: d.name,
+  hindiName: d.hindiName,
+  division: d.division,
+  hq: d.headquarters,
+  area: d.areaSqKm,
+  elevation: d.elevation,
+  rto: d.rtoCode,
+  tehsils: d.tehsils.length,
+  blocks: d.blocks.length,
+  mlas: d.vidhanSabha.length,
+  mp: d.lokSabha.map((m) => `${m.mp} (${m.constituency})`).join(', '),
+  highlight: d.highlights[0],
+}));
+---
+
+<BaseLayout
+  title="Know Your District — All 13 Districts of Uttarakhand"
+  description="Interactive guide to all 13 districts of Uttarakhand (Kumaon & Garhwal): verified geography, tehsils, blocks, Lok Sabha MPs, Vidhan Sabha MLAs, official NIC portals, top places, and district mini-quizzes."
+>
+  <section class="page-banner kyd-banner">
+    <div class="container">
+      <div class="kyd-breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/blogs/">Blogs</a>
+        <span>›</span>
+        <span>Know Your District</span>
+      </div>
+      <div class="kyd-pill-eyebrow">🗺️ INTERACTIVE DEVBHUMI EXPLORER</div>
+      <h1>Know Your District — Uttarakhand</h1>
+      <p>
+        Explore all <strong>13 districts</strong> of Garhwal &amp; Kumaon — verified geography, connectivity,
+        Lok Sabha MPs &amp; Vidhan Sabha MLAs, official district portals, live weather links, and quick district quizzes.
+      </p>
+
+      <div class="kyd-hero-stats">
+        <div class="kyd-stat-chip">
+          <strong>{TOTAL_UTTARAKHAND_STATS.districts}</strong>
+          <span>Districts</span>
+        </div>
+        <div class="kyd-stat-chip">
+          <strong>{TOTAL_UTTARAKHAND_STATS.divisions}</strong>
+          <span>Divisions</span>
+        </div>
+        <div class="kyd-stat-chip">
+          <strong>{TOTAL_UTTARAKHAND_STATS.lokSabhaSeats}</strong>
+          <span>Lok Sabha Seats</span>
+        </div>
+        <div class="kyd-stat-chip">
+          <strong>{TOTAL_UTTARAKHAND_STATS.vidhanSabhaSeats}</strong>
+          <span>Vidhan Sabha Seats</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Filter & Smart Search Bar -->
+      <div class="kyd-toolbar">
+        <div class="filter-pills" id="divisionFilters" role="tablist" aria-label="Filter districts by division">
+          <button type="button" class="filter-pill active" data-division="all">
+            All Districts ({UTTARAKHAND_DISTRICTS.length})
+          </button>
+          <button type="button" class="filter-pill" data-division="Kumaon">
+            Kumaon ({kumaonCount})
+          </button>
+          <button type="button" class="filter-pill" data-division="Garhwal">
+            Garhwal ({garhwalCount})
+          </button>
+        </div>
+
+        <div class="kyd-toolbar-right">
+          <input
+            type="search"
+            id="districtSearch"
+            class="search-input"
+            placeholder="Search district, tehsil, river, or place (e.g. Kedarnath, Haldwani)..."
+            aria-label="Search Uttarakhand districts"
+          />
+          <button type="button" id="toggleCompareBtn" class="btn btn-outline kyd-compare-toggle" aria-expanded="false">
+            ⚖️ Compare 2 Districts
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Lightweight District Comparator -->
+      <div id="comparePanel" class="kyd-compare-panel" style="display:none;">
+        <div class="kyd-compare-head">
+          <div>
+            <h3>⚖️ Side-by-Side District Comparator</h3>
+            <p>Pick any two Uttarakhand districts to compare area, elevation, tehsils, blocks, and Assembly seats.</p>
+          </div>
+          <button type="button" id="closeCompareBtn" class="kyd-close-btn" aria-label="Close comparator">✕</button>
+        </div>
+
+        <div class="kyd-compare-selects">
+          <label class="kyd-select-wrap">
+            <span>District A</span>
+            <select id="cmpSelectA">
+              {UTTARAKHAND_DISTRICTS.map((d, idx) => (
+                <option value={d.slug} selected={idx === 0}>{d.name} ({d.division})</option>
+              ))}
+            </select>
+          </label>
+          <div class="kyd-vs-badge">VS</div>
+          <label class="kyd-select-wrap">
+            <span>District B</span>
+            <select id="cmpSelectB">
+              {UTTARAKHAND_DISTRICTS.map((d, idx) => (
+                <option value={d.slug} selected={idx === 4}>{d.name} ({d.division})</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div id="compareResult" class="kyd-compare-grid"></div>
+      </div>
+
+      <!-- 13 Districts Interactive Grid -->
+      <div class="kyd-grid" id="districtsGrid">
+        {UTTARAKHAND_DISTRICTS.map((d) => {
+          const searchBlob = [
+            d.name,
+            d.hindiName,
+            d.division,
+            d.headquarters,
+            d.rtoCode,
+            d.tagline,
+            ...d.tehsils,
+            ...d.rivers,
+            ...d.topPlaces.map((p) => p.name),
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return (
+            <a
+              href={`/districts/${d.slug}/`}
+              class="kyd-card"
+              data-division={d.division}
+              data-search={searchBlob}
+            >
+              <div
+                class="kyd-card-top"
+                style={`background: linear-gradient(135deg, ${d.accentFrom} 0%, ${d.accentTo} 100%);`}
+              >
+                <svg class="kyd-peak-svg" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,90 L0,62 L46,34 L94,58 L152,18 L212,56 L264,28 L320,58 L320,90 Z" fill="rgba(255,255,255,0.10)" />
+                  <path d="M0,90 L0,74 L70,48 L128,70 L196,36 L258,64 L320,44 L320,90 Z" fill="rgba(255,255,255,0.08)" />
+                </svg>
+
+                <div class="kyd-card-badges">
+                  <span class={`kyd-div-pill ${d.division === 'Kumaon' ? 'is-kumaon' : 'is-garhwal'}`}>
+                    {d.division}
+                  </span>
+                  <span class="kyd-rto-pill">{d.rtoCode}</span>
+                </div>
+
+                <div class="kyd-card-title-row">
+                  <span class="kyd-emoji" aria-hidden="true">{d.badgeEmoji}</span>
+                  <div>
+                    <h2>{d.name}</h2>
+                    <span class="kyd-hindi">{d.hindiName} • HQ: {d.headquarters}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kyd-card-body">
+                <p class="kyd-tagline">{d.tagline}</p>
+
+                <div class="kyd-mini-metrics">
+                  <div>
+                    <strong>{d.areaSqKm.toLocaleString('en-IN')}</strong>
+                    <span>km² Area</span>
+                  </div>
+                  <div>
+                    <strong>{d.tehsils.length}</strong>
+                    <span>Tehsils</span>
+                  </div>
+                  <div>
+                    <strong>{d.blocks.length}</strong>
+                    <span>Blocks</span>
+                  </div>
+                  <div>
+                    <strong>{d.vidhanSabha.length}</strong>
+                    <span>MLAs</span>
+                  </div>
+                </div>
+
+                <div class="kyd-card-foot">
+                  <span class="kyd-quiz-tag">🎯 3-Q Mini Quiz Inside</span>
+                  <span class="kyd-explore-cta">Explore →</span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <p id="noDistrictMatch" class="kyd-empty" style="display:none;">
+        No matching district found. Try searching by district name, tehsil, river, or landmark (like “Badrinath”, “Kosi”, or “Haldwani”).
+      </p>
+
+      <!-- Original Editorial & Verification Note (AdSense E-E-A-T Friendly) -->
+      <div class="kyd-editorial-box">
+        <div class="kyd-editorial-grid">
+          <div>
+            <h3>About “Know Your District” on All About Uttarakhand</h3>
+            <p>
+              Uttarakhand comprises <strong>13 districts</strong> organized into two historic Himalayan divisions —
+              <strong>Garhwal (7 districts)</strong> and <strong>Kumaon (6 districts)</strong>. Each district profile
+              in this section is independently written and structured for students preparing for UKPSC/UKSSSC exams,
+              local residents checking constituencies or official portals, and travelers exploring Devbhumi.
+            </p>
+            <p class="kyd-verify-note">
+              <strong>Data Transparency:</strong> Political representation reflects the {DATA_VERIFIED_LABEL}. Because
+              administrative officers (DM / SSP) are transferred periodically, each profile links directly to the
+              official Government of India <code>.nic.in</code> district portal for live officer directories.
+            </p>
+          </div>
+          <div class="kyd-editorial-actions">
+            <a href="/quiz/" class="btn btn-primary">🎯 Play Full Uttarakhand Quiz →</a>
+            <a href="/weather/" class="btn btn-outline">⛅ Live Uttarakhand Weather</a>
+            <a href="/blogs/" class="btn btn-outline">← Back to All Blogs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script id="kydCompareData" type="application/json" set:html={JSON.stringify(comparePayload)}></script>
+
+  <script>
+    const divBtns = Array.from(document.querySelectorAll('#divisionFilters .filter-pill')) as HTMLButtonElement[];
+    const searchInput = document.getElementById('districtSearch') as HTMLInputElement | null;
+    const cards = Array.from(document.querySelectorAll('#districtsGrid .kyd-card')) as HTMLElement[];
+    const emptyEl = document.getElementById('noDistrictMatch');
+    let activeDiv = 'all';
+
+    function filterDistricts() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const div = card.dataset.division || '';
+        const blob = card.dataset.search || '';
+        const okDiv = activeDiv === 'all' || div === activeDiv;
+        const okQ = !q || blob.includes(q);
+        const visible = okDiv && okQ;
+        card.style.display = visible ? '' : 'none';
+        if (visible) shown++;
+      });
+      if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    divBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        divBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeDiv = btn.dataset.division || 'all';
+        filterDistricts();
+      });
+    });
+
+    searchInput?.addEventListener('input', filterDistricts);
+
+    // Lightweight District Comparator
+    const toggleBtn = document.getElementById('toggleCompareBtn');
+    const closeBtn = document.getElementById('closeCompareBtn');
+    const comparePanel = document.getElementById('comparePanel');
+    const selA = document.getElementById('cmpSelectA') as HTMLSelectElement | null;
+    const selB = document.getElementById('cmpSelectB') as HTMLSelectElement | null;
+    const resEl = document.getElementById('compareResult');
+    const dataScript = document.getElementById('kydCompareData');
+    const districtsData = dataScript ? JSON.parse(dataScript.textContent || '[]') : [];
+
+    function renderComparison() {
+      if (!selA || !selB || !resEl) return;
+      const a = districtsData.find((x: any) => x.slug === selA.value);
+      const b = districtsData.find((x: any) => x.slug === selB.value);
+      if (!a || !b) return;
+
+      const rows = [
+        { label: 'Division', va: a.division, vb: b.division },
+        { label: 'Headquarters', va: a.hq, vb: b.hq },
+        { label: 'Area (km²)', va: `${a.area.toLocaleString('en-IN')} km²`, vb: `${b.area.toLocaleString('en-IN')} km²`, winA: a.area > b.area, winB: b.area > a.area },
+        { label: 'HQ Elevation', va: a.elevation, vb: b.elevation },
+        { label: 'RTO Code', va: a.rto, vb: b.rto },
+        { label: 'Tehsils / Blocks', va: `${a.tehsils} Tehsils · ${a.blocks} Blocks`, vb: `${b.tehsils} Tehsils · ${b.blocks} Blocks` },
+        { label: 'Assembly Seats', va: `${a.mlas} MLAs`, vb: `${b.mlas} MLAs`, winA: a.mlas > b.mlas, winB: b.mlas > a.mlas },
+        { label: 'Famous For', va: a.highlight, vb: b.highlight },
+      ];
+
+      resEl.innerHTML = `
+        <div class="kyd-cmp-table">
+          <div class="kyd-cmp-row kyd-cmp-head-row">
+            <div>Metric</div>
+            <div><a href="/districts/${a.slug}/">${a.name} (${a.hindiName}) →</a></div>
+            <div><a href="/districts/${b.slug}/">${b.name} (${b.hindiName}) →</a></div>
+          </div>
+          ${rows
+            .map(
+              (r) => `
+            <div class="kyd-cmp-row">
+              <div class="kyd-cmp-metric">${r.label}</div>
+              <div class="${r.winA ? 'kyd-cmp-win' : ''}">${r.va}</div>
+              <div class="${r.winB ? 'kyd-cmp-win' : ''}">${r.vb}</div>
+            </div>`
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function setCompareOpen(open: boolean) {
+      if (!comparePanel || !toggleBtn) return;
+      comparePanel.style.display = open ? 'block' : 'none';
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      if (open) renderComparison();
+    }
+
+    toggleBtn?.addEventListener('click', () => {
+      const isOpen = comparePanel?.style.display === 'block';
+      setCompareOpen(!isOpen);
+    });
+    closeBtn?.addEventListener('click', () => setCompareOpen(false));
+    selA?.addEventListener('change', renderComparison);
+    selB?.addEventListener('change', renderComparison);
+  </script>
+
+  <style>
+    .kyd-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #BAE6FD;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .kyd-breadcrumb a {
+      color: #E0F2FE;
+      font-weight: 600;
+    }
+    .kyd-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .kyd-pill-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #E0F2FE;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .kyd-hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .kyd-stat-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 14px;
+      border-radius: 10px;
+      backdrop-filter: blur(4px);
+    }
+    .kyd-stat-chip strong {
+      font-size: 1.05rem;
+      color: #FFFFFF;
+    }
+    .kyd-stat-chip span {
+      font-size: 0.82rem;
+      color: #DBEAFE;
+      font-weight: 600;
+    }
+
+    .kyd-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kyd-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 260px;
+    }
+    .kyd-toolbar-right .search-input {
+      max-width: 360px;
+      flex: 1;
+    }
+    .kyd-compare-toggle {
+      white-space: nowrap;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+    }
+
+    /* Comparator */
+    .kyd-compare-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .kyd-compare-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kyd-compare-head h3 {
+      margin: 0 0 4px;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+    .kyd-compare-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+    .kyd-close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .kyd-compare-selects {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kyd-select-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .kyd-select-wrap select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .kyd-vs-badge {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 8px 11px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+    :global(.kyd-cmp-table) {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    :global(.kyd-cmp-row) {
+      display: grid;
+      grid-template-columns: 150px 1fr 1fr;
+      gap: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+    :global(.kyd-cmp-row:first-child) {
+      border-top: none;
+    }
+    :global(.kyd-cmp-head-row) {
+      background: var(--surface-warm);
+      font-weight: 800;
+      color: var(--navy);
+    }
+    :global(.kyd-cmp-head-row a) {
+      color: var(--saffron);
+    }
+    :global(.kyd-cmp-head-row a:hover) {
+      text-decoration: underline;
+    }
+    :global(.kyd-cmp-metric) {
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    :global(.kyd-cmp-win) {
+      font-weight: 800;
+      color: #047857;
+    }
+
+    /* District Grid & Cards */
+    .kyd-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .kyd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .kyd-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--sky-bright);
+    }
+    .kyd-card-top {
+      position: relative;
+      padding: 16px 18px 18px;
+      color: #fff;
+      overflow: hidden;
+    }
+    .kyd-peak-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 64px;
+      pointer-events: none;
+    }
+    .kyd-card-badges {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .kyd-div-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+    .kyd-rto-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(7, 25, 54, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #E0F2FE;
+    }
+    .kyd-card-title-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .kyd-emoji {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .kyd-card-top h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: #fff;
+    }
+    .kyd-hindi {
+      display: block;
+      font-size: 0.8rem;
+      color: #DBEAFE;
+      margin-top: 2px;
+    }
+    .kyd-card-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+    .kyd-tagline {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
+      flex: 1;
+    }
+    .kyd-mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 10px 8px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .kyd-mini-metrics strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .kyd-mini-metrics span {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .kyd-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .kyd-quiz-tag {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .kyd-explore-cta {
+      color: var(--saffron);
+      font-weight: 800;
+    }
+
+    .kyd-empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .kyd-editorial-box {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kyd-editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+    .kyd-editorial-box h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1.18rem;
+    }
+    .kyd-editorial-box p {
+      margin: 0 0 10px;
+      color: var(--ink-muted);
+      font-size: 0.93rem;
+    }
+    .kyd-verify-note {
+      font-size: 0.84rem !important;
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 0 !important;
+    }
+    .kyd-editorial-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 220px;
+    }
+
+    @media (max-width: 980px) {
+      .kyd-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kyd-editorial-grid {
+        grid-template-columns: 1fr;
+      }
+      .kyd-editorial-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+    @media (max-width: 640px) {
+      .kyd-grid {
+        grid-template-columns: 1fr;
+      }
+      .kyd-compare-selects {
+        grid-template-columns: 1fr;
+      }
+      .kyd-vs-badge {
+        justify-self: center;
+      }
+      :global(.kyd-cmp-row) {
+        grid-template-columns: 110px 1fr 1fr;
+        font-size: 0.8rem;
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</BaseLayout>

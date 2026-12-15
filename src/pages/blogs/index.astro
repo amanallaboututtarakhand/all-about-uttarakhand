@@ -2,22 +2,48 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
+import { UTTARAKHAND_DISTRICTS } from '../../data/uttarakhand-districts';
 
 const allPosts = (await getCollection('posts')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 ---
 
-<BaseLayout title="Blogs" description="Explore all blogs, stories, Pahadi recipes, and Uttarakhand updates on All About Uttarakhand.">
+<BaseLayout title="Blogs" description="Explore all blogs, stories, Know Your District guides, Pahadi recipes, and Uttarakhand updates on All About Uttarakhand.">
   <section class="page-banner">
     <div class="container">
       <h1>All Blogs &amp; Stories</h1>
-      <p>Discover everything about Uttarakhand — travel guides, heritage stories, Pahadi food recipes, and regional updates.</p>
+      <p>Discover everything about Uttarakhand — travel guides, Know Your District explorer, heritage stories, Pahadi food recipes, and regional updates.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
+      <!-- Featured Interactive Series: Know Your District -->
+      <div class="kyd-blogs-spotlight">
+        <div class="kyd-spot-top">
+          <div>
+            <span class="kyd-spot-badge">🗺️ INTERACTIVE SPECIAL SERIES</span>
+            <h2>Know Your District — All 13 Districts of Uttarakhand</h2>
+            <p>
+              Explore verified geography, tehsils, blocks, Lok Sabha MPs &amp; Vidhan Sabha MLAs, official NIC portals,
+              top places, side-by-side comparison, and a 3-question mini quiz for every district.
+            </p>
+          </div>
+          <a href="/districts/" class="btn btn-primary kyd-spot-cta">
+            Open Know Your District →
+          </a>
+        </div>
+
+        <div class="kyd-spot-pills" aria-label="Quick district links">
+          {UTTARAKHAND_DISTRICTS.map((d) => (
+            <a href={`/districts/${d.slug}/`} class="kyd-spot-pill">
+              <span aria-hidden="true">{d.badgeEmoji}</span> {d.name}
+            </a>
+          ))}
+        </div>
+      </div>
+
       <div class="filter-bar">
         <div class="filter-pills" id="filterPills">
           <button class="filter-pill active" data-filter="all">All ({allPosts.length})</button>
@@ -85,4 +111,83 @@ const allPosts = (await getCollection('posts')).sort(
 
     search?.addEventListener('input', applyFilter);
   </script>
+
+  <style>
+    .kyd-blogs-spotlight {
+      background: linear-gradient(135deg, #071936 0%, #0F2D5E 55%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .kyd-spot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .kyd-spot-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #BAE6FD;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .kyd-blogs-spotlight h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+    .kyd-blogs-spotlight p {
+      margin: 0;
+      max-width: 680px;
+      color: #DBEAFE;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .kyd-spot-cta {
+      background: #FFFFFF;
+      color: #071936;
+      border: none;
+      white-space: nowrap;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .kyd-spot-cta:hover {
+      background: #E0F2FE;
+      color: #071936;
+    }
+    .kyd-spot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .kyd-spot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #F0F9FF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .kyd-spot-pill:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+  </style>
 </BaseLayout>
