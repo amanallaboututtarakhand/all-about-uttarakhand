@@ -6,13 +6,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   title="Uttarakhand Fun Quiz — Chase Top XP & Test Your Devbhumi Knowledge"
   description="Play the interactive All About Uttarakhand Quiz! Earn streak multipliers, speed bonuses, crowd stats, and Uttarakhand heritage facts while climbing to Devbhumi Legend."
 >
-  <section class="page-banner">
-    <div class="container">
-      <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.14); padding:6px 14px; border-radius:999px; font-size:0.78rem; font-weight:700; margin-bottom:12px;">
-        🎯 INTERACTIVE XP CHALLENGE
+  <section class="page-banner quiz-banner-split">
+    <div class="container quiz-banner-grid">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.14); padding:6px 14px; border-radius:999px; font-size:0.78rem; font-weight:700; margin-bottom:12px;">
+          🎯 INTERACTIVE XP CHALLENGE
+        </div>
+        <h1>How Well Do You Know Uttarakhand? 🏔️</h1>
+        <p>Pick a topic or play all chapters — earn <strong>Streak Multipliers (up to 2.5x)</strong>, <strong>Speed Bonuses</strong>, and unlock <strong>Devbhumi Legend</strong> rank.</p>
       </div>
-      <h1>How Well Do You Know Uttarakhand? 🏔️</h1>
-      <p>Pick a topic or play all chapters — earn <strong>Streak Multipliers (up to 2.5x)</strong>, <strong>Speed Bonuses</strong>, and unlock <strong>Devbhumi Legend</strong> rank.</p>
+
+      <a href="/districts/" class="quiz-kyd-card">
+        <span class="quiz-kyd-eyebrow">🗺️ ALSO EXPLORE</span>
+        <strong>Know Your District (13)</strong>
+        <span class="quiz-kyd-desc">District facts, MPs &amp; MLAs, compare tool &amp; 39 district mini-quiz questions.</span>
+        <span class="quiz-kyd-cta">Explore Districts →</span>
+      </a>
     </div>
   </section>
 
@@ -113,6 +122,76 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </section>
 
   <style is:global>
+    .quiz-banner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      align-items: center;
+      gap: 24px;
+    }
+    .quiz-kyd-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .quiz-kyd-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.17);
+      border-color: rgba(186, 230, 253, 0.55);
+    }
+    .quiz-kyd-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: #BAE6FD;
+    }
+    .quiz-kyd-card strong {
+      font-size: 1.06rem;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .quiz-kyd-desc {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #DBEAFE;
+    }
+    .quiz-kyd-cta {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    @media (max-width: 860px) {
+      .quiz-banner-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .quiz-kyd-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+      }
+      .quiz-kyd-eyebrow,
+      .quiz-kyd-desc {
+        display: none;
+      }
+      .quiz-kyd-cta {
+        margin-top: 0;
+        color: #BAE6FD;
+      }
+    }
+
     .aau-quiz-shell {
       display: flex;
       flex-direction: column;

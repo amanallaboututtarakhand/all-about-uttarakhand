@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
-import { UTTARAKHAND_DISTRICTS } from '../../data/uttarakhand-districts';
 
 const allPosts = (await getCollection('posts')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
@@ -19,39 +18,13 @@ const allPosts = (await getCollection('posts')).sort(
 
   <section class="section blogs-main-section">
     <div class="container">
-      <!-- Featured Interactive Series: Know Your District -->
-      <div class="kyd-blogs-spotlight">
-        <div class="kyd-spot-grid">
-          <div class="kyd-spot-info">
-            <span class="kyd-spot-badge">🗺️ INTERACTIVE SPECIAL SERIES</span>
-            <h2>Know Your District — All 13 Districts of Uttarakhand</h2>
-            <p>
-              Explore verified geography, tehsils, blocks, Lok Sabha MPs &amp; Vidhan Sabha MLAs, official NIC portals,
-              top places, side-by-side comparison, and a 3-question mini quiz for every district.
-            </p>
-            <a href="/districts/" class="btn btn-primary kyd-spot-cta">
-              Open Know Your District →
-            </a>
-          </div>
-
-          <div class="kyd-spot-pills-wrap">
-            <div class="kyd-spot-pills" aria-label="Quick district links">
-              {UTTARAKHAND_DISTRICTS.map((d) => (
-                <a href={`/districts/${d.slug}/`} class="kyd-spot-pill">
-                  <span aria-hidden="true">{d.badgeEmoji}</span> {d.name}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="filter-bar">
         <div class="filter-pills" id="filterPills">
           <button class="filter-pill active" data-filter="all">All ({allPosts.length})</button>
           <button class="filter-pill" data-filter="news">ताजा खबरें</button>
           <button class="filter-pill" data-filter="blogs">Blogs &amp; Stories</button>
           <button class="filter-pill" data-filter="pahadi-food">Pahadi Food</button>
+          <a href="/districts/" class="filter-pill kyd-nav-pill">🗺️ Know Your District (13) ↗</a>
         </div>
         <input
           type="search"
@@ -81,7 +54,7 @@ const allPosts = (await getCollection('posts')).sort(
   </section>
 
   <script>
-    const pills = document.querySelectorAll('.filter-pill');
+    const pills = document.querySelectorAll('#filterPills button.filter-pill');
     const search = document.getElementById('postSearch') as HTMLInputElement | null;
     const cards = Array.from(document.querySelectorAll('#postsGrid .post-card')) as HTMLElement[];
     const noResults = document.getElementById('noResults');
@@ -136,84 +109,23 @@ const allPosts = (await getCollection('posts')).sort(
       line-height: 1.5;
     }
     .blogs-main-section {
-      padding-top: 18px !important;
+      padding-top: 20px !important;
     }
 
-    .kyd-blogs-spotlight {
-      background: linear-gradient(135deg, #071936 0%, #0F2D5E 55%, #1D4ED8 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius-md);
-      padding: 18px 22px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-md);
-    }
-    .kyd-spot-grid {
-      display: grid;
-      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.15fr);
-      align-items: center;
-      gap: 20px;
-    }
-    .kyd-spot-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      color: #BAE6FD;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .kyd-blogs-spotlight h2 {
-      margin: 0 0 6px;
-      font-size: clamp(1.15rem, 1.9vw, 1.42rem);
-      color: #FFFFFF;
-      line-height: 1.24;
-    }
-    .kyd-blogs-spotlight p {
-      margin: 0 0 12px;
-      color: #DBEAFE;
-      font-size: 0.87rem;
-      line-height: 1.5;
-    }
-    .kyd-spot-cta {
-      background: #FFFFFF;
-      color: #071936;
-      border: none;
-      white-space: nowrap;
-      font-weight: 800;
-      padding: 8px 16px;
-      font-size: 0.86rem;
-    }
-    .kyd-spot-cta:hover {
-      background: #E0F2FE;
-      color: #071936;
-    }
-    .kyd-spot-pills-wrap {
-      border-left: 1px solid rgba(255, 255, 255, 0.16);
-      padding-left: 18px;
-    }
-    .kyd-spot-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-    .kyd-spot-pill {
+    .kyd-nav-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #F0F9FF;
-      font-size: 0.78rem;
-      font-weight: 700;
-      transition: background 0.16s ease, transform 0.16s ease;
+      background: linear-gradient(135deg, #0F2D5E, #1D4ED8) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .kyd-spot-pill:hover {
-      background: rgba(255, 255, 255, 0.24);
+    .kyd-nav-pill:hover {
       transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(29, 78, 216, 0.3);
     }
 
     @media (max-width: 900px) {
@@ -226,16 +138,6 @@ const allPosts = (await getCollection('posts')).sort(
       }
       .blogs-banner-row p {
         justify-self: start;
-      }
-      .kyd-spot-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-      .kyd-spot-pills-wrap {
-        border-left: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-        padding-left: 0;
-        padding-top: 12px;
       }
     }
   </style>
