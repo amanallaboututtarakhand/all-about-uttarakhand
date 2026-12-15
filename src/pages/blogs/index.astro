@@ -10,37 +10,39 @@ const allPosts = (await getCollection('posts')).sort(
 ---
 
 <BaseLayout title="Blogs" description="Explore all blogs, stories, Know Your District guides, Pahadi recipes, and Uttarakhand updates on All About Uttarakhand.">
-  <section class="page-banner">
-    <div class="container">
+  <section class="page-banner blogs-banner-compact">
+    <div class="container blogs-banner-row">
       <h1>All Blogs &amp; Stories</h1>
       <p>Discover everything about Uttarakhand — travel guides, Know Your District explorer, heritage stories, Pahadi food recipes, and regional updates.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section blogs-main-section">
     <div class="container">
       <!-- Featured Interactive Series: Know Your District -->
       <div class="kyd-blogs-spotlight">
-        <div class="kyd-spot-top">
-          <div>
+        <div class="kyd-spot-grid">
+          <div class="kyd-spot-info">
             <span class="kyd-spot-badge">🗺️ INTERACTIVE SPECIAL SERIES</span>
             <h2>Know Your District — All 13 Districts of Uttarakhand</h2>
             <p>
               Explore verified geography, tehsils, blocks, Lok Sabha MPs &amp; Vidhan Sabha MLAs, official NIC portals,
               top places, side-by-side comparison, and a 3-question mini quiz for every district.
             </p>
-          </div>
-          <a href="/districts/" class="btn btn-primary kyd-spot-cta">
-            Open Know Your District →
-          </a>
-        </div>
-
-        <div class="kyd-spot-pills" aria-label="Quick district links">
-          {UTTARAKHAND_DISTRICTS.map((d) => (
-            <a href={`/districts/${d.slug}/`} class="kyd-spot-pill">
-              <span aria-hidden="true">{d.badgeEmoji}</span> {d.name}
+            <a href="/districts/" class="btn btn-primary kyd-spot-cta">
+              Open Know Your District →
             </a>
-          ))}
+          </div>
+
+          <div class="kyd-spot-pills-wrap">
+            <div class="kyd-spot-pills" aria-label="Quick district links">
+              {UTTARAKHAND_DISTRICTS.map((d) => (
+                <a href={`/districts/${d.slug}/`} class="kyd-spot-pill">
+                  <span aria-hidden="true">{d.badgeEmoji}</span> {d.name}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -113,45 +115,66 @@ const allPosts = (await getCollection('posts')).sort(
   </script>
 
   <style>
+    .blogs-banner-compact {
+      padding: 20px 0 !important;
+    }
+    .blogs-banner-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 28px;
+    }
+    .blogs-banner-row h1 {
+      margin: 0 !important;
+      white-space: nowrap;
+    }
+    .blogs-banner-row p {
+      margin: 0 !important;
+      max-width: 680px;
+      justify-self: end;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .blogs-main-section {
+      padding-top: 18px !important;
+    }
+
     .kyd-blogs-spotlight {
       background: linear-gradient(135deg, #071936 0%, #0F2D5E 55%, #1D4ED8 100%);
       color: #FFFFFF;
       border-radius: var(--radius-md);
-      padding: 22px 24px;
-      margin-bottom: 26px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
       box-shadow: var(--shadow-md);
     }
-    .kyd-spot-top {
-      display: flex;
+    .kyd-spot-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.15fr);
       align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+      gap: 20px;
     }
     .kyd-spot-badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
       color: #BAE6FD;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.06em;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .kyd-blogs-spotlight h2 {
       margin: 0 0 6px;
-      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      font-size: clamp(1.15rem, 1.9vw, 1.42rem);
       color: #FFFFFF;
-      line-height: 1.25;
+      line-height: 1.24;
     }
     .kyd-blogs-spotlight p {
-      margin: 0;
-      max-width: 680px;
+      margin: 0 0 12px;
       color: #DBEAFE;
-      font-size: 0.9rem;
-      line-height: 1.55;
+      font-size: 0.87rem;
+      line-height: 1.5;
     }
     .kyd-spot-cta {
       background: #FFFFFF;
@@ -159,35 +182,61 @@ const allPosts = (await getCollection('posts')).sort(
       border: none;
       white-space: nowrap;
       font-weight: 800;
-      flex-shrink: 0;
+      padding: 8px 16px;
+      font-size: 0.86rem;
     }
     .kyd-spot-cta:hover {
       background: #E0F2FE;
       color: #071936;
     }
+    .kyd-spot-pills-wrap {
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      padding-left: 18px;
+    }
     .kyd-spot-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      gap: 7px;
     }
     .kyd-spot-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #F0F9FF;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       transition: background 0.16s ease, transform 0.16s ease;
     }
     .kyd-spot-pill:hover {
       background: rgba(255, 255, 255, 0.24);
       transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .blogs-banner-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .blogs-banner-row h1 {
+        white-space: normal;
+      }
+      .blogs-banner-row p {
+        justify-self: start;
+      }
+      .kyd-spot-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .kyd-spot-pills-wrap {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        padding-left: 0;
+        padding-top: 12px;
+      }
     }
   </style>
 </BaseLayout>
