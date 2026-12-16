@@ -1,17 +1,22 @@
 ---
-title: "उत्तराखंड कैबिनेट बैठक: बैणी भुली योजना को हरी झंडी, पीआरडी जवानों और भोजनमाताओं को मिली बड़ी सौगात"
-urlSlug: "uttarakhand-cabinet-decisions-baini-bhuli-yojana-prd-jawan"
-date: "2026-12-16T03:06:20.795Z"
-category: "news"
-description: "उत्तराखंड कैबिनेट की बैठक में कई अहम फैसले लिए गए हैं। बैणी भुली योजना को मंजूरी मिलने के साथ ही पीआरडी जवानों, भोजनमाताओं और शिक्षकों के लिए भी बड़े तोहफे का ऐलान ह"
-image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Auli_Uttarakhand.jpg/1280px-Auli_Uttarakhand.jpg"
-youtubeUrl: ""
-instagramUrl: ""
+title: >-
+  उत्तराखंड कैबिनेट बैठक: बैणी भुली योजना को हरी झंडी, पीआरडी जवानों और
+  भोजनमाताओं को मिली बड़ी सौगात
+urlSlug: uttarakhand-cabinet-decisions-baini-bhuli-yojana-prd-jawan
+date: 2026-12-16T00:00:00Z
+category: news
+description: >-
+  उत्तराखंड कैबिनेट की बैठक में कई अहम फैसले लिए गए हैं। बैणी भुली योजना को
+  मंजूरी मिलने के साथ ही पीआरडी जवानों, भोजनमाताओं और शिक्षकों के लिए भी बड़े
+  तोहफे का ऐलान ह
+image: /uploads/IMG_e109b761-5dc6-4630-8304-c1098569dde7.jpg
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - Uttarakhand Cabinet
+  - Baini Bhuli Yojana
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","Uttarakhand Cabinet","Baini Bhuli Yojana"]
-originalUrl: "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQVWg5ZU96STg0V3IwcFFhYkVURlpZclV1YnJIM0ltVm4zRjh2aGZHck52QXJwSEZadUFMeFdxRE13blhsUjFRcXlsSHpfdXZ6VENidGlhck1zcms3clFxN2VqWmZlYUpaMllaYTRVUmFWQ0FtOGxoN0R1UTZNNXRuZDdzUDBmNlpfeEk1NUpFbmNVX0RvTXYzZktZRWo3U1k2bktoMDVaLTc5SG9CWU9iNUdWLWJFM29jQ3A2QjhPZk9IbFAtWnpob9IBzgFBVV95cUxNaC1MbUR4V0VENDdPZG1EMm1rSkxMZmJSTUwzWWZXckFSVGJQSWZwSjFuc2xjaThyWWVLRWJZSHpnRV9LdEJrR3J5ck9XaFMybURGM2t0WWtWOE85dVQ0RW82RU9PTXpnNjZxaVNuODNCdFF4ZnVqZXZlZklwZ256MGJmZnNBUk82eW1oeXlickVOY2NoVFo1TmFyRjBzSC03ZnYzSlZfQlg4aTYtX2pyUGxTdjJrczhqamdLT0lJcUVvWndHSVZPb3I2T2FfUQ?oc=5"
 ---
-
 देहरादून: उत्तराखंड सरकार ने राज्य के नागरिकों और विभिन्न संवर्गों के कर्मचारियों के कल्याण के लिए कई महत्वपूर्ण फैसले लिए हैं। हाल ही में संपन्न हुई कैबिनेट बैठक में कई प्रस्तावों पर मुहर लगाई गई, जिससे प्रदेश के दूरदराज के इलाकों और सरकारी व्यवस्था से जुड़े लोगों को सीधा लाभ मिलने की उम्मीद है। आइए जानते हैं कैबिनेट के इन प्रमुख फैसलों के बारे में।
 
 ## बैणी भुली योजना को मंजूरी और महिलाओं को लाभ
