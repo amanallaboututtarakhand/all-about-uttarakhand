@@ -81,7 +81,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             </div>
 
             <!-- Kinetic Question Headline -->
-            <h2 id="questionTitle" class="aau-question kinetic-el">Loading quiz...</h2>
+            <h2 id="questionTitle" class="aau-question kinetic-el">Which is the official State Flower of Uttarakhand?</h2>
 
             <!-- 2x2 Responsive Options with Animated Poll Sweep -->
             <div id="optsWrap" class="aau-opts-grid"></div>
@@ -281,14 +281,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       font-variant-numeric: tabular-nums;
     }
 
-    /* Atmospheric Motion Stage */
+    /* Dark Himalayan Snowfall & Rainfall Stage */
     .aau-quiz-stage {
       position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(155deg, #061326 0%, #0A1E3E 54%, #102B58 100%);
+      border: 1px solid rgba(125, 211, 252, 0.24);
       border-radius: 20px;
       padding: 24px;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 20px 44px -12px rgba(4, 15, 34, 0.45);
+      color: #F1F5F9;
       overflow: hidden;
       transition: transform 0.24s ease-out, box-shadow 0.24s ease;
     }
@@ -315,7 +316,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       gap: 10px;
       padding-bottom: 14px;
       margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
     }
 
     .aau-xp-cluster {
@@ -328,15 +329,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .aau-xp-value {
       font-size: 1.15rem;
       font-weight: 800;
-      color: var(--navy);
+      color: #FFFFFF;
       font-variant-numeric: tabular-nums;
     }
 
     .aau-mult-pill {
       padding: 3px 9px;
       border-radius: 7px;
-      background: #DBEAFE;
-      color: #1D4ED8;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.28);
       font-size: 0.8rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
@@ -345,8 +347,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .aau-streak-pill {
       padding: 3px 9px;
       border-radius: 7px;
-      background: #FFEDD5;
-      color: #C2410C;
+      background: rgba(251, 146, 60, 0.2);
+      color: #FDBA74;
+      border: 1px solid rgba(251, 146, 60, 0.32);
       font-size: 0.8rem;
       font-weight: 800;
     }
@@ -357,7 +360,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       left: 56px;
       font-size: 0.85rem;
       font-weight: 800;
-      color: #059669;
+      color: #34D399;
       pointer-events: none;
       white-space: nowrap;
     }
@@ -371,7 +374,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .aau-rank-name {
       font-size: 0.84rem;
       font-weight: 800;
-      color: var(--navy);
+      color: #F8FAFC;
       white-space: nowrap;
     }
 
@@ -379,21 +382,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       width: 96px;
       height: 7px;
       border-radius: 999px;
-      background: var(--surface-warm);
+      background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
     }
 
     .aau-rank-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #F59E0B, #10B981);
+      background: linear-gradient(90deg, #FBBF24, #34D399);
       transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .aau-next-hint {
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--ink-muted);
+      color: #93C5FD;
       font-variant-numeric: tabular-nums;
     }
 
@@ -424,7 +427,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .aau-speed-text {
       font-size: 0.78rem;
       font-weight: 700;
-      color: #B45309;
+      color: #FCD34D;
       font-variant-numeric: tabular-nums;
     }
 
@@ -432,13 +435,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       width: 72px;
       height: 6px;
       border-radius: 999px;
-      background: var(--surface-warm);
+      background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
     }
 
     .aau-speed-fill {
       height: 100%;
-      background: #F59E0B;
+      background: #FBBF24;
       transition: width 0.12s linear;
     }
 
@@ -446,7 +449,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       font-size: clamp(1.18rem, 2.2vw, 1.48rem);
       font-weight: 800;
       line-height: 1.35;
-      color: var(--navy);
+      color: #FFFFFF;
       margin: 0 0 18px;
     }
 
@@ -463,21 +466,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       text-align: left;
       padding: 13px 15px;
       border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 38, 76, 0.72);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       font-family: var(--font-sans);
-      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, background-color 0.18s ease;
     }
 
     .aau-quiz-stage .q-opt-btn:hover:not(:disabled) {
       transform: translateY(-2px);
-      border-color: #2563EB;
-      box-shadow: 0 8px 18px -6px rgba(29, 78, 216, 0.22);
+      border-color: #38BDF8;
+      background: rgba(23, 56, 110, 0.85);
     }
 
     .aau-quiz-stage .q-opt-btn:active:not(:disabled) {
@@ -489,11 +492,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     }
 
     .aau-quiz-stage .q-opt-btn.is-correct {
-      border-color: #10B981;
+      border-color: #34D399;
     }
 
     .aau-quiz-stage .q-opt-btn.is-wrong {
-      border-color: #EF4444;
+      border-color: #FB7185;
     }
 
     .aau-quiz-stage .q-poll-sweep {
@@ -517,8 +520,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      background: var(--surface-warm);
-      color: var(--navy);
+      background: rgba(56, 189, 248, 0.16);
+      color: #BAE6FD;
       font-size: 0.8rem;
       font-weight: 800;
       display: inline-flex;
@@ -530,7 +533,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .aau-quiz-stage .q-opt-label {
       font-size: 0.96rem;
       font-weight: 600;
-      color: var(--ink);
+      color: #F1F5F9;
       line-height: 1.35;
     }
 
@@ -545,15 +548,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       transition: opacity 0.2s ease;
     }
 
-    /* Post-Answer Story Reveal */
+    /* Post-Answer Story Reveal (lightweight dark glass without heavy GPU blur) */
     .aau-reveal-panel {
       margin-top: 16px;
       padding: 15px 18px;
       border-radius: 14px;
-      border: 1px solid var(--border);
-      border-left: 4px solid #1D4ED8;
-      background: rgba(248, 250, 252, 0.94);
-      backdrop-filter: blur(4px);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      border-left: 4px solid #38BDF8;
+      background: rgba(6, 19, 40, 0.88);
     }
 
     .aau-reveal-top {
@@ -582,13 +584,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       margin: 0;
       font-size: 0.94rem;
       line-height: 1.55;
-      color: var(--ink);
+      color: #E2E8F0;
     }
 
     .aau-reveal-footer {
       margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -599,10 +601,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .aau-story-link {
       font-size: 0.85rem;
       font-weight: 700;
-      color: #1D4ED8;
+      color: #7DD3FC;
       text-decoration: none;
     }
     .aau-story-link:hover {
+      color: #BAE6FD;
       text-decoration: underline;
     }
 
@@ -628,8 +631,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .aau-end-rank {
       padding: 6px 14px;
       border-radius: 999px;
-      background: #DCFCE7;
-      color: #166534;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6EE7B7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
       font-size: 0.86rem;
       font-weight: 800;
     }
@@ -637,8 +641,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .aau-new-best {
       padding: 6px 12px;
       border-radius: 999px;
-      background: #FEF3C7;
-      color: #92400E;
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+      border: 1px solid rgba(251, 191, 36, 0.35);
       font-size: 0.84rem;
       font-weight: 800;
     }
@@ -647,7 +652,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       margin: 0 0 8px;
       font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: 800;
-      color: var(--navy);
+      color: #FFFFFF;
       font-variant-numeric: tabular-nums;
     }
 
@@ -655,7 +660,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       margin: 0 auto 16px;
       max-width: 54ch;
       font-size: 0.98rem;
-      color: var(--ink-muted);
+      color: #CBD5E1;
     }
 
     .aau-ladder-row {
@@ -669,17 +674,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .aau-quiz-stage .q-ladder-chip {
       padding: 5px 11px;
       border-radius: 8px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--ink-muted);
-      background: rgba(255, 255, 255, 0.7);
-      opacity: 0.65;
+      color: #94A3B8;
+      background: rgba(15, 36, 70, 0.55);
+      opacity: 0.7;
     }
     .aau-quiz-stage .q-ladder-chip.unlocked {
-      border-color: #10B981;
-      background: #ECFDF5;
-      color: #065F46;
+      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(16, 185, 129, 0.18);
+      color: #6EE7B7;
       opacity: 1;
     }
 
@@ -688,6 +693,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
+    }
+
+    .aau-quiz-stage .btn-outline {
+      color: #E2E8F0;
+      border-color: rgba(148, 163, 184, 0.38);
+      background: rgba(15, 36, 70, 0.55);
+    }
+    .aau-quiz-stage .btn-outline:hover {
+      color: #FFFFFF;
+      border-color: #7DD3FC;
+      background: rgba(29, 78, 216, 0.32);
     }
 
     /* Kinetic Spring Animations */
@@ -1010,11 +1026,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       stageCard.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
     });
 
-    // Ultra-light Canvas Engine (0 KB media overhead)
+    // Lightweight Dark Himalayan Snowfall + Rainfall Canvas Engine (0 KB media overhead)
     const canvas = document.getElementById('atmoCanvas') as HTMLCanvasElement | null;
     const ctx = canvas?.getContext('2d') || null;
-    let particles: Array<{ x: number; y: number; r: number; vx: number; vy: number; a: number }> = [];
-    let currentAccent = '#2563EB';
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let particles: Array<{ x: number; y: number; r: number; vx: number; vy: number; a: number; kind: 'snow' | 'rain' }> = [];
+    let currentAccent = '#38BDF8';
     let currentMode = 'horizon';
     let wavePhase = 0;
 
@@ -1032,15 +1049,45 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!particles.length) {
-        particles = Array.from({ length: 24 }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 1.2 + Math.random() * 2,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: -0.2 - Math.random() * 0.35,
-          a: 0.14 + Math.random() * 0.25,
-        }));
+        particles = Array.from({ length: 34 }, (_, idx) => {
+          const isRain = idx % 3 === 0;
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: isRain ? 9 + Math.random() * 7 : 1.1 + Math.random() * 1.9,
+            vx: isRain ? -0.75 : (Math.random() - 0.5) * 0.32,
+            vy: isRain ? 2.4 + Math.random() * 1.8 : 0.45 + Math.random() * 0.65,
+            a: isRain ? 0.16 + Math.random() * 0.18 : 0.28 + Math.random() * 0.45,
+            kind: isRain ? 'rain' : 'snow',
+          };
+        });
       }
+    }
+
+    function drawStaticBackdrop(w: number, h: number) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, w, h);
+
+      const grad = ctx.createRadialGradient(w * 0.84, h * 0.12, 12, w * 0.84, h * 0.12, w * 0.72);
+      grad.addColorStop(0, hexRgba(currentAccent, 0.18));
+      grad.addColorStop(1, 'rgba(6, 19, 38, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle Himalayan peak ridge silhouette along bottom
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h - 26);
+      ctx.lineTo(w * 0.16, h - 48);
+      ctx.lineTo(w * 0.34, h - 24);
+      ctx.lineTo(w * 0.55, h - 56);
+      ctx.lineTo(w * 0.74, h - 28);
+      ctx.lineTo(w * 0.9, h - 46);
+      ctx.lineTo(w, h - 26);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.06)';
+      ctx.fill();
     }
 
     function tickCanvas() {
@@ -1054,41 +1101,45 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       if (canvas.width !== Math.round(w * dpr)) initCanvas();
 
-      ctx.clearRect(0, 0, w, h);
-      wavePhase += 0.013;
+      drawStaticBackdrop(w, h);
+      wavePhase += 0.015;
 
-      const grad = ctx.createRadialGradient(w * 0.88, h * 0.1, 10, w * 0.88, h * 0.1, w * 0.7);
-      grad.addColorStop(0, hexRgba(currentAccent, 0.11));
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Minimal Himalayan horizon silhouette
+      // Flowing mountain mist wave above the ridge
       ctx.beginPath();
       ctx.moveTo(0, h);
-      for (let x = 0; x <= w; x += 20) {
-        const y = h - 22 - Math.sin(x * 0.01 + wavePhase) * 7 - Math.cos(x * 0.022 - wavePhase * 0.6) * 4;
+      for (let x = 0; x <= w; x += 24) {
+        const y = h - 20 - Math.sin(x * 0.01 + wavePhase) * 6 - Math.cos(x * 0.02 - wavePhase * 0.6) * 3.5;
         ctx.lineTo(x, y);
       }
       ctx.lineTo(w, h);
       ctx.closePath();
-      ctx.fillStyle = hexRgba(currentAccent, 0.06);
+      ctx.fillStyle = hexRgba(currentAccent, 0.08);
       ctx.fill();
 
       particles.forEach((p) => {
-        p.x += p.vx + (currentMode === 'mist' ? Math.sin(wavePhase + p.y * 0.02) * 0.22 : 0);
-        p.y += currentMode === 'mist' ? Math.abs(p.vy) * 0.55 : p.vy;
-        if (p.y < -6) { p.y = h + 6; p.x = Math.random() * w; }
-        if (p.y > h + 6) { p.y = -6; p.x = Math.random() * w; }
-        if (p.x < 0) p.x = w;
-        if (p.x > w) p.x = 0;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = hexRgba(currentAccent, p.a);
-        ctx.fill();
+        if (!prefersReducedMotion) {
+          p.x += p.vx + (p.kind === 'snow' ? Math.sin(wavePhase + p.y * 0.02) * 0.25 : 0);
+          p.y += p.vy;
+          if (p.y > h + 14) { p.y = -12; p.x = Math.random() * (w + 30); }
+          if (p.x < -14) p.x = w + 10;
+          if (p.x > w + 14) p.x = -10;
+        }
+        if (p.kind === 'rain') {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - 2.4, p.y + p.r);
+          ctx.strokeStyle = currentMode === 'embers' ? `rgba(253, 224, 71, ${p.a})` : `rgba(186, 230, 253, ${p.a})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = currentMode === 'embers' ? `rgba(254, 240, 138, ${p.a})` : `rgba(255, 255, 255, ${p.a})`;
+          ctx.fill();
+        }
       });
 
-      requestAnimationFrame(tickCanvas);
+      if (!prefersReducedMotion) requestAnimationFrame(tickCanvas);
     }
 
     window.addEventListener('resize', initCanvas);
@@ -1204,8 +1255,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       const pill = document.getElementById('chapterPill') as HTMLElement | null;
       if (pill) {
-        pill.style.background = item.pillBg;
-        pill.style.color = item.pillColor;
+        pill.style.background = hexRgba(item.accent, 0.18);
+        pill.style.color = '#E0F2FE';
+        pill.style.border = `1px solid ${hexRgba(item.accent, 0.35)}`;
         pill.textContent = `${item.topic}${item.rare ? ' • 💎 Rare +50' : ''}`;
       }
 
@@ -1300,15 +1352,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         }
         if (i === item.answer) {
           b.classList.add('is-correct');
-          if (bar) bar.style.background = 'rgba(16, 185, 129, 0.16)';
-          if (pctEl) pctEl.style.color = '#059669';
+          if (bar) bar.style.background = 'rgba(16, 185, 129, 0.24)';
+          if (pctEl) pctEl.style.color = '#34D399';
         } else if (i === chosen) {
           b.classList.add('is-wrong');
-          if (bar) bar.style.background = 'rgba(239, 68, 68, 0.15)';
-          if (pctEl) pctEl.style.color = '#DC2626';
+          if (bar) bar.style.background = 'rgba(244, 63, 94, 0.24)';
+          if (pctEl) pctEl.style.color = '#FB7185';
         } else {
           if (bar) bar.style.background = 'rgba(148, 163, 184, 0.14)';
-          if (pctEl) pctEl.style.color = '#64748B';
+          if (pctEl) pctEl.style.color = '#94A3B8';
         }
         if (bar) requestAnimationFrame(() => { bar.style.width = `${pct}%`; });
       });
@@ -1316,14 +1368,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       const verdict = document.getElementById('crowdVerdict') as HTMLElement | null;
       if (verdict) {
         verdict.textContent = ok ? `✓ Sahi Jawaab! • ${item.crowdNote}` : `✕ Sahi Jawaab: ${item.options[item.answer]}`;
-        verdict.style.color = ok ? '#059669' : '#DC2626';
+        verdict.style.color = ok ? '#34D399' : '#FB7185';
       }
 
       const pb = document.getElementById('ptsBreakdown') as HTMLElement | null;
       if (pb) {
         pb.textContent = parts.join(' ');
-        pb.style.background = ok ? '#DCFCE7' : '#FEE2E2';
-        pb.style.color = ok ? '#166534' : '#B91C1C';
+        pb.style.background = ok ? 'rgba(16, 185, 129, 0.2)' : 'rgba(244, 63, 94, 0.2)';
+        pb.style.color = ok ? '#6EE7B7' : '#FDA4AF';
       }
 
       const storyCopy = document.getElementById('storyCopy');
