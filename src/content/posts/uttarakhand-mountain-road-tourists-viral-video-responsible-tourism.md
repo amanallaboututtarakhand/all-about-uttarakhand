@@ -10,7 +10,7 @@ description: >-
   सोशल मीडिया पर वायरल हो रहा है। इस घटना के बाद एक बार फिर देवभूमि में
   जिम्मेदार पर्यटन, सड़क सुरक्षा और सार्वजनिक अनुशासन को लेकर गंभीर बहस छिड़ गई
   है।
-image: /uploads/uttarakhand-mountain-road-tourism-news.jpg
+image: /uploads/noname.jpg
 instagramUrl: https://www.instagram.com/reel/DhEozX7Shsh/
 tags:
   - Uttarakhand News
