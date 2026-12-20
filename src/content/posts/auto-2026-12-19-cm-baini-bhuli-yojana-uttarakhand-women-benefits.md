@@ -9,7 +9,7 @@ description: >-
   उत्तराखंड में महिलाओं के आर्थिक सशक्तिकरण के लिए शुरू की गई सीएम बैणि भुली
   योजना के तहत महिलाओं को 20,000 रुपये तक की आर्थिक मदद मिलेगी। जानिए इसके नियम
   और पात्रता।
-image: /uploads/Gemini_Generated_Image_176ea05cb69c0d7e.png
+image: /uploads/cm-baini-bhuli-yojana-uttarakhand-women-benefits.png
 tags:
   - Uttarakhand
   - Uttarakhand News
