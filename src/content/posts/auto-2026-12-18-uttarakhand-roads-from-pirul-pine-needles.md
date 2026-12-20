@@ -1,17 +1,20 @@
 ---
-title: "उत्तराखंड में अब पिरुल से बनेंगी मजबूत सड़कें, कंक्रीट की दरारें खुद भरेंगी"
-urlSlug: "uttarakhand-roads-from-pirul-pine-needles"
-date: "2026-12-18T13:28:23.259Z"
-category: "news"
-description: "उत्तराखंड में चीड़ की पत्तियों यानी पिरुल का उपयोग करके मजबूत और टिकाऊ सड़कें बनाई जाएंगी। इस नई तकनीक से कंक्रीट की दरारें खुद भर जाएंगी और पर्यावरण संरक्षण में भी "
-image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Kedarnath_Temple_in_Rainy_season.jpg/1280px-Kedarnath_Temple_in_Rainy_season.jpg"
-youtubeUrl: ""
-instagramUrl: ""
+title: उत्तराखंड में अब पिरुल से बनेंगी मजबूत सड़कें, कंक्रीट की दरारें खुद भरेंगी
+urlSlug: uttarakhand-roads-from-pirul-pine-needles
+date: 2026-12-18T13:28:23.259Z
+category: news
+description: >-
+  उत्तराखंड में चीड़ की पत्तियों यानी पिरुल का उपयोग करके मजबूत और टिकाऊ सड़कें
+  बनाई जाएंगी। इस नई तकनीक से कंक्रीट की दरारें खुद भर जाएंगी और पर्यावरण
+  संरक्षण में भी 
+image: /uploads/uttarakhand-roads-from-pirul-pine-needles.png
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - Pirul Technology
+  - All About Uttarakhand
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","Pirul Technology","All About Uttarakhand"]
-originalUrl: "https://news.google.com/rss/articles/CBMiywFBVV95cUxNOXRTbE0yOHk0bkdvemJ6VnRZam5VQTZibllESTRzUWEwSTdOSExVb1lSeXZnZVdVa1JyVU1NSFI5d0ZpRU5iVmFZaUxLOWRWb2NTZTNlRnlWS2ZFbzJBV204QlF2ZVdXVlZGazRHT2I1cGdGYldlOFc1Tm82dXdjSnlOSTd3SWJpVDVBSE5mZm5qR2R3QW9ncjFWM2FadnVQY1RNVHMtcURBeENtbUQ0LTR4MnhiVVhON19kX29BSzFxR1hYakdZSF9BNA?oc=5"
 ---
-
 देवभूमि उत्तराखंड में पर्यावरण और विकास को साथ लेकर चलने की दिशा में एक नया और अनूठा कदम उठाया गया है। अब राज्य में जंगलों के लिए मुसीबत बनने वाले 'पिरुल' यानी चीड़ की सूखी पत्तियों का इस्तेमाल मजबूत और टिकाऊ सड़कें बनाने में किया जाएगा। इस नई तकनीक से न केवल सड़कों की उम्र बढ़ेगी, बल्कि यह पर्यावरण के लिहाज से भी काफी फायदेमंद साबित होगी।
 
 ## पिरुल से सड़कों को मजबूती
