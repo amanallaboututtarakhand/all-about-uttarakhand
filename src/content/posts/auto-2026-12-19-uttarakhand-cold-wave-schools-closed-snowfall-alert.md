@@ -1,17 +1,18 @@
 ---
 title: "Uttarakhand Weather: शीत लहर का प्रकोप, स्कूलों में अवकाश और बर्फबारी का अलर्ट"
-urlSlug: "uttarakhand-cold-wave-schools-closed-snowfall-alert"
-date: "2026-12-19T03:07:42.227Z"
-category: "news"
-description: "उत्तराखंड में शीत लहर का दौर जारी है। ठंड और धुंध के चलते कई इलाकों में स्कूलों और आंगनबाड़ी केंद्रों में छुट्टी घोषित कर दी गई है।"
-image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Garhwal_Himalaya_views_from_Rudrpryag_to_Ukhimath_during_a_road_journey_in_winter_07.jpg/1280px-Garhwal_Himalaya_views_from_Rudrpryag_to_Ukhimath_during_a_road_journey_in_winter_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-youtubeUrl: ""
-instagramUrl: ""
+urlSlug: uttarakhand-cold-wave-schools-closed-snowfall-alert
+date: 2026-12-19T03:07:42.227Z
+category: news
+description: >-
+  उत्तराखंड में शीत लहर का दौर जारी है। ठंड और धुंध के चलते कई इलाकों में
+  स्कूलों और आंगनबाड़ी केंद्रों में छुट्टी घोषित कर दी गई है।
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - Uttarakhand Weather
+  - Cold Wave
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","Uttarakhand Weather","Cold Wave"]
-originalUrl: "https://news.google.com/rss/articles/CBMioAJBVV95cUxOcmhieUdnMUpEdS1aV2FfZ20xTVlqTmdwYklJYzloYlViRGxUcW44Q0piMk9EakZ2VFU0MlBBSFpyU09EOEV6bmpsWmtXbEVzX2tBLWVLRm0wUUFSa2pvaTRLRVc3R2d3Z1E5NWVMUlFmVHR2Zm10MmtBSGdJNFlQSVNXcGVxWWl5YWtYT3ZweW56VzRDRGJoZG1DTEh1eUE4SkZZekF0Z1NXeXZCWlU5VmRtemxxc2swVmFobDJBQzd5RFBIWEI0Zi1kd2JLTVFpc0g0RW9rM016dE5oNXFfT3V5VWowZnpNLWFkNHpTd1J5MDVka1JuMnhmU0tRQlMyQVJtSm4xcENRRDZuWk5VNzBwOWJ3bG9mWno0QnpmSmzSAaYCQVVfeXFMUFJiTE1LYmRrZUhaWlM1cl80UFlHLWwwQW9KT2xHMkVwckI3R2JlVjAycTFwV19qMExwOGRucEg0ZHMtNjl3aGNsOUh1M1NlcXhnaEFTcjUtSWRvWG5PLXVDdWpoUWZERDk5eGZRNk1Ia0pHVmtHdjM0WXVlRUpCcmw4dllRbnNyV2FlLVRLUFRNNms2Ry11bDdCM2ltWlF6RjYyS1gxRDZrOGxDdjZhOXM4SlViN3lFazBHcmdSQm1KLVVNOWRBNEE0OFg2Qkp1OFdNMWxtdVVpc1lMYl9XcDEyaDBxbkp0Rlg5bDNrRkNjWWhlYUlYbG9SbWZBS1JnQ3AteWJ6WG1FWWVUN1FkNVFjWkZsVXBLUEhjU2NyTlBmWWJDNmV3?oc=5"
 ---
-
 देवभूमि उत्तराखंड इन दिनों कड़ाके की ठंड और शीत लहर की चपेट में है। पहाड़ी से लेकर मैदानी इलाकों तक तापमान में भारी गिरावट दर्ज की जा रही है, जिससे जनजीवन काफी प्रभावित हुआ है। ठंड के इस बढ़ते प्रकोप को देखते हुए प्रशासन भी पूरी तरह सतर्क हो गया है और एहतियाती कदम उठाए जा रहे हैं।
 
 ## कड़ाके की ठंड और स्कूली बच्चों की सुरक्षा
