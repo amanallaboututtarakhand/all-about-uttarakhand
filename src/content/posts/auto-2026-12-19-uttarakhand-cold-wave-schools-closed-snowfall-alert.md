@@ -6,6 +6,7 @@ category: news
 description: >-
   उत्तराखंड में शीत लहर का दौर जारी है। ठंड और धुंध के चलते कई इलाकों में
   स्कूलों और आंगनबाड़ी केंद्रों में छुट्टी घोषित कर दी गई है।
+image: /uploads/uttarakhand-cold-wave-schools-closed-snowfall-alert.png
 tags:
   - Uttarakhand
   - Uttarakhand News
