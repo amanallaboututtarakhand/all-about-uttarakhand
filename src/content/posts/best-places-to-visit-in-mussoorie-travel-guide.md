@@ -10,6 +10,7 @@ description: >-
   Mussoorie—from Kempty Falls, Lal Tibba, and Mall Road to George Everest,
   Landour, and Cloud's End—along with how to reach, best time to visit, and
   travel tips.
+image: /uploads/web-option-2-smiling-portrait.png
 youtubeUrl: https://youtu.be/Z-VYc_fd6bg
 tags:
   - Places to Visit in Mussoorie
