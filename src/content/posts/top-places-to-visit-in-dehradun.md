@@ -10,7 +10,7 @@ description: >-
   Forest Research Institute and Robber's Cave (Guchhupani) to Sahastradhara,
   Mindrolling Monastery, and Tapkeshwar Temple. Includes timings, travel tips,
   and a 2-day itinerary.
-image: /uploads/featured-dehradun-places.jpg
+image: /uploads/dehradun-fri-real.jpg
 tags:
   - Places to Visit in Dehradun
   - Dehradun Tourism
