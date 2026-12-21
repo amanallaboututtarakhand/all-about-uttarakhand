@@ -1,6 +1,8 @@
 ---
-title: "11 Best Places to Visit in Mussoorie (मसूरी की 11 बेस्ट जगह — Complete Travel Guide)"
-urlSlug: "best-places-to-visit-in-mussoorie-travel-guide"
+title: >-
+  11 Best Places to Visit in Mussoorie (मसूरी की 11 बेस्ट जगह — Complete Travel
+  Guide)
+urlSlug: best-places-to-visit-in-mussoorie-travel-guide
 date: 2026-12-21T11:41:00Z
 category: blogs
 description: >-
@@ -8,9 +10,7 @@ description: >-
   Mussoorie—from Kempty Falls, Lal Tibba, and Mall Road to George Everest,
   Landour, and Cloud's End—along with how to reach, best time to visit, and
   travel tips.
-image: /uploads/mussoorie-11-best-places-to-visit.jpg
-youtubeUrl: "https://youtu.be/Z-VYc_fd6bg"
-instagramUrl: ""
+youtubeUrl: https://youtu.be/Z-VYc_fd6bg
 tags:
   - Places to Visit in Mussoorie
   - Mussoorie Travel Guide
