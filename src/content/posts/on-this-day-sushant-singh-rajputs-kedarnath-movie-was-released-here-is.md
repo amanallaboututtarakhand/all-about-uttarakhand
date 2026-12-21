@@ -9,6 +9,7 @@ description: >-
   On this day in 2018 Sushant Singh Rajput'sKedarnath movie was released.The
   movie 'Kedarnath' directed by Abhishek Kapoor was shot in Uttarakhand.Here is
   the Kedarnath Mov...
+image: /uploads/on-this-day-sushant-singh-rajputs-kedarnath-movie-was-released-here-is.jpg
 tags:
   - all about uttarakhand
   - garhwal
