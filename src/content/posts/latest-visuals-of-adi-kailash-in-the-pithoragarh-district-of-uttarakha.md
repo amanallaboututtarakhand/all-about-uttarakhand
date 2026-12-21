@@ -1,15 +1,21 @@
 ---
-title: "Latest Visuals of Adi Kailash in the Pithoragarh District of Uttarakhand."
-date: "2022-11-13T04:43:49+00:00"
-category: "blogs"
-description: "Story"
-image: "/uploads/wp/2022/11/wp_story1668314589039_0_mp4_std.original.jpg"
+title: Latest Visuals of Adi Kailash in the Pithoragarh District of Uttarakhand.
+urlSlug: latest-visuals-of-adi-kailash-in-the-pithoragarh-district-of-uttarakha
+date: 2022-11-13T04:43:49+00:00
+category: blogs
+description: Story
+image: /uploads/sadsda.jpg
+tags:
+  - adi kailash
+  - adi kailash pithoragarh
+  - adi kailash yatra
+  - bholenath
+  - kumaon
+  - lord Shiva
+  - pahadi
+  - pithoragarh
 featured: false
-tags: ["adi kailash","adi kailash pithoragarh","adi kailash yatra","bholenath","kumaon","lord Shiva","pahadi","pithoragarh"]
-originalUrl: "https://allaboututtarakhandin.wordpress.com/2022/11/13/latest-visuals-of-adi-kailash-in-the-pithoragarh-district-of-uttarakhand-2/"
-urlSlug: "latest-visuals-of-adi-kailash-in-the-pithoragarh-district-of-uttarakha"
 ---
-
 <div class="wp-block-jetpack-story wp-story aligncenter" data-id="wp-story-858-3" data-settings="{&#34;slides&#34;:[{&#34;alt&#34;:&#34;Latest Visuals of Adi Kailash  in the Pithoragarh District of Uttarakhand.&#34;,&#34;caption&#34;:&#34;&#34;,&#34;id&#34;:&#34;855&#34;,&#34;link&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2022/11/wp_story1668314589039_0.mp4&#34;,&#34;mime&#34;:&#34;video/mp4&#34;,&#34;type&#34;:&#34;video&#34;,&#34;url&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2022/11/wp_story1668314589039_0.mp4&#34;,&#34;width&#34;:720,&#34;height&#34;:1280,&#34;title&#34;:&#34;wp_story1668314589039_0&#34;,&#34;poster&#34;:&#34;/uploads/wp/2022/11/wp_story1668314589039_0_mp4_std.original.jpg Visuals of Adi Kailash  in the Pithoragarh District of Uttarakhand.&#34;,&#34;caption&#34;:&#34;&#34;,&#34;id&#34;:&#34;857&#34;,&#34;link&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2022/11/wp_story1668314589039_1.mp4&#34;,&#34;mime&#34;:&#34;video/mp4&#34;,&#34;type&#34;:&#34;video&#34;,&#34;url&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2022/11/wp_story1668314589039_1.mp4&#34;,&#34;width&#34;:720,&#34;height&#34;:1280,&#34;title&#34;:&#34;wp_story1668314589039_1&#34;,&#34;poster&#34;:&#34;/uploads/wp/2022/11/wp_story1668314589039_1_mp4_std.original.jpg Visuals of Adi Kailash  in the Pithoragarh District of Uttarakhand.&#34;,&#34;caption&#34;:&#34;&#34;,&#34;id&#34;:&#34;856&#34;,&#34;link&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2022/11/wp_story1668314589039_2.mp4&#34;,&#34;mime&#34;:&#34;video/mp4&#34;,&#34;type&#34;:&#34;video&#34;,&#34;url&#34;:&#34;https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2022/11/wp_story1668314589039_2.mp4&#34;,&#34;width&#34;:720,&#34;height&#34;:1280,&#34;title&#34;:&#34;wp_story1668314589039_2&#34;,&#34;poster&#34;:&#34;/uploads/wp/2022/11/wp_story1668314589039_2_mp4_std.original.jpg">
 			<div class="wp-story-app">
 				<div class="wp-story-display-contents" style="display: contents;">
