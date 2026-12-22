@@ -10,7 +10,7 @@ description: >-
   बहाव मोड़ने और नदी के पाट में शादी का मंडप तैयार करने का वीडियो वायरल हो रहा
   है। पर्यावरण और NGT नियमों के उल्लंघन के सवालों के बीच स्थानीय प्रशासन ने जांच
   के आदेश दिए हैं।
-image: /uploads/rishikesh-ganga-river-conservation-news.jpg
+image: /uploads/bnbnf.jpg
 instagramUrl: https://www.instagram.com/reel/DhHVdtkIchA/
 tags:
   - Rishikesh News
