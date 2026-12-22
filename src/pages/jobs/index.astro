@@ -1,0 +1,893 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const jobPosts = (await getCollection('posts'))
+  .filter((p) => p.data.category === 'jobs')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const OFFICIAL_PORTALS = [
+  {
+    code: 'UKSSSC',
+    name: 'Uttarakhand Subordinate Service Selection Commission',
+    hindi: 'समूह ग (Group C), पुलिस कांस्टेबल, फॉरेस्ट गार्ड, पटवारी/लेखपाल व अन्य राज्य भर्तियां',
+    eligibility: '12th Pass / Graduate',
+    url: 'https://sssc.uk.gov.in/',
+    domain: 'sssc.uk.gov.in',
+    accent: '#2563EB',
+  },
+  {
+    code: 'UKPSC',
+    name: 'Uttarakhand Public Service Commission (Haridwar)',
+    hindi: 'PCS, Lower PCS, RO/ARO, लेक्चरर, असिस्टेंट प्रोफेसर व राजपत्रित अधिकारी भर्तियां',
+    eligibility: 'Graduate / Post-Graduate',
+    url: 'https://psc.uk.gov.in/',
+    domain: 'psc.uk.gov.in',
+    accent: '#0EA5E9',
+  },
+  {
+    code: 'Sena Bharti',
+    name: 'Indian Army / Agniveer & Defence Rally (BRO Almora / Lansdowne / Pithoragarh)',
+    hindi: 'अग्निवीर GD, टेक्निकल, क्लर्क, ट्रेड्समैन व Territorial Army भर्ती रैलियां',
+    eligibility: '10th / 12th / ITI',
+    url: 'https://joinindianarmy.nic.in/',
+    domain: 'joinindianarmy.nic.in',
+    accent: '#059669',
+  },
+  {
+    code: 'UPSC',
+    name: 'Union Public Service Commission (All-India Exams)',
+    hindi: 'IAS / IPS, NDA (12th Pass), CDS, CAPF (AC) व इंजीनियरिंग सेवाएं',
+    eligibility: '12th Pass (NDA) / Graduate',
+    url: 'https://upsc.gov.in/',
+    domain: 'upsc.gov.in',
+    accent: '#7C3AED',
+  },
+  {
+    code: 'State / Other',
+    name: 'Rojgar Prayag Portal — Govt of Uttarakhand',
+    hindi: 'उत्तराखंड आउटसोर्सिंग, संविदा, रोजगार मेला व सरकारी विभागों की पंजीकरण सेवा',
+    eligibility: '10th / 12th / ITI / Graduate',
+    url: 'https://rojgarprayag.uk.gov.in/',
+    domain: 'rojgarprayag.uk.gov.in',
+    accent: '#D97706',
+  },
+];
+
+const QUAL_TRACKS = [
+  {
+    id: '10th',
+    label: '10th Pass',
+    summary: 'High School pass candidates in Uttarakhand can track Army Agniveer Tradesman/GD, SSC GD, Railway Group D, and state outsourcing drives via Rojgar Prayag.',
+    exams: ['Army Agniveer GD & Tradesman', 'Rojgar Prayag State Roles', 'SSC GD Constable', 'Forest / Home Guard Notifications'],
+    boardFilter: 'Sena Bharti',
+  },
+  {
+    id: '12th',
+    label: '12th Pass',
+    summary: 'Intermediate (10+2) opens doors to most Uttarakhand Group-C posts, Police Constable, Forest Guard, Clerical cadres, UPSC NDA, and Army Clerk/Technical.',
+    exams: ['UKSSSC Forest Guard & Police Constable', 'UKSSSC Kanisth Sahayak (Clerk)', 'UPSC NDA & NA Exam', 'Army Agniveer Clerk / Technical'],
+    boardFilter: 'UKSSSC',
+  },
+  {
+    id: 'Graduate',
+    label: 'Graduate / PG',
+    summary: 'Graduates can target top gazetted & administrative jobs via UKPSC PCS, Lower PCS, RO/ARO, UKSSSC VDO/VPDO, plus UPSC Civil Services & CDS.',
+    exams: ['UKPSC PCS & Lower PCS', 'UKPSC RO / ARO & Lecturer', 'UKSSSC Graduate Level (VDO / VPDO)', 'UPSC IAS / CDS / CAPF'],
+    boardFilter: 'UKPSC',
+  },
+  {
+    id: 'ITI',
+    label: 'ITI / Diploma',
+    summary: 'Technical candidates can apply for Junior Engineer (JE), ITI Instructor, UJVNL/UPCL technical trades, and Army Technical Agniveer cadres.',
+    exams: ['UKPSC / UKSSSC Junior Engineer (JE)', 'UPCL / UJVNL Technical Recruitment', 'Army Agniveer Technical Trades', 'ITI Instructor & Apprentice'],
+    boardFilter: 'UKSSSC',
+  },
+];
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Uttarakhand Naukri & Jobs News — UKSSSC, UKPSC, UPSC & Army Bharti',
+  url: 'https://allaboututtarakhand.com/jobs/',
+  description:
+    'Daily Uttarakhand government job alerts, UKSSSC, UKPSC, UPSC, Indian Army Agniveer Sena Bharti notifications, qualification finder, and official apply links.',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'All About Uttarakhand',
+    url: 'https://allaboututtarakhand.com/',
+  },
+};
+---
+
+<BaseLayout
+  title="Naukri & Jobs News — Uttarakhand (UKSSSC, UKPSC, UPSC, Army Bharti)"
+  description="Check latest Uttarakhand Sarkari Naukri alerts, UKSSSC, UKPSC, UPSC, Indian Army Agniveer Sena Bharti, eligibility finder by 10th/12th/Graduate, and official portal links."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+
+  <!-- Hero Banner -->
+  <section class="page-banner jobs-banner">
+    <div class="container jobs-banner-grid">
+      <div>
+        <div class="jobs-eyebrow">💼 UTTARAKHAND ROJGAR &amp; BHARTI APP</div>
+        <h1>Uttarakhand Naukri &amp; Jobs News</h1>
+        <p>
+          Daily verified updates for <strong>UKSSSC</strong>, <strong>UKPSC</strong>, <strong>UPSC</strong>,
+          <strong>Indian Army / Sena Bharti</strong> &amp; State Govt vacancies for Uttarakhand youth — with
+          direct official portals, eligibility finder, and saved tracker.
+        </p>
+      </div>
+
+      <div class="jobs-hero-panel">
+        <div class="jobs-hero-panel-head">
+          <span>🏛️ Verified Official Portals</span>
+          <span class="jobs-live-count">{jobPosts.length} Live Guide{jobPosts.length === 1 ? '' : 's'}</span>
+        </div>
+        <div class="jobs-mini-portals">
+          {OFFICIAL_PORTALS.map((p) => (
+            <a href={p.url} target="_blank" rel="noopener noreferrer" class="jobs-mini-link">
+              <strong>{p.code}</strong>
+              <span>{p.domain} ↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Workspace -->
+  <section class="section jobs-main-section">
+    <div class="container">
+      <!-- Interactive Qualification Finder Widget -->
+      <div class="jobs-finder-card">
+        <div class="jobs-finder-top">
+          <div>
+            <span class="jobs-finder-kicker">⚡ SMART ELIGIBILITY FINDER</span>
+            <h2>Aapki Qualification ke Hisaab se Kaunsi Bharti Khulti Hai?</h2>
+          </div>
+          <div class="jobs-qual-pills" id="qualPills" role="tablist" aria-label="Filter exams by qualification">
+            {QUAL_TRACKS.map((q, i) => (
+              <button
+                type="button"
+                class={`jobs-qual-btn ${i === 1 ? 'active' : ''}`}
+                data-qual={q.id}
+              >
+                {q.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div id="qualOutput" class="jobs-qual-output">
+          <p id="qualSummary" class="jobs-qual-summary">{QUAL_TRACKS[1].summary}</p>
+          <div class="jobs-qual-bottom">
+            <div id="qualChips" class="jobs-qual-chips">
+              {QUAL_TRACKS[1].exams.map((ex) => (
+                <span class="jobs-exam-chip">✓ {ex}</span>
+              ))}
+            </div>
+            <button type="button" id="qualJumpBtn" class="btn btn-primary jobs-jump-btn">
+              Show {QUAL_TRACKS[1].boardFilter} Updates ↓
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar for Daily Job Posts -->
+      <div class="jobs-toolbar">
+        <div class="filter-pills" id="boardFilters" role="tablist" aria-label="Filter jobs by recruitment board">
+          <button type="button" class="filter-pill active" data-board="all">All Updates ({jobPosts.length})</button>
+          <button type="button" class="filter-pill" data-board="UKSSSC">UKSSSC</button>
+          <button type="button" class="filter-pill" data-board="UKPSC">UKPSC</button>
+          <button type="button" class="filter-pill" data-board="UPSC">UPSC</button>
+          <button type="button" class="filter-pill" data-board="Sena Bharti">Sena / Defence</button>
+          <button type="button" class="filter-pill" data-board="State / Other">State / Other</button>
+          <button type="button" class="filter-pill jobs-saved-pill" id="savedFilterBtn" data-board="__saved__">
+            🔖 Saved (<span id="savedCount">0</span>)
+          </button>
+        </div>
+
+        <input
+          type="search"
+          id="jobSearchInput"
+          class="search-input"
+          placeholder="Search bharti, 10th/12th/Graduate, Police, Army..."
+          aria-label="Search Uttarakhand jobs"
+        />
+      </div>
+
+      <!-- Live Daily Job Cards Grid -->
+      <div class="jobs-grid" id="jobsGrid">
+        {jobPosts.map((post) => {
+          const board = post.data.jobBoard || 'State / Other';
+          const qual = post.data.qualification || 'Check Details';
+          const vac = post.data.vacancies || 'See Notification';
+          const last = post.data.lastDate || 'Check Official Notice';
+          const searchBlob = [
+            post.data.title,
+            post.data.description,
+            board,
+            qual,
+            vac,
+            ...(post.data.tags || []),
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return (
+            <article
+              class="job-app-card"
+              data-slug={post.id}
+              data-board={board}
+              data-search={searchBlob}
+            >
+              <div class="job-card-head">
+                <div class="job-badges-left">
+                  <span class="job-board-tag">{board}</span>
+                  <span class="job-date-tag">📅 {formatDate(post.data.date)}</span>
+                </div>
+                <button
+                  type="button"
+                  class="job-save-btn"
+                  data-save={post.id}
+                  aria-label="Save this job alert"
+                  title="Bookmark this job"
+                >
+                  ☆ Save
+                </button>
+              </div>
+
+              <h3 class="job-card-title">
+                <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+              </h3>
+
+              {post.data.description && <p class="job-card-desc">{post.data.description}</p>}
+
+              <div class="job-specs-grid">
+                <div>
+                  <span>Vacancies</span>
+                  <strong>{vac}</strong>
+                </div>
+                <div>
+                  <span>Eligibility</span>
+                  <strong>{qual}</strong>
+                </div>
+                <div>
+                  <span>Last Date</span>
+                  <strong>{last}</strong>
+                </div>
+              </div>
+
+              <div class="job-card-actions">
+                <a href={`/posts/${post.id}/`} class="btn btn-primary job-read-btn">
+                  Full Bharti Details →
+                </a>
+                {post.data.applyUrl ? (
+                  <a href={post.data.applyUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline job-apply-btn">
+                    Official Site ↗
+                  </a>
+                ) : (
+                  <a
+                    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${post.data.title} — https://allaboututtarakhand.com/posts/${post.id}/`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline job-apply-btn"
+                  >
+                    Share ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div id="noJobsFound" class="jobs-empty-state" style="display:none;">
+        <h3>No matching bharti update found yet</h3>
+        <p>
+          Try clearing filters or check directly on the official Uttarakhand portals below.
+          New daily updates added via Pages CMS appear here automatically.
+        </p>
+        <button type="button" id="resetJobFiltersBtn" class="btn btn-primary">Show All Updates</button>
+      </div>
+
+      <!-- Official Recruitment Portals Directory -->
+      <div class="jobs-portals-section">
+        <div class="section-header" style="margin-bottom: 18px;">
+          <div>
+            <div class="section-kicker">Direct Government Links • Zero Fake Links</div>
+            <h2 class="section-title">Official Recruitment Portals for Uttarakhand Candidates</h2>
+          </div>
+        </div>
+
+        <div class="jobs-portals-grid">
+          {OFFICIAL_PORTALS.map((portal) => (
+            <a
+              href={portal.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-dir-card"
+              style={`--portal-accent: ${portal.accent};`}
+            >
+              <div class="portal-dir-top">
+                <span class="portal-code">{portal.code}</span>
+                <span class="portal-ext">{portal.domain} ↗</span>
+              </div>
+              <h3>{portal.name}</h3>
+              <p>{portal.hindi}</p>
+              <div class="portal-foot">Eligibility: <strong>{portal.eligibility}</strong></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script id="qualTracksData" type="application/json" set:html={JSON.stringify(QUAL_TRACKS)}></script>
+
+  <style is:global>
+    .jobs-banner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 380px);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .jobs-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .jobs-hero-panel {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(186, 230, 253, 0.25);
+      border-radius: 16px;
+      padding: 15px 17px;
+      color: #FFFFFF;
+    }
+
+    .jobs-hero-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #BAE6FD;
+      margin-bottom: 10px;
+    }
+
+    .jobs-live-count {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6EE7B7;
+      font-size: 0.74rem;
+    }
+
+    .jobs-mini-portals {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .jobs-mini-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(7, 25, 54, 0.42);
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .jobs-mini-link:hover {
+      background: rgba(29, 78, 216, 0.55);
+      color: #FFFFFF;
+      transform: translateX(2px);
+    }
+    .jobs-mini-link strong {
+      color: #FFFFFF;
+    }
+    .jobs-mini-link span {
+      color: #7DD3FC;
+      font-weight: 600;
+    }
+
+    .jobs-main-section {
+      padding-top: 32px;
+    }
+
+    /* Interactive Eligibility Finder */
+    .jobs-finder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .jobs-finder-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .jobs-finder-kicker {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #1D4ED8;
+      margin-bottom: 3px;
+    }
+
+    .jobs-finder-top h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .jobs-qual-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .jobs-qual-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .jobs-qual-btn:hover {
+      border-color: #2563EB;
+      color: #1D4ED8;
+    }
+    .jobs-qual-btn.active {
+      background: #0F2D5E;
+      border-color: #0F2D5E;
+      color: #FFFFFF;
+    }
+
+    .jobs-qual-output {
+      padding-top: 14px;
+    }
+
+    .jobs-qual-summary {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .jobs-qual-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .jobs-qual-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .jobs-finder-card .jobs-exam-chip {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E40AF;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .jobs-jump-btn {
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+    /* Toolbar & Grid */
+    .jobs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .jobs-saved-pill {
+      border-color: #F59E0B !important;
+      color: #B45309 !important;
+      background: #FFFBEB !important;
+    }
+    .jobs-saved-pill.active {
+      background: #D97706 !important;
+      color: #FFFFFF !important;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
+    }
+
+    .job-app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .job-app-card:hover {
+      transform: translateY(-3px);
+      border-color: #93C5FD;
+      box-shadow: var(--shadow-md);
+    }
+
+    .job-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .job-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .job-board-tag {
+      padding: 3px 10px;
+      border-radius: 7px;
+      background: #DCFCE7;
+      color: #065F46;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .job-date-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .job-save-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .job-save-btn.saved {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .job-card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.38;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .job-card-title a:hover {
+      color: #1D4ED8;
+    }
+
+    .job-card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .job-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .job-specs-grid span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .job-specs-grid strong {
+      font-size: 0.82rem;
+      color: var(--navy);
+      line-height: 1.25;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .job-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .job-read-btn {
+      flex: 1;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+    }
+    .job-apply-btn {
+      padding: 9px 13px;
+      font-size: 0.84rem;
+    }
+
+    .jobs-empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      margin-top: 12px;
+    }
+    .jobs-empty-state h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+    .jobs-empty-state p {
+      margin: 0 auto 16px;
+      max-width: 52ch;
+      color: var(--ink-muted);
+    }
+
+    /* Official Portals Directory */
+    .jobs-portals-section {
+      margin-top: 44px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
+    }
+
+    .jobs-portals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .portal-dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--portal-accent, #1D4ED8);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .portal-dir-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .portal-dir-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .portal-code {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-warm);
+      color: var(--navy);
+    }
+    .portal-ext {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+    .portal-dir-card h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.35;
+      color: var(--navy);
+    }
+    .portal-dir-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+    .portal-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .portal-foot strong {
+      color: var(--navy);
+    }
+
+    @media (max-width: 860px) {
+      .jobs-banner-grid {
+        grid-template-columns: 1fr;
+      }
+      .jobs-grid {
+        grid-template-columns: 1fr;
+      }
+      .job-specs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script>
+    const qualJsonEl = document.getElementById('qualTracksData');
+    const qualTracks: Array<{ id: string; label: string; summary: string; exams: string[]; boardFilter: string }> =
+      qualJsonEl ? JSON.parse(qualJsonEl.textContent || '[]') : [];
+
+    let selectedTrack = qualTracks[1] || qualTracks[0];
+    const qualBtns = Array.from(document.querySelectorAll('#qualPills .jobs-qual-btn')) as HTMLButtonElement[];
+    const qualSummaryEl = document.getElementById('qualSummary');
+    const qualChipsEl = document.getElementById('qualChips');
+    const qualJumpBtn = document.getElementById('qualJumpBtn');
+
+    function renderQualTrack(id: string) {
+      const found = qualTracks.find((t) => t.id === id);
+      if (!found) return;
+      selectedTrack = found;
+      qualBtns.forEach((b) => b.classList.toggle('active', b.dataset.qual === id));
+      if (qualSummaryEl) qualSummaryEl.textContent = found.summary;
+      if (qualChipsEl) {
+        qualChipsEl.innerHTML = found.exams.map((ex) => `<span class="jobs-exam-chip">✓ ${ex}</span>`).join('');
+      }
+      if (qualJumpBtn) qualJumpBtn.textContent = `Show ${found.boardFilter} Updates ↓`;
+    }
+
+    qualBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        if (b.dataset.qual) renderQualTrack(b.dataset.qual);
+      });
+    });
+
+    // Filtering & Bookmarking (App-like state)
+    const boardBtns = Array.from(document.querySelectorAll('#boardFilters .filter-pill')) as HTMLButtonElement[];
+    const searchInput = document.getElementById('jobSearchInput') as HTMLInputElement | null;
+    const jobCards = Array.from(document.querySelectorAll('#jobsGrid .job-app-card')) as HTMLElement[];
+    const emptyEl = document.getElementById('noJobsFound') as HTMLElement | null;
+    const savedCountEl = document.getElementById('savedCount');
+
+    let activeBoard = 'all';
+    let savedSlugs: string[] = [];
+    try {
+      savedSlugs = JSON.parse(localStorage.getItem('aau_saved_jobs') || '[]');
+      if (!Array.isArray(savedSlugs)) savedSlugs = [];
+    } catch (_) {
+      savedSlugs = [];
+    }
+
+    function syncSaveButtons() {
+      if (savedCountEl) savedCountEl.textContent = String(savedSlugs.length);
+      document.querySelectorAll('.job-save-btn').forEach((btn) => {
+        const slug = (btn as HTMLElement).dataset.save || '';
+        const isSaved = savedSlugs.includes(slug);
+        btn.classList.toggle('saved', isSaved);
+        btn.textContent = isSaved ? '★ Saved' : '☆ Save';
+      });
+    }
+
+    document.querySelectorAll('.job-save-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slug = (btn as HTMLElement).dataset.save || '';
+        if (!slug) return;
+        if (savedSlugs.includes(slug)) {
+          savedSlugs = savedSlugs.filter((s) => s !== slug);
+        } else {
+          savedSlugs.push(slug);
+        }
+        try {
+          localStorage.setItem('aau_saved_jobs', JSON.stringify(savedSlugs));
+        } catch (_) {}
+        syncSaveButtons();
+        if (activeBoard === '__saved__') applyJobFilters();
+      });
+    });
+
+    function applyJobFilters() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let shown = 0;
+
+      jobCards.forEach((card) => {
+        const slug = card.dataset.slug || '';
+        const board = card.dataset.board || '';
+        const blob = card.dataset.search || '';
+
+        const matchBoard =
+          activeBoard === 'all'
+            ? true
+            : activeBoard === '__saved__'
+              ? savedSlugs.includes(slug)
+              : board.toLowerCase() === activeBoard.toLowerCase();
+        const matchQ = !q || blob.includes(q);
+        const visible = matchBoard && matchQ;
+        card.style.display = visible ? 'flex' : 'none';
+        if (visible) shown++;
+      });
+
+      if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    function selectBoardTab(boardVal: string) {
+      activeBoard = boardVal;
+      boardBtns.forEach((b) => b.classList.toggle('active', b.dataset.board === boardVal));
+      applyJobFilters();
+    }
+
+    boardBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectBoardTab(btn.dataset.board || 'all');
+      });
+    });
+
+    searchInput?.addEventListener('input', applyJobFilters);
+
+    qualJumpBtn?.addEventListener('click', () => {
+      if (selectedTrack) selectBoardTab(selectedTrack.boardFilter);
+      document.getElementById('boardFilters')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('resetJobFiltersBtn')?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      selectBoardTab('all');
+    });
+
+    syncSaveButtons();
+    applyJobFilters();
+  </script>
+</BaseLayout>

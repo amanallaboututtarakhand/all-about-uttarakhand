@@ -64,7 +64,7 @@ const navItems = [
   { label: 'Pahadi Food', href: '/pahadi-food/', kind: 'food' },
   { label: 'Weather', href: '/weather/', kind: 'weather' },
   { label: 'Fun Quiz', href: '/quiz/', kind: 'quiz' },
-  { label: 'About', href: '/about/', kind: 'about' },
+  { label: 'Naukri Jobs', href: '/jobs/', kind: 'jobs' },
   { label: 'Contact', href: '/contact/', kind: 'contact' },
 ];
 
@@ -145,11 +145,12 @@ const fullTitle =
           <span class="top-tagline">Uttarakhand’s Own Voice — News, Culture &amp; Food</span>
         </div>
         <div class="top-strip-socials">
-          <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener">IG News</a>
+          <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener">Instagram News</a>
           <a href="https://www.instagram.com/all_about_uttarakhand/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://www.youtube.com/channel/UCXDdEDYFssrMen7FhIaYb2Q/featured" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.facebook.com/allaboututtarakhand" target="_blank" rel="noopener">Facebook</a>
           <a href="https://twitter.com/All_about_Uttar" target="_blank" rel="noopener">X</a>
+          <a href="/about/" class="top-strip-about">About Us</a>
         </div>
       </div>
     </div>
@@ -361,11 +362,10 @@ const fullTitle =
                   <path class="ico-star" d="m12 2 2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 16.4 6.4 19.4l1.1-6.3L3 8.7l6.2-.9L12 2z" />
                 </svg>
               )}
-              {item.kind === 'about' && (
+              {item.kind === 'jobs' && (
                 <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path class="ico-mtn" d="M12 6.5 21 20H3l5.5-8.5 2.2 3.2L12 6.5z" />
-                  <rect x="11.4" y="2.2" width="1.5" height="5.5" />
-                  <polygon class="ico-flag" points="12.9,2.2 18.5,4.2 12.9,6.2" />
+                  <path class="ico-bag-handle" d="M9 6V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6V6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4zm1.6-1.4V6h2.8V4.6h-2.8z" />
+                  <rect class="ico-bag-clasp" x="10.4" y="11" width="3.2" height="2.4" rx="0.6" fill="#FFFFFF" fill-opacity="0.7" />
                 </svg>
               )}
               {item.kind === 'contact' && (
@@ -434,8 +434,8 @@ const fullTitle =
             {item.kind === 'quiz' && (
               <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ico-star" d="m12 2 2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 16.4 6.4 19.4l1.1-6.3L3 8.7l6.2-.9L12 2z" /></svg>
             )}
-            {item.kind === 'about' && (
-              <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ico-mtn" d="M12 6.5 21 20H3l5.5-8.5 2.2 3.2L12 6.5z" /><rect x="11.4" y="2.2" width="1.5" height="5.5" /><polygon class="ico-flag" points="12.9,2.2 18.5,4.2 12.9,6.2" /></svg>
+            {item.kind === 'jobs' && (
+              <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ico-bag-handle" d="M9 6V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6V6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4zm1.6-1.4V6h2.8V4.6h-2.8z" /></svg>
             )}
             {item.kind === 'contact' && (
               <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ico-plane" d="M2.5 11.6 21 3.5l-4.8 17-5.2-4.4-3.3 3v-4.8l9.3-7.6-10.7 6.3-3.8-1.4z" /></svg>
@@ -443,6 +443,10 @@ const fullTitle =
             <span>{item.label}</span>
           </a>
         ))}
+        <a href="/about/" data-kind="about" class={`mobile-nav-item ${currentPath.startsWith('/about') ? 'active' : ''}`}>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ico-mtn" d="M12 6.5 21 20H3l5.5-8.5 2.2 3.2L12 6.5z" /><rect x="11.4" y="2.2" width="1.5" height="5.5" /><polygon class="ico-flag" points="12.9,2.2 18.5,4.2 12.9,6.2" /></svg>
+          <span>About Us</span>
+        </a>
         <a href="https://www.instagram.com/all_about_uttarakhand_news/" target="_blank" rel="noopener" class="nav-ig-btn" style="justify-content:center; margin-top:6px;">
           <span class="ig-sheen" aria-hidden="true"></span>
           <span class="ig-icon-badge" aria-hidden="true">
@@ -509,6 +513,7 @@ const fullTitle =
               <li><a href="/blogs/">Blogs &amp; Stories</a></li>
               <li><a href="/pahadi-food/">Pahadi Food</a></li>
               <li><a href="/weather/">Uttarakhand Weather</a></li>
+              <li><a href="/jobs/">Naukri &amp; Jobs News</a></li>
               <li><a href="/quiz/">Uttarakhand Fun Quiz</a></li>
             </ul>
           </div>

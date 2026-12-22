@@ -3,7 +3,7 @@ interface Props {
   slug: string;
   title: string;
   date: Date;
-  category: 'news' | 'blogs' | 'pahadi-food';
+  category: 'news' | 'blogs' | 'pahadi-food' | 'jobs';
   description?: string;
   image?: string;
 }
@@ -15,14 +15,18 @@ const categoryLabel =
     ? 'Pahadi Food'
     : category === 'blogs'
       ? 'Blogs'
-      : 'ताजा खबरें';
+      : category === 'jobs'
+        ? 'Naukri / Jobs'
+        : 'ताजा खबरें';
 
 const badgeClass =
   category === 'pahadi-food'
     ? 'post-card-badge badge-food'
-    : category === 'news'
-      ? 'post-card-badge badge-news'
-      : 'post-card-badge';
+    : category === 'jobs'
+      ? 'post-card-badge badge-jobs'
+      : category === 'news'
+        ? 'post-card-badge badge-news'
+        : 'post-card-badge';
 
 const formattedDate = date.toLocaleDateString('en-IN', {
   day: 'numeric',

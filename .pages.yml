@@ -42,6 +42,8 @@ content:
               label: Blogs & Stories
             - value: pahadi-food
               label: Pahadi Food
+            - value: jobs
+              label: Naukri / Jobs News (UKSSSC, UKPSC, Army Bharti)
         default: news
         required: true
       - name: description
@@ -55,6 +57,35 @@ content:
         type: string
       - name: instagramUrl
         label: Instagram Post / Reel Link (Optional — auto-embeds inside article)
+        type: string
+      - name: jobBoard
+        label: Job Board / Force (Sirf Jobs category ke liye)
+        type: select
+        options:
+          values:
+            - value: ""
+              label: Not a Job Post
+            - value: UKSSSC
+              label: UKSSSC (Group C / State)
+            - value: UKPSC
+              label: UKPSC (PCS / Lecturer / Govt)
+            - value: UPSC
+              label: UPSC (IAS / NDA / CDS / CAPF)
+            - value: Sena Bharti
+              label: Indian Army / Agniveer / Defence
+            - value: State / Other
+              label: Other Govt / Teaching / Bank / Rojgar Prayag
+      - name: vacancies
+        label: Total Vacancies (Optional — e.g. 245 Posts)
+        type: string
+      - name: qualification
+        label: Qualification (Optional — e.g. 10th / 12th / Graduate)
+        type: string
+      - name: lastDate
+        label: Last Date to Apply (Optional — e.g. 20 Jan 2027)
+        type: string
+      - name: applyUrl
+        label: Official Notification / Apply URL (Optional)
         type: string
       - name: tags
         label: SEO Tags / Keywords (Optional — 4-6 keywords, bina '#' ke)

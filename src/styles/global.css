@@ -98,10 +98,18 @@ a {
   align-items: center;
   gap: 14px;
   font-weight: 600;
+  flex-wrap: wrap;
 }
 
 .top-strip-socials a:hover {
   color: #7DD3FC;
+}
+
+.top-strip-about {
+  padding-left: 10px;
+  border-left: 1px solid rgba(125, 211, 252, 0.35);
+  color: #BAE6FD;
+  font-weight: 700;
 }
 
 /* Header & Navigation */
@@ -486,6 +494,11 @@ a {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }
   50%      { transform: translate(3px, -3px) rotate(-8deg) scale(1.14); }
 }
+@keyframes briefcaseHop {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  40%      { transform: translateY(-2.5px) rotate(-5deg) scale(1.12); }
+  75%      { transform: translateY(0) rotate(3deg) scale(1.06); }
+}
 
 .nav-pill-item[data-kind="home"]:hover .ico-home-body,
 .mobile-nav-item[data-kind="home"]:hover .ico-home-body {
@@ -556,6 +569,17 @@ a {
 .mobile-nav-item[data-kind="contact"]:hover .ico-plane {
   animation: planeFly 0.65s ease-in-out infinite;
   color: #38BDF8;
+}
+.nav-pill-item[data-kind="jobs"]:hover .ico-bag-handle,
+.mobile-nav-item[data-kind="jobs"]:hover .ico-bag-handle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: briefcaseHop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  color: #34D399;
+}
+.nav-pill-item[data-kind="jobs"]:hover .ico-bag-clasp {
+  fill: #FBBF24;
+  fill-opacity: 1;
 }
 
 .nav-ig-btn {
@@ -1387,6 +1411,11 @@ a {
 .post-card-badge.badge-news {
   background: #1E3A8A;
   color: #FFFFFF;
+}
+
+.post-card-badge.badge-jobs {
+  background: #047857;
+  color: #ECFDF5;
 }
 
 .post-card-body {

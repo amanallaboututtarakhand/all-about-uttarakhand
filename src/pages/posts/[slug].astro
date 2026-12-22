@@ -27,21 +27,31 @@ const categoryLabel =
     ? 'Pahadi Food'
     : post.data.category === 'blogs'
       ? 'Blogs'
-      : 'ताजा खबरें';
+      : post.data.category === 'jobs'
+        ? 'Naukri / Jobs'
+        : 'ताजा खबरें';
 
 const categoryPath =
   post.data.category === 'pahadi-food'
     ? '/pahadi-food/'
     : post.data.category === 'blogs'
       ? '/blogs/'
-      : '/news/';
+      : post.data.category === 'jobs'
+        ? '/jobs/'
+        : '/news/';
 
 const shareHeading =
   post.data.category === 'pahadi-food'
     ? 'Share this recipe:'
     : post.data.category === 'blogs'
       ? 'Share this article:'
-      : 'Share this news:';
+      : post.data.category === 'jobs'
+        ? 'Share this job alert:'
+        : 'Share this news:';
+
+const hasJobMeta =
+  post.data.category === 'jobs' &&
+  Boolean(post.data.jobBoard || post.data.vacancies || post.data.qualification || post.data.lastDate || post.data.applyUrl);
 
 const formattedDate = post.data.date.toLocaleDateString('en-IN', {
   day: 'numeric',
@@ -256,6 +266,22 @@ const isThinPost = readableWordCount < 80;
       </div>
       <h1 class="article-title">{post.data.title}</h1>
     </div>
+
+    {hasJobMeta && (
+      <div style="margin: 18px 0 22px; padding: 16px 20px; border-radius: 14px; background: linear-gradient(135deg, #071936, #0F2D5E); color: #F8FAFC; border: 1px solid rgba(56, 189, 248, 0.28); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.88rem;">
+          {post.data.jobBoard && <div><span style="color:#7DD3FC; font-weight:700;">Board / Force:</span> <strong>{post.data.jobBoard}</strong></div>}
+          {post.data.vacancies && <div><span style="color:#7DD3FC; font-weight:700;">Vacancies:</span> <strong>{post.data.vacancies}</strong></div>}
+          {post.data.qualification && <div><span style="color:#7DD3FC; font-weight:700;">Eligibility:</span> <strong>{post.data.qualification}</strong></div>}
+          {post.data.lastDate && <div><span style="color:#FDE68A; font-weight:700;">Last Date:</span> <strong>{post.data.lastDate}</strong></div>}
+        </div>
+        {post.data.applyUrl && (
+          <a href={post.data.applyUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.84rem;">
+            Official Portal / Apply ↗
+          </a>
+        )}
+      </div>
+    )}
 
     {showAutoYtEmbed ? (
       <div class="article-hero-img" style="position: relative; padding-bottom: 56.25%; height: 0; background: #000;">
