@@ -11,6 +11,8 @@ description: >-
   पुलिस और फॉरेंसिक टीम ने मौके से साक्ष्य जुटाए हैं और सभी पहलुओं से जांच शुरू
   कर दी है।
 image: /uploads/dehradun-rajpur-news-update.jpg
+thumbnailBadge: "उत्तराखंड अलर्ट"
+thumbnailHook: "देहरादून के बंद घर में 3 शव मिलने से हड़कंप! पुलिस जांच में जुटी"
 tags:
   - Dehradun News
   - Rajpur Police Dehradun

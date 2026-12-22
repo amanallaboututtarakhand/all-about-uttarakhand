@@ -11,6 +11,8 @@ description: >-
   स्मृति ईरानी, अजय टम्टा और यो यो हनी सिंह शामिल हुए, वहीं जिले को 1,640 करोड़
   रुपये की विकास योजनाओं की सौगात भी मिली।
 image: /uploads/tanakpur-purnagiri-sharadotsav-news.jpg
+thumbnailBadge: "बड़ी खबर"
+thumbnailHook: "टनकपुर में CM धामी संग हनी सिंह का धमाल! जिले को 1640 करोड़ की सौगात"
 instagramUrl: https://www.instagram.com/reel/DhQIPvGRk7S/
 tags:
   - Tanakpur News

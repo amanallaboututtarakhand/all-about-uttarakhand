@@ -1,4 +1,6 @@
 ---
+import { resolveThumbnailOverlay } from '../utils/thumbnailHook';
+
 interface Props {
   slug: string;
   title: string;
@@ -26,14 +28,18 @@ const categoryLabel =
     ? 'Pahadi Food'
     : category === 'blogs'
       ? 'Blogs'
-      : 'ताजा खबरें';
+      : category === 'jobs'
+        ? 'Naukri / Jobs'
+        : 'ताजा खबरें';
 
 const badgeClass =
   category === 'pahadi-food'
     ? 'post-card-badge badge-food'
-    : category === 'news'
-      ? 'post-card-badge badge-news'
-      : 'post-card-badge';
+    : category === 'jobs'
+      ? 'post-card-badge badge-jobs'
+      : category === 'news'
+        ? 'post-card-badge badge-news'
+        : 'post-card-badge';
 
 const formattedDate = date.toLocaleDateString('en-IN', {
   day: 'numeric',
@@ -41,7 +47,13 @@ const formattedDate = date.toLocaleDateString('en-IN', {
   year: 'numeric',
 });
 
-const hasHook = Boolean(thumbnailHook && thumbnailHook.trim());
+const overlay = resolveThumbnailOverlay({
+  category,
+  title,
+  thumbnailBadge,
+  thumbnailHook,
+});
+const hasHook = overlay.showOverlay;
 ---
 
 <article class="post-card" data-category={category} data-title={title.toLowerCase()}>
@@ -57,10 +69,10 @@ const hasHook = Boolean(thumbnailHook && thumbnailHook.trim());
     {hasHook ? (
       <div class="thumb-hook-overlay">
         <div class="thumb-hook-top">
-          {thumbnailBadge && <span class="thumb-breaking-pill">🔥 {thumbnailBadge}</span>}
+          {overlay.badge && <span class="thumb-breaking-pill">🔥 {overlay.badge}</span>}
           <span class="thumb-brand-mark">ALL ABOUT UTTARAKHAND</span>
         </div>
-        <div class="thumb-hook-headline">{thumbnailHook}</div>
+        <div class="thumb-hook-headline">{overlay.hook}</div>
       </div>
     ) : (
       <span class={badgeClass}>{categoryLabel}</span>

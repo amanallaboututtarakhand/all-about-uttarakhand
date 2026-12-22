@@ -84,7 +84,7 @@ STRICT RULES:
   "slug": "short-english-slug-e-g-aaj-ka-rashifal-23-december-2026",
   "description": "2-sentence Hindi summary for Google SEO (under 160 chars)",
   "thumbnailBadge": "आज का राशिफल",
-  "thumbnailHook": "Punchy 3-5 word Hindi hook based on the video title",
+  "thumbnailHook": "Punchy 6-10 word Hindi thumbnail hook (1.5-2 lines, e.g. 'आज बन रहा खास राजयोग! इन 4 राशियों को बड़ा लाभ')",
   "tags": ["Aaj Ka Rashifal", "Rashifal Hindi", "Vedic Astrology", "Aapka Rashifal"],
   "body": "Full Markdown Hindi article body"
 }`;

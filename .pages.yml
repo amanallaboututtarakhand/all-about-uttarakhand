@@ -53,29 +53,34 @@ content:
         label: Cover Thumbnail Image (Upload photo)
         type: image
       - name: thumbnailBadge
-        label: Thumbnail Red Badge (Optional — e.g. बड़ी खबर, सियासी हलचल, वायरल वीडियो, मौसम अलर्ट)
+        label: Thumbnail Red Badge (खाली छोड़ दें — AI अपने आप चुन लेगा)
         type: select
         options:
           values:
             - value: ""
-              label: None (Simple Photo)
+              label: Auto (AI अपने आप चुनेगा)
             - value: "बड़ी खबर"
               label: बड़ी खबर
             - value: "सियासी हलचल"
               label: सियासी हलचल
+            - value: "वायरल खबर"
+              label: वायरल खबर
             - value: "वायरल वीडियो"
               label: वायरल वीडियो
             - value: "मौसम अलर्ट"
               label: मौसम अलर्ट
             - value: "उत्तराखंड अलर्ट"
               label: उत्तराखंड अलर्ट
+            - value: "सरकारी नौकरी"
+              label: सरकारी नौकरी
             - value: "खास खबर"
               label: खास खबर
             - value: "BREAKING"
               label: BREAKING
         default: ""
       - name: thumbnailHook
-        label: Thumbnail Hook Text (Optional — 3-5 catchy words printed ON photo, e.g. 'सदन में हो गया हंगामा!')
+        label: Thumbnail Hook Text (खाली छोड़ दें — Save करते ही AI अपने आप 1.5–2 लाइन की क्लिक-वर्थी हेडलाइन बना देगा!)
+        description: "खुद लिखना चाहें तो 7–11 शब्दों की कैची हिंदी लाइन लिखें, वरना खाली छोड़ दें — सिस्टम ऑटोमैटिक थंबनेल टेक्स्ट लगा देगा।"
         type: string
       - name: youtubeUrl
         label: YouTube Video Link (Optional — auto-embeds YouTube player inside article)

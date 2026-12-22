@@ -1,0 +1,49 @@
+name: Auto Generate News Thumbnail Hooks
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/content/posts/**/*.md'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max number of missing posts to backfill in this run'
+        required: false
+        default: '20'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-thumbnail-hooks
+  cancel-in-progress: false
+
+jobs:
+  generate-hooks:
+    if: "!contains(github.event.head_commit.message, '[skip-hook-bot]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate AI click-worthy thumbnail hooks for news posts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAX_HOOK_POSTS: ${{ github.event.inputs.limit || '15' }}
+        run: node scripts/auto-thumbnail-hooks.mjs
+
+      - name: Commit & push updated thumbnail hooks
+        run: |
+          git config user.name "All About Uttarakhand"
+          git config user.email "team@allaboututtarakhand.com"
+          git add src/content/posts/
+          git diff --staged --quiet || (git commit -m "Auto-generate thumbnail hooks for news posts [skip-hook-bot]" && git push)

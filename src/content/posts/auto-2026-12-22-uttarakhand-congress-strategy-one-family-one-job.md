@@ -7,6 +7,8 @@ description: >-
   उत्तराखंड में सत्ता में वापसी के लिए कांग्रेस पार्टी ने एक नई रणनीति तैयार की
   है। 'हर परिवार-एक रोजगार' के नारे के साथ युवाओं को साधने की तैयारी है।
 image: /uploads/uttarakhand-congress-strategy-one-family-one-job.jpg
+thumbnailBadge: "सियासी हलचल"
+thumbnailHook: "उत्तराखंड में कांग्रेस का बड़ा दांव! हर परिवार-एक रोजगार से बढ़ेगी हलचल?"
 tags:
   - Uttarakhand
   - Uttarakhand News
