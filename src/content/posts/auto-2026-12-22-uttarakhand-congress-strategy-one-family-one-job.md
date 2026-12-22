@@ -1,17 +1,19 @@
 ---
-title: "उत्तराखंड में वापसी को कांग्रेस का दांव, हर परिवार-एक रोजगार पर जोर"
-urlSlug: "uttarakhand-congress-strategy-one-family-one-job"
-date: "2026-12-22T03:16:49.573Z"
-category: "news"
-description: "उत्तराखंड में सत्ता में वापसी के लिए कांग्रेस पार्टी ने एक नई रणनीति तैयार की है। 'हर परिवार-एक रोजगार' के नारे के साथ युवाओं को साधने की तैयारी है।"
-image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Mountains_%28Camel_back_road%2C_Mussoorie%2C_Dehradun%2C_Uttarakhand%2C_India%29_2013.jpg/1280px-Mountains_%28Camel_back_road%2C_Mussoorie%2C_Dehradun%2C_Uttarakhand%2C_India%29_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-youtubeUrl: ""
-instagramUrl: ""
+title: उत्तराखंड में वापसी को कांग्रेस का दांव, हर परिवार-एक रोजगार पर जोर
+urlSlug: uttarakhand-congress-strategy-one-family-one-job
+date: 2026-12-22T03:16:49.573Z
+category: news
+description: >-
+  उत्तराखंड में सत्ता में वापसी के लिए कांग्रेस पार्टी ने एक नई रणनीति तैयार की
+  है। 'हर परिवार-एक रोजगार' के नारे के साथ युवाओं को साधने की तैयारी है।
+image: /uploads/uttarakhand-congress-strategy-one-family-one-job.jpg
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - Congress Uttarakhand
+  - Uttarakhand Politics
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","Congress Uttarakhand","Uttarakhand Politics"]
-originalUrl: "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVWVXTDZ1cm9FR1NrS1FmNDBOdVJOajdIWExyWEd0OEEwWU1TVE0zQThUUjZKTXdLaTBuQUZoZzRraVQyNjVLNmNHWGRWWXNQY3dqbXhuTURtdmdfZUhEWm1LOHRiSzZMbHFFaklkTXhEdUtmR2h2MEd2aXNmOEZSYW80SHVpOEt0RXR1amZjOTdNVmVfTkE2STZmS1VRUDQ1c244dWVnb0tDbmwwWmJwaGlIM1NobUU4RlluMGN3?oc=5"
 ---
-
 उत्तराखंड की राजनीति में आगामी चुनावों को लेकर सरगर्मी तेज हो गई है। राज्य में सत्ता में वापसी की कोशिशों में जुटी कांग्रेस पार्टी ने एक नई और धारदार रणनीति तैयार की है। पर्वतीय राज्य में बेरोजगारी एक बड़ा मुद्दा रहा है, और इसी को केंद्र में रखते हुए पार्टी ने बड़ा दांव खेलने का मन बनाया है।
 
 ## 'हर परिवार-एक रोजगार' का संकल्प
