@@ -5,6 +5,8 @@ date: "2026-12-17T03:11:35.613Z"
 category: "news"
 description: "उत्तराखंड में आगामी चुनावों की तैयारियों को लेकर मुख्य चुनाव आयुक्त आज एक उच्चस्तरीय समीक्षा बैठक करेंगे। इस दौरान मतदान शपथ और प्रेस कॉन्फ्रेंस भी होगी।"
 image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Changuch%2C_Uttarakhand%2C_India.jpg/1280px-Changuch%2C_Uttarakhand%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+thumbnailHook: "उत्तराखंड चुनाव तैयारियों पर आज बड़ी समीक्षा बैठक, मुख्य चुनाव आयुक्त कसेंगे शिकंजा"
+thumbnailBadge: "बड़ी खबर"
 youtubeUrl: ""
 instagramUrl: ""
 featured: false

@@ -11,6 +11,8 @@ description: >-
   Bharat Mata Mandir, and Rajaji National Park. Includes timings, ropeway info,
   and a 2-day itinerary.
 image: /uploads/haridwar-harkipauri-real.jpg
+thumbnailHook: "Discover The Sacred Gateway To Haridwar"
+thumbnailBadge: "TRAVEL GUIDE • HARIDWAR"
 tags:
   - Places to Visit in Haridwar
   - Haridwar Tourism

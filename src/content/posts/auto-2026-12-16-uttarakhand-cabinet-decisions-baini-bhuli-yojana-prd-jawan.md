@@ -10,6 +10,8 @@ description: >-
   मंजूरी मिलने के साथ ही पीआरडी जवानों, भोजनमाताओं और शिक्षकों के लिए भी बड़े
   तोहफे का ऐलान ह
 image: /uploads/IMG_e109b761-5dc6-4630-8304-c1098569dde7.jpg
+thumbnailHook: "उत्तराखंड कैबिनेट का बड़ा फैसला! बैणी भुली योजना को हरी झंडी"
+thumbnailBadge: "बड़ी खबर"
 tags:
   - Uttarakhand
   - Uttarakhand News

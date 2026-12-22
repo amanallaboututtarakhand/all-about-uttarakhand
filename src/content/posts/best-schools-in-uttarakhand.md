@@ -10,6 +10,8 @@ description: >-
   boarding schools in Dehradun, Mussoorie, and Nainital alongside leading CBSE
   and ICSE day schools. Compare boards, fee structures, and admission processes.
 image: /uploads/featured-uttarakhand-schools.jpg
+thumbnailHook: "India's Finest Boarding Schools"
+thumbnailBadge: "EDUCATION GUIDE • UTTARAKHAND"
 tags:
   - Best Schools in Uttarakhand
   - Top Boarding Schools in Dehradun

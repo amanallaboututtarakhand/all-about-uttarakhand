@@ -11,6 +11,8 @@ description: >-
   Pindari Glacier—with altitude, difficulty, best seasons, forest permits, and
   safety rules.
 image: /uploads/best-treks-uttarakhand-cover.jpg
+thumbnailHook: "Top 10 Himalayan Trails for 2026"
+thumbnailBadge: "HIMALAYAN TREKS • UTTARAKHAND"
 tags:
   - Best Treks in Uttarakhand
   - Uttarakhand Trekking Guide

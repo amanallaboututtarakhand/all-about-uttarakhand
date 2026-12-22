@@ -11,6 +11,8 @@ description: >-
   dynasties, British rule, the Chipko Movement, and statehood on 9 November
   2000.
 image: /uploads/featured-uttarakhand-history.jpg
+thumbnailHook: "Journey Through the Land of Gods"
+thumbnailBadge: "HERITAGE GUIDE • UTTARAKHAND"
 tags:
   - History of Uttarakhand
   - Katyuri Dynasty

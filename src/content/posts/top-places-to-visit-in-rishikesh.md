@@ -11,6 +11,8 @@ description: >-
   Beatles Ashram to white-water river rafting in Shivpuri and Neer Garh
   Waterfall. Includes a 2-day itinerary and travel tips.
 image: /uploads/rishikesh-real.jpg
+thumbnailHook: "Discover The Magic Of Rishikesh"
+thumbnailBadge: "TRAVEL GUIDE • RISHIKESH"
 tags:
   - Places to Visit in Rishikesh
   - Rishikesh Tourism

@@ -5,6 +5,8 @@ date: "2026-12-17T13:33:49.654Z"
 category: "news"
 description: "उत्तराखंड की दिनभर की बड़ी खबरों में महिला प्रधान के भागने की वजह और यूपी से शूटर बुलाने का मामला सुर्खियों में है। जानिए राज्य की 10 बड़ी खबरें।"
 image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Mountains_%28Camel_back_road%2C_Mussoorie%2C_Dehradun%2C_Uttarakhand%2C_India%29_2013.jpg/1280px-Mountains_%28Camel_back_road%2C_Mussoorie%2C_Dehradun%2C_Uttarakhand%2C_India%29_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+thumbnailHook: "महिला प्रधान के भागने का सच और यूपी से आए शूटर!"
+thumbnailBadge: "बड़ी खबर"
 youtubeUrl: ""
 instagramUrl: ""
 featured: false

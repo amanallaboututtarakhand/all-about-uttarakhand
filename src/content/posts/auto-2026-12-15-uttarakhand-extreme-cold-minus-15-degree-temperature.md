@@ -5,6 +5,8 @@ date: "2026-12-15T04:02:37.629Z"
 category: "news"
 description: "उत्तराखंड में कड़ाके की ठंड ने दस्तक दे दी है, जहां पहाड़ी इलाकों में तापमान माइनस 15 डिग्री तक पहुंच गया है। वहीं कश्मीर में भी मौसम बिगड़ गया है।"
 image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Kedarnath_Temple_in_Rainy_season.jpg/1280px-Kedarnath_Temple_in_Rainy_season.jpg"
+thumbnailHook: "उत्तराखंड में माइनस 15 पहुंचा पारा, जमने लगी नदियां!"
+thumbnailBadge: "मौसम अलर्ट"
 youtubeUrl: ""
 instagramUrl: ""
 featured: false

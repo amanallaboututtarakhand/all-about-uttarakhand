@@ -11,6 +11,8 @@ description: >-
   Mindrolling Monastery, and Tapkeshwar Temple. Includes timings, travel tips,
   and a 2-day itinerary.
 image: /uploads/dehradun-fri-real.jpg
+thumbnailHook: "Top Places to Visit in Dehradun"
+thumbnailBadge: "TRAVEL GUIDE • DEHRADUN"
 tags:
   - Places to Visit in Dehradun
   - Dehradun Tourism

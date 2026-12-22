@@ -5,6 +5,8 @@ date: "2026-12-16T13:30:07.896Z"
 category: "news"
 description: "उत्तराखंड की 5.23 लाख महिलाओं को जल्द ही आर्थिक सहायता के रूप में 20 हजार रुपये मिलेंगे। जानिए इस योजना से जुड़ी पूरी जानकारी और कब आएगी पहली किस्त।"
 image: "https://allaboututtarakhandin.wordpress.com/wp-content/uploads/2021/03/xxxxxx-4.jpg?w=1440"
+thumbnailHook: "उत्तराखंड की 5 लाख महिलाओं को मिलेंगे 20 हजार! जानें कब आएगी किस्त"
+thumbnailBadge: "बड़ी खबर"
 youtubeUrl: ""
 instagramUrl: ""
 featured: false

@@ -9,6 +9,8 @@ description: >-
   उत्तराखंड पीड़ित मंच ने सरकार को 4 दिन का अल्टीमेटम दिया है। मांगें पूरी न
   होने पर सामूहिक मुंडन कराकर आंदोलन की चेतावनी दी गई है।
 image: /uploads/Screenshot_20261215-210151_Facebook.png
+thumbnailHook: "सरकार को 4 दिन का अल्टीमेटम, सामूहिक मुंडन की चेतावनी!"
+thumbnailBadge: "उत्तराखंड अलर्ट"
 tags:
   - Uttarakhand
   - Uttarakhand News

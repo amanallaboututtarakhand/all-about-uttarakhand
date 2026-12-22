@@ -6,6 +6,8 @@ category: jobs
 description: >-
   UKSSSC ने ड्राफ्ट्समैन (प्रारूपकार), सर्वेयर और मानचित्रकार के 186 तकनीकी पदों पर भर्ती (विज्ञापन 86/2026) जारी की है। अंतिम तिथि 7 जनवरी 2027, योग्यता, शुल्क व ऑनलाइन आवेदन लिंक देखें।
 image: /uploads/uksssc-draftsman-surveyor-2026-cover.jpg
+thumbnailHook: "उत्तराखंड में 186 पदों पर बंपर भर्ती! 10वीं और ITI वाले जल्दी करें आवेदन"
+thumbnailBadge: "सरकारी नौकरी"
 jobBoard: UKSSSC
 vacancies: 186 Posts (Technical Group-C)
 qualification: 10th + ITI / Civil Diploma

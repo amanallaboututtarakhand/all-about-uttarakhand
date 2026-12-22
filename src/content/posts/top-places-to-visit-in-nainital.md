@@ -11,6 +11,8 @@ description: >-
   View Point, Tiffin Top, Mall Road, and nearby Bhimtal & Sattal. Includes a
   2-day itinerary and travel tips.
 image: /uploads/nainital-lake-real.jpg
+thumbnailHook: "Explore Nainital Best Lakes And Viewpoints"
+thumbnailBadge: "TRAVEL GUIDE • NAINITAL"
 tags:
   - Places to Visit in Nainital
   - Nainital Tourism
