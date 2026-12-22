@@ -7,6 +7,8 @@ description: >-
   उत्तराखंड में अगले तीन दिनों के लिए शीतलहर का येलो अलर्ट जारी किया गया है।
   उत्तर भारत के कई राज्यों में घना कोहरा और कड़ाके की ठंड का असर दिख रहा है।
 image: /uploads/Gemini_Generated_Image_14170348c1dbaa73.png
+thumbnailHook: "उत्तराखंड में अगले 3 दिन शीतलहर का यलो अलर्ट! इन जिलों में बढ़ेगी ठंड"
+thumbnailBadge: "मौसम अलर्ट"
 tags:
   - Uttarakhand
   - Uttarakhand News

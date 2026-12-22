@@ -6,6 +6,8 @@ category: jobs
 description: >-
   UKSSSC ने विज्ञापन 85/UKSSSC/2026 के तहत सब-इंस्पेक्टर (SI), प्लाटून कमांडर (PAC) और उप आबकारी निरीक्षक के 200 पदों पर भर्ती निकाली है। अंतिम तिथि 31 दिसंबर 2026, आयु, योग्यता व Apply लिंक देखें।
 image: /uploads/uksssc-si-sub-inspector-2026-cover.jpg
+thumbnailHook: "उत्तराखंड में दरोगा के 200 पदों पर भर्ती! जल्दी करें आवेदन"
+thumbnailBadge: "सरकारी नौकरी"
 jobBoard: UKSSSC
 vacancies: 200 Posts (SI & Platoon Commander)
 qualification: Graduation (Bachelor's Degree)

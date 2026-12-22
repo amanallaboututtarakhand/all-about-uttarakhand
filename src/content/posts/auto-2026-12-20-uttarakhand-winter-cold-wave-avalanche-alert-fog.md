@@ -10,6 +10,8 @@ description: >-
   जनजीवन प्रभावित कर दिया है, जबकि तीन जिलों में हिमस्खलन की चेतावनी जारी की गई
   है।
 image: /uploads/uttarakhand-winter-cold-wave-avalanche-alert-fog.png
+thumbnailHook: "उत्तराखंड में कड़ाके की ठंड का सितम! तीन जिलों में हिमस्खलन का अलर्ट जारी"
+thumbnailBadge: "मौसम अलर्ट"
 tags:
   - Uttarakhand
   - Uttarakhand News

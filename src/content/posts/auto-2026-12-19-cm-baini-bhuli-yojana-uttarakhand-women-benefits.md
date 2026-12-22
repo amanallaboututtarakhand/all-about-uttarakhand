@@ -10,6 +10,8 @@ description: >-
   योजना के तहत महिलाओं को 20,000 रुपये तक की आर्थिक मदद मिलेगी। जानिए इसके नियम
   और पात्रता।
 image: /uploads/cm-baini-bhuli-yojana-uttarakhand-women-benefits.png
+thumbnailHook: "उत्तराखंड की महिलाओं के खाते में आएंगे 20,000 रुपये! जानें पात्रता"
+thumbnailBadge: "बड़ी खबर"
 tags:
   - Uttarakhand
   - Uttarakhand News

@@ -8,6 +8,8 @@ description: >-
   बनाई जाएंगी। इस नई तकनीक से कंक्रीट की दरारें खुद भर जाएंगी और पर्यावरण
   संरक्षण में भी 
 image: /uploads/uttarakhand-roads-from-pirul-pine-needles.png
+thumbnailHook: "पिरुल से बनेंगी उत्तराखंड में मजबूत सड़कें, दरारें खुद भरेंगी!"
+thumbnailBadge: "खास खबर"
 tags:
   - Uttarakhand
   - Uttarakhand News

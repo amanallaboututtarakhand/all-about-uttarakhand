@@ -6,6 +6,8 @@ category: jobs
 description: >-
   UKSSSC ने 12वीं पास युवाओं के लिए पुलिस कांस्टेबल, PAC/IRB, फायरमैन, फॉरेस्ट गार्ड और जेल वार्डर के 1,694 पदों पर भर्ती (विज्ञापन 84/2026) खोली है। अंतिम तिथि 30 दिसंबर 2026 है, पूरी जानकारी व लिंक देखें।
 image: /uploads/uksssc-constable-bharti-2026-cover.jpg
+thumbnailHook: "उत्तराखंड में 12वीं पास के लिए 1,694 पदों पर बंपर भर्ती! जल्दी करें"
+thumbnailBadge: "सरकारी नौकरी"
 jobBoard: UKSSSC
 vacancies: 1,694 Posts (Uniformed Cadre)
 qualification: 12th Pass (Intermediate)

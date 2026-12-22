@@ -6,6 +6,8 @@ category: jobs
 description: >-
   भारतीय सेना में अफसर बनने के लिए UPSC CDS 1 (451 पद — IMA देहरादून सहित) और NDA & NA 1 (394 पद) 2027 का नोटिफिकेशन जारी। आवेदन की आखिरी तारीख 22 दिसंबर 2026 (शाम 6 बजे), पूरी पात्रता व Direct Apply लिंक देखें।
 image: /uploads/indian-army-officer-ima-dehradun-cover.jpg
+thumbnailHook: "IMA देहरादून में अफसर बनने का मौका! CDS और NDA के 845 पदों पर भर्ती शुरू"
+thumbnailBadge: "सरकारी नौकरी"
 jobBoard: Sena Bharti
 vacancies: 845 Posts (451 CDS + 394 NDA)
 qualification: 12th Pass (NDA) / Graduate (CDS)

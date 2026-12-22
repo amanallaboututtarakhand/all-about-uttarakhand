@@ -6,6 +6,8 @@ category: jobs
 description: >-
   UKSSSC ने विज्ञापन संख्या 87/UKSSSC/2026 के तहत पटवारी, लेखपाल, VDO, सुपरवाइजर और ARO के 293 ग्रेजुएट लेवल पदों पर भर्ती निकाली है। अंतिम तिथि 10 जनवरी 2027, योग्यता, आयु व ऑनलाइन आवेदन लिंक यहां देखें।
 image: /uploads/uksssc-graduate-level-2026-cover.jpg
+thumbnailHook: "उत्तराखंड में सरकारी नौकरी का बड़ा मौका! VDO और पटवारी के 293 पदों पर भर्ती"
+thumbnailBadge: "सरकारी नौकरी"
 jobBoard: UKSSSC
 vacancies: 293 Posts (Patwari, Lekhpal, VDO, ARO)
 qualification: Graduation (Bachelor's Degree)

@@ -5,6 +5,8 @@ date: "2026-12-20T13:21:20.524Z"
 category: "news"
 description: "उत्तराखंड में जनसांख्यिकी बदलाव के मुद्दे को लेकर सियासत गरमा गई है। कांग्रेस नेता ने इस संवेदनशील विषय पर बीजेपी पर राजनीतिक रोटियां सेकने का आरोप लगाया है।"
 image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Mountains_%28Camel_back_road%2C_Mussoorie%2C_Dehradun%2C_Uttarakhand%2C_India%29_2013.jpg/1280px-Mountains_%28Camel_back_road%2C_Mussoorie%2C_Dehradun%2C_Uttarakhand%2C_India%29_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+thumbnailHook: "उत्तराखंड में जनसांख्यिकी बदलाव पर सियासत तेज! हृदयेश ने बीजेपी को घेरा"
+thumbnailBadge: "सियासी हलचल"
 youtubeUrl: ""
 instagramUrl: ""
 featured: false

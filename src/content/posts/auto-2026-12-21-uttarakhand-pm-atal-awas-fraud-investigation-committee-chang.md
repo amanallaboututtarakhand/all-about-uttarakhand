@@ -10,6 +10,8 @@ description: >-
   फर्जीवाड़े की जांच अब तेज होगी। मामले की निष्पक्ष जांच के लिए शासन ने जांच
   कमेटी में बदलाव कर दि
 image: /uploads/fgdfhdfh.jpg
+thumbnailHook: "आवास योजना फर्जीवाड़े की खुलेगी परतें! नई जांच कमेटी गठित"
+thumbnailBadge: "बड़ी खबर"
 tags:
   - Uttarakhand
   - Uttarakhand News

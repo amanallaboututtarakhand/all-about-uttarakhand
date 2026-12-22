@@ -11,6 +11,8 @@ description: >-
   जिम्मेदार पर्यटन, सड़क सुरक्षा और सार्वजनिक अनुशासन को लेकर गंभीर बहस छिड़ गई
   है।
 image: /uploads/uttarakhand-mountain-road-tourists-viral-video-responsible-tourism.png
+thumbnailHook: "पहाड़ों में खुलेआम शराब पीते पर्यटकों का वीडियो वायरल! छिड़ी बड़ी बहस"
+thumbnailBadge: "वायरल खबर"
 instagramUrl: https://www.instagram.com/reel/DhEozX7Shsh/
 tags:
   - Uttarakhand News

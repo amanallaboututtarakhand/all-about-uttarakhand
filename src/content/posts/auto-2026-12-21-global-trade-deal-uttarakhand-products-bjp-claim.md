@@ -9,6 +9,8 @@ description: >-
   वैश्विक ट्रेड डील को लेकर बीजेपी ने बड़ा दावा किया है। इससे उत्तराखंड के
   पहाड़ी उत्पादों और स्थानीय किसानों के लिए दुनिया भर के बाजार खुलेंगे।
 image: /uploads/global-trade-deal-uttarakhand-products-bjp-claim.png
+thumbnailHook: "ग्लोबल ट्रेड डील से पहाड़ी उत्पादों को मिलेगा दुनिया भर का बाजार!"
+thumbnailBadge: "बड़ी खबर"
 tags:
   - Uttarakhand
   - Uttarakhand News
