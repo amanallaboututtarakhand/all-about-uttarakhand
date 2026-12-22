@@ -1485,6 +1485,135 @@ a {
   overflow: hidden;
 }
 
+/* Stylish Editorial Travel-Magazine Blog Thumbnail Overlay (Dobra Chanti / Mussoorie Style) */
+.post-card-media.has-blog-editorial img {
+  object-position: left center;
+}
+
+.post-card-media.has-blog-editorial::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 18, 36, 0.06) 0%,
+    rgba(6, 18, 36, 0.22) 28%,
+    rgba(6, 18, 36, 0.84) 47%,
+    rgba(6, 18, 36, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+.blog-editorial-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 12px 13px 10px;
+  pointer-events: none;
+}
+
+.blog-ed-panel {
+  width: 62%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.blog-ed-pill {
+  align-self: flex-start;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.58);
+  color: #FCD34D;
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blog-ed-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.blog-ed-accent {
+  color: #FBBF24;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-ed-white {
+  color: #FFFFFF;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-ed-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 1px;
+}
+
+.blog-ed-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(4px);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.54rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  max-width: 115px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blog-ed-foot {
+  margin-top: 2px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.54rem;
+  font-weight: 700;
+}
+
+.blog-ed-loc {
+  color: rgba(226, 232, 240, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blog-ed-site {
+  color: #38BDF8;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 .post-card-badge.badge-jobs {
   background: #047857;
   color: #ECFDF5;

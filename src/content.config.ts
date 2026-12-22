@@ -12,6 +12,7 @@ const posts = defineCollection({
     image: z.string().optional().default(''),
     thumbnailBadge: z.string().optional().default(''),
     thumbnailHook: z.string().optional().default(''),
+    customThumbnail: z.boolean().optional().default(false),
     youtubeUrl: z.string().optional().default(''),
     instagramUrl: z.string().optional().default(''),
     jobBoard: z.string().optional().default(''),

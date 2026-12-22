@@ -9,6 +9,7 @@ description: >-
   and discover how to reach, best time to visit, night lighting views, and
   nearby Tehri Lake attractions.
 image: /uploads/dobra-chanti-bridge-tehri-travel-guide.jpg
+customThumbnail: true
 youtubeUrl: "https://www.youtube.com/watch?v=TEXrectCS-A"
 instagramUrl: ""
 tags:

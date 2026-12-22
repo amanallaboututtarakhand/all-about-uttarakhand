@@ -91,7 +91,28 @@ async function generateHook(post) {
     .trim()
     .slice(0, 650);
 
-  const prompt = `You are the senior Hindi thumbnail editor for "All About Uttarakhand" (allaboututtarakhand.com), creating TV-news / Lallantop style high-CTR thumbnail headlines.
+  const isBlog = (post.data.category || '').toLowerCase() === 'blogs';
+  const prompt = isBlog
+    ? `You are a travel & editorial magazine art director for "All About Uttarakhand" (allaboututtarakhand.com).
+
+BLOG DETAILS:
+- Title: ${post.data.title}
+- Description: ${post.data.description || ''}
+- Content Excerpt: ${snippet}
+
+TASK:
+Create a stylish, crisp magazine-style thumbnail headline ("thumbnailHook") and uppercase editorial pill ("thumbnailBadge") like a premium Uttarakhand travel guide cover (e.g., "Dobra Chanti Bridge Travel Guide", "11 Best Places to Visit in Mussoorie").
+
+STRICT RULES:
+1. "thumbnailHook": 4 to 8 crisp words (22 to 52 characters) in English (or clean Hinglish matching the article title). Punchy, aspirational, clean, zero clutter or parentheses.
+2. "thumbnailBadge": Short uppercase editorial tag (2 to 4 words, e.g., "TRAVEL GUIDE • HARIDWAR", "TRAVEL GUIDE • RISHIKESH", "HIMALAYAN TREKS • UTTARAKHAND", "HERITAGE • UTTARAKHAND", "EDUCATION GUIDE • UTTARAKHAND").
+3. 100% factual and grounded in the article.
+4. Return ONLY valid JSON (no markdown fences):
+{
+  "thumbnailBadge": "UPPERCASE EDITORIAL PILL",
+  "thumbnailHook": "4-8 word stylish magazine headline"
+}`
+    : `You are the senior Hindi thumbnail editor for "All About Uttarakhand" (allaboututtarakhand.com), creating TV-news / Lallantop style high-CTR thumbnail headlines.
 
 ARTICLE DETAILS:
 - Category: ${post.data.category}
@@ -145,11 +166,14 @@ STRICT RULES:
   const parsed = JSON.parse(cleaned);
 
   const hook = String(parsed?.thumbnailHook || '').replace(/\s+/g, ' ').trim();
-  const badge = ALLOWED_BADGES.includes(parsed?.thumbnailBadge)
-    ? parsed.thumbnailBadge
-    : post.data.category === 'jobs'
-      ? 'सरकारी नौकरी'
-      : 'बड़ी खबर';
+  const rawBadge = String(parsed?.thumbnailBadge || '').replace(/\s+/g, ' ').trim();
+  const badge = isBlog
+    ? (rawBadge || 'TRAVEL GUIDE • UTTARAKHAND').slice(0, 36).toUpperCase()
+    : ALLOWED_BADGES.includes(rawBadge)
+      ? rawBadge
+      : post.data.category === 'jobs'
+        ? 'सरकारी नौकरी'
+        : 'बड़ी खबर';
 
   if (!hook || hook.length < 10) {
     throw new Error('Generated thumbnailHook was empty or too short');
@@ -174,7 +198,9 @@ async function main() {
     if (!parsed) continue;
 
     const category = (parsed.data.category || '').toLowerCase();
-    if (category !== 'news' && category !== 'jobs') continue;
+    if (category !== 'news' && category !== 'jobs' && category !== 'blogs') continue;
+
+    if (String(parsed.data.customThumbnail || '').toLowerCase() === 'true') continue;
 
     const existingHook = (parsed.data.thumbnailHook || '').trim();
     if (existingHook) continue;

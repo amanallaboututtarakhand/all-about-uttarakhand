@@ -82,6 +82,10 @@ content:
         label: Thumbnail Hook Text (खाली छोड़ दें — Save करते ही AI अपने आप 1.5–2 लाइन की क्लिक-वर्थी हेडलाइन बना देगा!)
         description: "खुद लिखना चाहें तो 7–11 शब्दों की कैची हिंदी लाइन लिखें, वरना खाली छोड़ दें — सिस्टम ऑटोमैटिक थंबनेल टेक्स्ट लगा देगा।"
         type: string
+      - name: customThumbnail
+        label: Photo Already Has Designed Text? (Sirf tab ON karein jab aapne pehle se designed thumbnail upload kiya ho)
+        type: boolean
+        default: false
       - name: youtubeUrl
         label: YouTube Video Link (Optional — auto-embeds YouTube player inside article)
         type: string

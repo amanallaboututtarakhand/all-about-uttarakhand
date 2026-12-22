@@ -10,6 +10,8 @@ interface Props {
   image?: string;
   thumbnailBadge?: string;
   thumbnailHook?: string;
+  customThumbnail?: boolean;
+  tags?: string[];
 }
 
 const {
@@ -21,6 +23,8 @@ const {
   image = '',
   thumbnailBadge = '',
   thumbnailHook = '',
+  customThumbnail = false,
+  tags = [],
 } = Astro.props;
 
 const categoryLabel =
@@ -52,12 +56,19 @@ const overlay = resolveThumbnailOverlay({
   title,
   thumbnailBadge,
   thumbnailHook,
+  customThumbnail,
+  tags,
 });
-const hasHook = overlay.showOverlay;
+const mediaModifier =
+  overlay.mode === 'news'
+    ? 'has-news-hook'
+    : overlay.mode === 'blog'
+      ? 'has-blog-editorial'
+      : '';
 ---
 
 <article class="post-card" data-category={category} data-title={title.toLowerCase()}>
-  <a href={`/posts/${slug}/`} class={`post-card-media ${hasHook ? 'has-news-hook' : ''}`}>
+  <a href={`/posts/${slug}/`} class={`post-card-media ${mediaModifier}`}>
     {image ? (
       <img src={image} alt={title} loading="lazy" />
     ) : (
@@ -66,13 +77,34 @@ const hasHook = overlay.showOverlay;
       </div>
     )}
 
-    {hasHook ? (
+    {overlay.mode === 'news' ? (
       <div class="thumb-hook-overlay">
         <div class="thumb-hook-top">
           {overlay.badge && <span class="thumb-breaking-pill">🔥 {overlay.badge}</span>}
           <span class="thumb-brand-mark">ALL ABOUT UTTARAKHAND</span>
         </div>
         <div class="thumb-hook-headline">{overlay.hook}</div>
+      </div>
+    ) : overlay.mode === 'blog' ? (
+      <div class="blog-editorial-overlay">
+        <div class="blog-ed-panel">
+          <span class="blog-ed-pill">{overlay.badge}</span>
+          <div class="blog-ed-title">
+            <span class="blog-ed-accent">{overlay.blogAccentLine}</span>
+            {overlay.blogWhiteLine && <span class="blog-ed-white">{overlay.blogWhiteLine}</span>}
+          </div>
+          {overlay.blogChips.length > 0 && (
+            <div class="blog-ed-chips">
+              {overlay.blogChips.map((chip) => (
+                <span class="blog-ed-chip">{chip}</span>
+              ))}
+            </div>
+          )}
+          <div class="blog-ed-foot">
+            <span class="blog-ed-loc">📍 {overlay.blogLocation}</span>
+            <span class="blog-ed-site">allaboututtarakhand.com</span>
+          </div>
+        </div>
       </div>
     ) : (
       <span class={badgeClass}>{categoryLabel}</span>

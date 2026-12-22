@@ -3,12 +3,42 @@ export interface ThumbnailOverlayInput {
   title: string;
   thumbnailBadge?: string;
   thumbnailHook?: string;
+  customThumbnail?: boolean;
+  tags?: string[];
 }
 
 export interface ThumbnailOverlayResult {
-  showOverlay: boolean;
+  mode: 'none' | 'news' | 'blog';
   badge: string;
   hook: string;
+  blogAccentLine: string;
+  blogWhiteLine: string;
+  blogChips: string[];
+  blogLocation: string;
+}
+
+const CITY_MAP: Array<[RegExp, string]> = [
+  [/haridwar|हरिद्वार/i, 'Haridwar'],
+  [/rishikesh|ऋषिकेश/i, 'Rishikesh'],
+  [/nainital|नैनीताल/i, 'Nainital'],
+  [/mussoorie|मसूरी/i, 'Mussoorie'],
+  [/dehradun|देहरादून/i, 'Dehradun'],
+  [/tehri|टिहरी|dobra\s*chanti/i, 'Tehri Garhwal'],
+  [/kedarnath|केदारनाथ/i, 'Kedarnath'],
+  [/badrinath|बद्रीनाथ/i, 'Badrinath'],
+  [/almora|अल्मोड़ा/i, 'Almora'],
+  [/pithoragarh|पिथौरागढ़/i, 'Pithoragarh'],
+  [/chamoli|चमोली|auli|औली/i, 'Chamoli'],
+  [/uttarkashi|उत्तरकाशी|gangotri/i, 'Uttarkashi'],
+  [/chopta|चोपता/i, 'Chopta'],
+  [/champawat|चंपावत|tanakpur/i, 'Champawat'],
+];
+
+function detectCity(text: string): string {
+  for (const [re, city] of CITY_MAP) {
+    if (re.test(text)) return city;
+  }
+  return '';
 }
 
 function inferNewsBadge(category: ThumbnailOverlayInput['category'], title: string): string {
@@ -23,6 +53,16 @@ function inferNewsBadge(category: ThumbnailOverlayInput['category'], title: stri
   return 'बड़ी खबर';
 }
 
+function inferBlogBadge(title: string, city: string): string {
+  const t = (title || '').toLowerCase();
+  const loc = city ? city.toUpperCase() : 'UTTARAKHAND';
+  if (/trek|treks|hike|hiking/.test(t)) return `HIMALAYAN TREKS • ${loc}`;
+  if (/school|college|btech|engineering|campus|education/.test(t)) return `EDUCATION GUIDE • ${loc}`;
+  if (/history|heritage|culture|temple|kedarnath|story/.test(t)) return `HERITAGE & STORIES • ${loc}`;
+  if (/place|visit|travel|guide|bridge|lake|tour|trip/.test(t)) return `TRAVEL GUIDE • ${loc}`;
+  return `UTTARAKHAND • ${loc}`;
+}
+
 function buildAutoHookFromTitle(title: string): string {
   const clean = (title || '')
     .replace(/\s+/g, ' ')
@@ -30,11 +70,8 @@ function buildAutoHookFromTitle(title: string): string {
     .trim();
 
   if (!clean) return '';
-
-  // Keep it crisp for 1.5 - 2 lines on the thumbnail (~72 chars max)
   if (clean.length <= 74) return clean;
 
-  // Prefer breaking cleanly at a natural separator if it yields a strong 1.5-2 line hook
   const parts = clean.split(/\s*[|:—–-]\s*/);
   if (parts[0] && parts[0].length >= 28 && parts[0].length <= 74) {
     return parts[0].trim();
@@ -46,30 +83,114 @@ function buildAutoHookFromTitle(title: string): string {
   return `${trimmed}…`;
 }
 
+function buildBlogHeadlineLines(source: string): { accent: string; white: string } {
+  // Strip parenthetical Hindi/subtitle clutter for ultra-clean magazine display typography
+  let clean = (source || '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/\s*[|:—–]\s*(Complete|Full|Ultimate)?\s*(Travel\s*Guide|Guide|202\d).*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!clean) clean = (source || '').trim();
+  if (clean.length > 54) {
+    const sliced = clean.slice(0, 52);
+    const sp = sliced.lastIndexOf(' ');
+    clean = (sp > 24 ? sliced.slice(0, sp) : sliced).replace(/[,:;—–-]+$/, '').trim();
+  }
+
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (words.length <= 2) {
+    return { accent: clean, white: 'Uttarakhand Guide' };
+  }
+
+  // Split roughly 45%-55% so Line 1 is punchy gold and Line 2 is crisp white
+  const splitIdx = Math.max(2, Math.ceil(words.length * 0.5));
+  return {
+    accent: words.slice(0, splitIdx).join(' '),
+    white: words.slice(splitIdx).join(' '),
+  };
+}
+
+function pickBlogChips(tags: string[] = [], title = ''): string[] {
+  const cleaned = tags
+    .map((t) => String(t).replace(/^#+/, '').trim())
+    .filter((t) => t.length >= 3 && t.length <= 22 && !/^all about uttarakhand$/i.test(t));
+
+  const unique: string[] = [];
+  for (const tag of cleaned) {
+    if (!unique.some((u) => u.toLowerCase() === tag.toLowerCase())) {
+      unique.push(tag);
+    }
+    if (unique.length >= 2) break;
+  }
+
+  if (unique.length >= 2) return unique;
+
+  const t = title.toLowerCase();
+  if (/trek/.test(t)) return ['Himalayan Trails', 'Best Season'];
+  if (/school|college|btech|campus/.test(t)) return ['Top Ranked', 'Complete Guide'];
+  if (/history|heritage/.test(t)) return ['Devbhumi Heritage', 'Complete Story'];
+  return ['Must Visit', 'Complete Guide'];
+}
+
 export function resolveThumbnailOverlay({
   category,
   title,
   thumbnailBadge = '',
   thumbnailHook = '',
+  customThumbnail = false,
+  tags = [],
 }: ThumbnailOverlayInput): ThumbnailOverlayResult {
+  const empty: ThumbnailOverlayResult = {
+    mode: 'none',
+    badge: '',
+    hook: '',
+    blogAccentLine: '',
+    blogWhiteLine: '',
+    blogChips: [],
+    blogLocation: '',
+  };
+
+  if (customThumbnail) {
+    return empty;
+  }
+
   const customHook = (thumbnailHook || '').trim();
   const customBadge = (thumbnailBadge || '').trim();
-  const isNewsOrJobs = category === 'news' || category === 'jobs';
 
-  // Always show thumbnail hook overlay on news & jobs posts (with auto fallback if custom hook is empty),
-  // and on other categories only when an explicit thumbnailHook was provided.
+  // 1. Stylish Editorial Travel-Magazine Overlay for Blogs
+  if (category === 'blogs') {
+    const city = detectCity(`${title} ${tags.join(' ')}`);
+    const displaySource = customHook || title;
+    const { accent, white } = buildBlogHeadlineLines(displaySource);
+    const badge = customBadge || inferBlogBadge(title, city);
+    const chips = pickBlogChips(tags, title);
+    const location = city ? `${city}, Uttarakhand` : 'Uttarakhand';
+
+    return {
+      mode: 'blog',
+      badge,
+      hook: displaySource,
+      blogAccentLine: accent,
+      blogWhiteLine: white,
+      blogChips: chips,
+      blogLocation: location,
+    };
+  }
+
+  // 2. High-CTR TV-News Overlay for News & Jobs (or any post with explicit thumbnailHook)
+  const isNewsOrJobs = category === 'news' || category === 'jobs';
   if (!customHook && !isNewsOrJobs) {
-    return { showOverlay: false, badge: customBadge, hook: '' };
+    return empty;
   }
 
   const hook = customHook || buildAutoHookFromTitle(title);
-  if (!hook) {
-    return { showOverlay: false, badge: customBadge, hook: '' };
-  }
+  if (!hook) return empty;
 
   const badge = customBadge || inferNewsBadge(category, title);
   return {
-    showOverlay: true,
+    ...empty,
+    mode: 'news',
     badge,
     hook,
   };
