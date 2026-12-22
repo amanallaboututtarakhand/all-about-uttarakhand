@@ -27,6 +27,8 @@ const newsPosts = (await getCollection('posts'))
             category={post.data.category}
             description={post.data.description}
             image={post.data.image}
+            thumbnailBadge={post.data.thumbnailBadge}
+            thumbnailHook={post.data.thumbnailHook}
           />
         ))}
       </div>

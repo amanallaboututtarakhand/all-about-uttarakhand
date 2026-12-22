@@ -11,6 +11,8 @@ description: >-
   घटना ने वन क्षेत्र से गुजरने वाले इस व्यस्त मार्ग पर ओवरस्पीडिंग और सड़क
   सुरक्षा को लेकर गंभीर चिंता बढ़ा दी है।
 image: /uploads/dehradun-thano-road-safety-news.jpg
+thumbnailBadge: "बड़ी खबर"
+thumbnailHook: "थानो रोड पर तेज रफ्तार का कहर! वीडियो वायरल"
 tags:
   - Dehradun News
   - Thano Road Dehradun

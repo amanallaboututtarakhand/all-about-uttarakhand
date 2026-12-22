@@ -88,6 +88,8 @@ STRICT RULES:
   "title": "Crisp, engaging Hindi headline (under 110 chars)",
   "slug": "short-english-url-slug-using-only-lowercase-letters-numbers-and-hyphens",
   "description": "2-sentence Hindi summary for Google SEO (under 160 chars)",
+  "thumbnailBadge": "Pick one: बड़ी खबर | सियासी हलचल | मौसम अलर्ट | उत्तराखंड अलर्ट | खास खबर",
+  "thumbnailHook": "Short punchy, curiosity-driven 3-5 word Hindi hook for the thumbnail graphic (100% factual & legally safe, e.g. 'पहाड़ों में बड़ा अलर्ट!', 'क्या बोले CM धामी?', 'बदला मौसम का मिजाज!')",
   "imageQuery": "2-4 English keywords for a relevant Uttarakhand photo (e.g. 'Kedarnath temple snow', 'Nainital lake Uttarakhand', 'Dehradun Uttarakhand mountains', 'Rishikesh Ganga')",
   "tags": ["Uttarakhand", "Uttarakhand News", "tag3", "tag4"],
   "body": "Full Markdown article body in Hindi"
@@ -201,6 +203,8 @@ async function main() {
         `category: "news"`,
         `description: ${JSON.stringify((article.description || '').slice(0, 165))}`,
         `image: ${JSON.stringify(coverImage)}`,
+        `thumbnailBadge: ${JSON.stringify(article.thumbnailBadge || 'बड़ी खबर')}`,
+        `thumbnailHook: ${JSON.stringify(article.thumbnailHook || '')}`,
         `youtubeUrl: ""`,
         `instagramUrl: ""`,
         `featured: false`,

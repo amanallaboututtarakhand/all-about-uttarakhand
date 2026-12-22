@@ -11,6 +11,8 @@ description: >-
   रही है। वीडियो ने एक बार फिर पहाड़ों में सुरक्षित ड्राइविंग और सड़क सावधानी की
   अहमियत को उजागर किया है।
 image: /uploads/uttarakhand-narrow-hill-road-travel-news.jpg
+thumbnailBadge: "वायरल वीडियो"
+thumbnailHook: "एक तरफ खाई, दूसरी तरफ चट्टान! देखें वायरल वीडियो"
 instagramUrl: https://www.instagram.com/reel/DhNwuY1yI1K/
 tags:
   - Uttarakhand News

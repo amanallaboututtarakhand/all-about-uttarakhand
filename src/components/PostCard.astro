@@ -6,45 +6,65 @@ interface Props {
   category: 'news' | 'blogs' | 'pahadi-food' | 'jobs';
   description?: string;
   image?: string;
+  thumbnailBadge?: string;
+  thumbnailHook?: string;
 }
 
-const { slug, title, date, category, description = '', image = '' } = Astro.props;
+const {
+  slug,
+  title,
+  date,
+  category,
+  description = '',
+  image = '',
+  thumbnailBadge = '',
+  thumbnailHook = '',
+} = Astro.props;
 
 const categoryLabel =
   category === 'pahadi-food'
     ? 'Pahadi Food'
     : category === 'blogs'
       ? 'Blogs'
-      : category === 'jobs'
-        ? 'Naukri / Jobs'
-        : 'ताजा खबरें';
+      : 'ताजा खबरें';
 
 const badgeClass =
   category === 'pahadi-food'
     ? 'post-card-badge badge-food'
-    : category === 'jobs'
-      ? 'post-card-badge badge-jobs'
-      : category === 'news'
-        ? 'post-card-badge badge-news'
-        : 'post-card-badge';
+    : category === 'news'
+      ? 'post-card-badge badge-news'
+      : 'post-card-badge';
 
 const formattedDate = date.toLocaleDateString('en-IN', {
   day: 'numeric',
   month: 'short',
   year: 'numeric',
 });
+
+const hasHook = Boolean(thumbnailHook && thumbnailHook.trim());
 ---
 
 <article class="post-card" data-category={category} data-title={title.toLowerCase()}>
-  <a href={`/posts/${slug}/`} class="post-card-media">
+  <a href={`/posts/${slug}/`} class={`post-card-media ${hasHook ? 'has-news-hook' : ''}`}>
     {image ? (
-      <img src={image} alt={title} loading="lazy" decoding="async" />
+      <img src={image} alt={title} loading="lazy" />
     ) : (
       <div class="post-card-placeholder">
         <span>🏔️ All About Uttarakhand</span>
       </div>
     )}
-    <span class={badgeClass}>{categoryLabel}</span>
+
+    {hasHook ? (
+      <div class="thumb-hook-overlay">
+        <div class="thumb-hook-top">
+          {thumbnailBadge && <span class="thumb-breaking-pill">🔥 {thumbnailBadge}</span>}
+          <span class="thumb-brand-mark">ALL ABOUT UTTARAKHAND</span>
+        </div>
+        <div class="thumb-hook-headline">{thumbnailHook}</div>
+      </div>
+    ) : (
+      <span class={badgeClass}>{categoryLabel}</span>
+    )}
   </a>
   <div class="post-card-body">
     <div class="post-card-meta">{formattedDate}</div>

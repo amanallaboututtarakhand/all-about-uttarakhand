@@ -52,6 +52,31 @@ content:
       - name: image
         label: Cover Thumbnail Image (Upload photo)
         type: image
+      - name: thumbnailBadge
+        label: Thumbnail Red Badge (Optional — e.g. बड़ी खबर, सियासी हलचल, वायरल वीडियो, मौसम अलर्ट)
+        type: select
+        options:
+          values:
+            - value: ""
+              label: None (Simple Photo)
+            - value: "बड़ी खबर"
+              label: बड़ी खबर
+            - value: "सियासी हलचल"
+              label: सियासी हलचल
+            - value: "वायरल वीडियो"
+              label: वायरल वीडियो
+            - value: "मौसम अलर्ट"
+              label: मौसम अलर्ट
+            - value: "उत्तराखंड अलर्ट"
+              label: उत्तराखंड अलर्ट
+            - value: "खास खबर"
+              label: खास खबर
+            - value: "BREAKING"
+              label: BREAKING
+        default: ""
+      - name: thumbnailHook
+        label: Thumbnail Hook Text (Optional — 3-5 catchy words printed ON photo, e.g. 'सदन में हो गया हंगामा!')
+        type: string
       - name: youtubeUrl
         label: YouTube Video Link (Optional — auto-embeds YouTube player inside article)
         type: string

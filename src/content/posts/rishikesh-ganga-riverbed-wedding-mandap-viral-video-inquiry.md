@@ -11,6 +11,8 @@ description: >-
   है। पर्यावरण और NGT नियमों के उल्लंघन के सवालों के बीच स्थानीय प्रशासन ने जांच
   के आदेश दिए हैं।
 image: /uploads/bnbnf.jpg
+thumbnailBadge: "वायरल वीडियो"
+thumbnailHook: "गंगा किनारे शादी का मंडप! प्रशासन ने क्या किया?"
 instagramUrl: https://www.instagram.com/reel/DhHVdtkIchA/
 tags:
   - Rishikesh News
