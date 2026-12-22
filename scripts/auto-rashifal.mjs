@@ -64,24 +64,24 @@ async function resolveThumbnail(videoId) {
 
 function buildPrompt(entry, withVideoInput) {
   return `You are a Hindi digital editor for "All About Uttarakhand" (allaboututtarakhand.com).
-Create an original, clean, reader-friendly Hindi "आज का राशिफल (Aaj Ka Rashifal)" article for our "ताजा खबरें" section based on our @aapka_rashifal YouTube video:
+Create a concise, Shorts-style brief Hindi "आज का राशिफल (Aaj Ka Rashifal)" article for our "ताजा खबरें" section based on our @aapka_rashifal YouTube video (the long YouTube video is already embedded at the top of the article):
 
 - Video Title: ${entry.title}
 - Published: ${entry.published}
-- Video Description & Chapters:
+- Video Description:
 ${entry.description}
 
 STRICT RULES:
-1. Write in natural, clear Hindi (Devanagari script).
+1. Write in natural, clear Hindi (Devanagari script). DO NOT list video timestamps (like 01:01, 01:21).
 2. ${withVideoInput
-    ? 'Watch/listen to the attached YouTube video and summarize the actual Panchang highlight + key horoscope predictions spoken for the zodiac signs (मेष से मीन) accurately without inventing anything extra.'
-    : 'Summarize the Panchang, planetary transit / Rajyog highlighted in the video title and description, and include a clear 12-Rashi guide with the exact chapter timestamps so readers can jump right to their Rashi in the embedded video above.'}
-3. Length: 320 to 480 words with clean H2 headings (##) and bullet points.
-4. Keep an encouraging note inviting readers to watch the full embedded video above and subscribe to @aapka_rashifal.
+    ? 'Listen to the attached YouTube video and write:\n   - A short 2-line Panchang / Rajyog highlight\n   - Then a crisp bullet list of ALL 12 RASHIS (♈ मेष to ♓ मीन) with ONLY 1-2 brief sentences per Rashi (prediction + short 1-line upay), matching a Shorts-level summary — concise, NOT overly long!'
+    : 'Write a crisp 2-line Panchang / planetary highlight based strictly on the title & description, plus concise brief pointers for all 12 Rashis (♈ मेष to ♓ मीन) guiding readers cleanly to watch the embedded video above for full details without inventing unverified specific claims.'}
+3. Target length: 280 to 380 words total — clean, punchy, mobile-readable, zero filler.
+4. End with one short line linking to https://www.youtube.com/@aapka_rashifal to watch the embedded video above.
 5. Return ONLY valid JSON (no markdown code fences) with these exact keys:
 {
   "title": "Engaging Hindi Rashifal news headline with date (under 115 chars)",
-  "slug": "short-english-slug-e-g-aaj-ka-rashifal-22-december-2026",
+  "slug": "short-english-slug-e-g-aaj-ka-rashifal-23-december-2026",
   "description": "2-sentence Hindi summary for Google SEO (under 160 chars)",
   "thumbnailBadge": "आज का राशिफल",
   "thumbnailHook": "Punchy 3-5 word Hindi hook based on the video title",
