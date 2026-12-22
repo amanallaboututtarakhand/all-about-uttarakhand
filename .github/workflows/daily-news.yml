@@ -27,6 +27,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/auto-news.mjs
 
+      - name: Fetch & publish daily Rashifal from @aapka_rashifal
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/auto-rashifal.mjs
+
       - name: Commit & push new articles
         run: |
           git config user.name "All About Uttarakhand"
