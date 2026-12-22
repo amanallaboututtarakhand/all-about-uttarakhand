@@ -1,17 +1,22 @@
 ---
-title: "उत्तराखंड में पीएम और अटल आवास योजना के फर्जीवाड़े की खुलेगी परतें, नई जांच कमेटी गठित"
-urlSlug: "uttarakhand-pm-atal-awas-fraud-investigation-committee-chang"
-date: "2026-12-21T03:17:11.782Z"
-category: "news"
-description: "उत्तराखंड में प्रधानमंत्री आवास योजना और अटल आवास योजना में हुए कथित फर्जीवाड़े की जांच अब तेज होगी। मामले की निष्पक्ष जांच के लिए शासन ने जांच कमेटी में बदलाव कर दि"
-image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Kedarnath_Temple_in_Rainy_season.jpg/1280px-Kedarnath_Temple_in_Rainy_season.jpg"
-youtubeUrl: ""
-instagramUrl: ""
+title: >-
+  उत्तराखंड में पीएम और अटल आवास योजना के फर्जीवाड़े की खुलेगी परतें, नई जांच
+  कमेटी गठित
+urlSlug: uttarakhand-pm-atal-awas-fraud-investigation-committee-chang
+date: 2026-12-21T03:17:11.782Z
+category: news
+description: >-
+  उत्तराखंड में प्रधानमंत्री आवास योजना और अटल आवास योजना में हुए कथित
+  फर्जीवाड़े की जांच अब तेज होगी। मामले की निष्पक्ष जांच के लिए शासन ने जांच
+  कमेटी में बदलाव कर दि
+image: /uploads/fgdfhdfh.jpg
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - PM Awas Yojana
+  - Atal Awas Yojana
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","PM Awas Yojana","Atal Awas Yojana"]
-originalUrl: "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRDBxVUU2Z3RwMzUxdU51T1dsdHBNYWUxT1hISERDU0dmREFYd1ZhaDF3M1lCVnBBOHh6ZGpBUTlDRXd2eE9RbjZKVk0xME1pQmllUjJveldWQXptT2FETjF4anBxQy1jOXVjQktJdTB5Qld0M2ZPWXlYYktqeWkyd3J1RFhSTHU2aTJCb2I0R1RGaDEydjVRQWFScVpmVkEwLW9pLS1VVWxkSEJubmt0Rm94dHh6ZUhuWFc4?oc=5"
 ---
-
 उत्तराखंड में गरीबों के लिए चलाई जाने वाली महत्वाकांक्षी योजनाओं में गड़बड़ियों को लेकर सरकार अब पूरी तरह सख्त नजर आ रही है। ताजा घटनाक्रम के तहत, प्रधानमंत्री आवास योजना और अटल आवास योजना में हुए कथित फर्जीवाड़े की सच्चाई सामने लाने के लिए जांच कमेटी में बड़ा बदलाव किया गया है। दैनिक जागरण की रिपोर्ट के मुताबिक, इस मामले की गहराई से पड़ताल करने के लिए नए सिरे से कमेटी का गठन किया गया है, जिससे जल्द ही गड़बड़ी करने वालों पर शिकंजा कसने की उम्मीद जताई जा रही है।
 
 ## बदली गई जांच कमेटी, अब तेजी से होगी कार्रवाई
