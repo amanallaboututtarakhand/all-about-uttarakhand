@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 
 const newsPosts = (await getCollection('posts'))
-  .filter((p) => p.data.category === 'news')
+  .filter((p) => p.data.category === 'news' || p.data.category === 'jobs')
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 

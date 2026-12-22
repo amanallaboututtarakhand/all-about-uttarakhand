@@ -3,16 +3,21 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 
-const allPosts = (await getCollection('posts')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const blogPosts = (await getCollection('posts'))
+  .filter((p) => p.data.category === 'blogs')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const isTravelPost = (post: (typeof blogPosts)[number]) => {
+  const txt = `${post.id} ${post.data.title} ${(post.data.tags || []).join(' ')}`.toLowerCase();
+  return /place|visit|trek|travel|mussoorie|nainital|dehradun|haridwar|kedarnath|chopta|valley|hill|tour|temple/.test(txt);
+};
 ---
 
-<BaseLayout title="Blogs" description="Explore all blogs, stories, Know Your District guides, Pahadi recipes, and Uttarakhand updates on All About Uttarakhand.">
+<BaseLayout title="Blogs" description="Explore Uttarakhand travel guides, top places to visit, treks, Know Your District explorer, and heritage blogs on All About Uttarakhand.">
   <section class="page-banner blogs-banner-compact">
     <div class="container blogs-banner-row">
-      <h1>All Blogs &amp; Stories</h1>
-      <p>Discover everything about Uttarakhand — travel guides, Know Your District explorer, heritage stories, Pahadi food recipes, and regional updates.</p>
+      <h1>Uttarakhand Travel &amp; Blogs</h1>
+      <p>Discover Uttarakhand travel guides, best places to visit, Himalayan treks, Know Your District explorer, and regional stories.</p>
     </div>
   </section>
 
@@ -20,11 +25,8 @@ const allPosts = (await getCollection('posts')).sort(
     <div class="container">
       <div class="filter-bar">
         <div class="filter-pills" id="filterPills">
-          <button class="filter-pill active" data-filter="all">All ({allPosts.length})</button>
-          <button class="filter-pill" data-filter="news">ताजा खबरें</button>
-          <button class="filter-pill" data-filter="blogs">Blogs &amp; Stories</button>
-          <button class="filter-pill" data-filter="pahadi-food">Pahadi Food</button>
-          <button class="filter-pill" data-filter="jobs">💼 Naukri / Jobs</button>
+          <button class="filter-pill active" data-filter="all">All Blogs ({blogPosts.length})</button>
+          <button class="filter-pill" data-filter="travel">🏔️ Travel &amp; Places</button>
           <a href="/districts/" class="filter-pill kyd-nav-pill">🗺️ Know Your District (13) ↗</a>
         </div>
         <input
@@ -37,17 +39,19 @@ const allPosts = (await getCollection('posts')).sort(
       </div>
 
       <div class="posts-grid" id="postsGrid">
-        {allPosts.map((post) => (
-          <PostCard
-            slug={post.id}
-            title={post.data.title}
-            date={post.data.date}
-            category={post.data.category}
-            description={post.data.description}
-            image={post.data.image}
-            thumbnailBadge={post.data.thumbnailBadge}
-            thumbnailHook={post.data.thumbnailHook}
-          />
+        {blogPosts.map((post) => (
+          <div class="blog-card-wrap" data-travel={isTravelPost(post) ? 'yes' : 'no'}>
+            <PostCard
+              slug={post.id}
+              title={post.data.title}
+              date={post.data.date}
+              category={post.data.category}
+              description={post.data.description}
+              image={post.data.image}
+              thumbnailBadge={post.data.thumbnailBadge}
+              thumbnailHook={post.data.thumbnailHook}
+            />
+          </div>
         ))}
       </div>
       <p id="noResults" style="display:none; text-align:center; padding: 40px 0; color: var(--ink-muted);">
@@ -59,20 +63,21 @@ const allPosts = (await getCollection('posts')).sort(
   <script>
     const pills = document.querySelectorAll('#filterPills button.filter-pill');
     const search = document.getElementById('postSearch') as HTMLInputElement | null;
-    const cards = Array.from(document.querySelectorAll('#postsGrid .post-card')) as HTMLElement[];
+    const wraps = Array.from(document.querySelectorAll('#postsGrid .blog-card-wrap')) as HTMLElement[];
     const noResults = document.getElementById('noResults');
     let activeCat = 'all';
 
     function applyFilter() {
       const q = (search?.value || '').trim().toLowerCase();
       let visible = 0;
-      cards.forEach((card) => {
-        const cat = card.dataset.category || '';
-        const title = card.dataset.title || '';
-        const matchCat = activeCat === 'all' || cat === activeCat;
+      wraps.forEach((wrap) => {
+        const card = wrap.querySelector('.post-card') as HTMLElement | null;
+        const isTravel = wrap.dataset.travel === 'yes';
+        const title = card?.dataset.title || '';
+        const matchCat = activeCat === 'all' || (activeCat === 'travel' && isTravel);
         const matchQuery = !q || title.includes(q);
         const show = matchCat && matchQuery;
-        card.style.display = show ? '' : 'none';
+        wrap.style.display = show ? '' : 'none';
         if (show) visible++;
       });
       if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
