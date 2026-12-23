@@ -11,6 +11,8 @@ description: >-
   क्षेत्र, पाताल भुवनेश्वर गुफा, माणा गाँव की सरस्वती नदी और उत्तराखंड के 1,700+
   घोस्ट विलेज से जुड़ी रोचक व प्रामाणिक जानकारी।
 image: /uploads/uttarakhand-5-unsolved-mysteries.jpg
+thumbnailHook: "विज्ञान भी नहीं सुलझा पाया उत्तराखंड के इन 5 रहस्यों का सच!"
+thumbnailBadge: "खास खबर"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/p/DhQVaGro4Ak/
 tags:

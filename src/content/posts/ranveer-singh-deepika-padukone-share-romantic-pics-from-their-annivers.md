@@ -4,6 +4,8 @@ date: "2021-11-20T12:05:09+00:00"
 category: "news"
 description: "On November 14, Bollywood celebrities Ranveer Singh and Deepika Padukone completed three years of marriage. Ranveer Singh took to Instagram to share beautiful pics of him..."
 image: "/uploads/wp/2021/11/soip_6194be787d41b.jpgsafsdgehnfg.jpg"
+thumbnailHook: "उत्तराखंड में दीपिका-रणवीर ने मनाई एनिवर्सरी, वायरल हुईं रोमांटिक तस्वीरें"
+thumbnailBadge: "वायरल खबर"
 featured: false
 tags: ["about uttarakhand","about uttarkhand","aboututtarakhand","all about uttarakhand","all about uttarakhand in hindi","all about uttarakhand official account","allaboututtarakhand","auli uttarakhand"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/11/20/ranveer-singh-deepika-padukone-share-romantic-pics-from-their-anniversary-trip-to-uttarakhand/"

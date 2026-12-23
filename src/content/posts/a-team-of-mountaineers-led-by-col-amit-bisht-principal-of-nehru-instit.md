@@ -4,6 +4,8 @@ date: "2021-06-06T19:14:21+00:00"
 category: "news"
 description: "A team of mountaineers led by Col Amit Bisht, Principal of Nehru Institute of Mountaineering (NIM),Uttarkashi scaled Mt. Everest on June 1. The team constitutes of six me..."
 image: "/uploads/wp/2021/06/mq2.jpg"
+thumbnailHook: "उत्तरकाशी के NIM दल ने फतह किया माउंट एवरेस्ट, देश का नाम रोशन"
+thumbnailBadge: "खास खबर"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/06/06/a-team-of-mountaineers-led-by-col-amit-bisht-principal-of-nehru-institute-of-mountaineering-nimuttarkashi-scaled-mt-everest-on-june-1/"
