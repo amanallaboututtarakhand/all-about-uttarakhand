@@ -8,7 +8,7 @@ description: >-
   देसी विधि। शुद्ध देसी घी, गुड़, भुने काजू-मगज और मंडुए के आटे से तैयार ये
   स्वादिष्ट पहाड़ी लड्डू त्योहारों और सर्दियों के लिए कैल्शियम व आयरन से भरपूर
   मिठाई हैं।
-image: /uploads/maxresdefault.jpgsvdb.jpg
+image: /uploads/mandua-ke-aate-ke-laddu-recipe.jpg
 youtubeUrl: https://youtu.be/39-HeoZg1F4
 tags:
   - >-
