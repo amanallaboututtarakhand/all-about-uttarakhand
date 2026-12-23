@@ -3,7 +3,7 @@ title: "How to Make Pahadi Aam Panna Recipe"
 date: "2021-07-27T10:37:17+00:00"
 category: "pahadi-food"
 description: "Ingredients of Aam Panna : 6-7 Raw Mango500 ml WaterCumin Seeds 4 tablespoonBlack pepper 2 tablespoonMint leaves as requiredSugar 250gm Table salt 1 tsp Sendha Namak 2 ts..."
-image: "/uploads/wp/2021/07/11111111111111111111.jpg"
+image: "/uploads/pahadi-aam-panna-recipe.jpg"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/07/27/pahadi-aam-panna-recipe/"

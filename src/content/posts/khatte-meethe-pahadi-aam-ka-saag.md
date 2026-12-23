@@ -3,7 +3,7 @@ title: "Khatte Meethe Pahadi Aam Ka Saag"
 date: "2021-09-09T05:30:28+00:00"
 category: "pahadi-food"
 description: "Recipe ( पहाड़ी आम का साग बनाने की विधि) :सामग्री:खट्टे – मीठे पके हुए पहाड़ी आम,२ चम्मच तेल,लहसुन,अदरक,जीरा,हल्दी,मिर्च,नमक विधि – पके हुए आमों को धोकर छील लें। कढ़ाई को..."
-image: "/uploads/wp/2021/09/1111111.jpg"
+image: "/uploads/khatte-meethe-pahadi-aam-ka-saag.jpg"
 featured: false
 tags: ["#pahadi food","aam","aam ka achar","aam ki chatni","chicken recipe","food","food recipe","garhwali food"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/09/09/khatte-meethe-pahadi-aam-ka-saag/"
