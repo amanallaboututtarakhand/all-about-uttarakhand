@@ -16,19 +16,19 @@ const recentPinned = allPosts.find(
 );
 const leadPost =
   recentPinned ||
-  allPosts.find((p) => p.data.category === 'news') ||
+  allPosts.find((p) => p.data.category === 'news' || p.data.category === 'jobs') ||
   allPosts[0];
 
 // 2. Top 4 Headlines Stack (strictly excluding leadPost)
 const topStack = allPosts
-  .filter((p) => p.id !== leadPost.id && p.data.category === 'news')
+  .filter((p) => p.id !== leadPost.id && (p.data.category === 'news' || p.data.category === 'jobs'))
   .slice(0, 4);
 
 const usedIds = new Set([leadPost.id, ...topStack.map((p) => p.id)]);
 
 // 3. More Uttarakhand News Feed (strictly excluding ALL hero posts — ZERO duplicates!)
 const moreNews = allPosts
-  .filter((p) => p.data.category === 'news' && !usedIds.has(p.id))
+  .filter((p) => (p.data.category === 'news' || p.data.category === 'jobs') && !usedIds.has(p.id))
   .slice(0, 6);
 
 const pahadiFood = allPosts.filter((p) => p.data.category === 'pahadi-food').slice(0, 4);

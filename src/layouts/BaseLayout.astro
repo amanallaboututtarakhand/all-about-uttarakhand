@@ -74,7 +74,7 @@ const brandTitleChars = [...'All About Uttarakhand'].map((ch, idx) => ({
 }));
 
 const tickerPosts = (await getCollection('posts'))
-  .filter((p) => p.data.category === 'news')
+  .filter((p) => p.data.category === 'news' || p.data.category === 'jobs')
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 7);
 

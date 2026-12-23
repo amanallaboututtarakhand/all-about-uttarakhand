@@ -4,14 +4,14 @@ urlSlug: indian-army-officer-upsc-cds-nda-2027-ima-dehradun-bharti
 date: 2026-12-22T10:20:00Z
 category: jobs
 description: >-
-  भारतीय सेना में अफसर बनने के लिए UPSC CDS 1 (451 पद — IMA देहरादून सहित) और NDA & NA 1 (394 पद) 2027 का नोटिफिकेशन जारी। आवेदन की आखिरी तारीख 22 दिसंबर 2026 (शाम 6 बजे), पूरी पात्रता व Direct Apply लिंक देखें।
+  भारतीय सेना में अफसर बनने के लिए UPSC CDS 1 (451 पद — IMA देहरादून सहित) और NDA & NA 1 (394 पद) 2027 का नोटिफिकेशन जारी। बढ़ी हुई अंतिम तिथि 24 दिसंबर 2026 (शाम 6 बजे), पूरी पात्रता व Direct Apply लिंक देखें।
 image: /uploads/indian-army-officer-ima-dehradun-cover.jpg
 thumbnailHook: "IMA देहरादून में अफसर बनने का मौका! CDS और NDA के 845 पदों पर भर्ती शुरू"
 thumbnailBadge: "सरकारी नौकरी"
 jobBoard: Sena Bharti
 vacancies: 845 Posts (451 CDS + 394 NDA)
 qualification: 12th Pass (NDA) / Graduate (CDS)
-lastDate: "22 Dec 2026 (6:00 PM)"
+lastDate: "24 Dec 2026 (6:00 PM)"
 applyUrl: https://upsconline.nic.in/
 tags:
   - indian army officer bharti 2027
@@ -21,7 +21,7 @@ tags:
   - defence jobs uttarakhand
 featured: false
 ---
-उत्तराखंड (विशेषकर देहरादून स्थित **IMA — Indian Military Academy**) से भारतीय सेना में कमीशंड ऑफिसर बनने का सपना देखने वाले युवाओं के लिए यह बेहद अहम अपडेट है। **UPSC** ने **CDS 1 (2027)** के **451 पदों** और **NDA & NA 1 (2027)** के **394 पदों** के लिए ऑनलाइन आवेदन आमंत्रित किए हैं। इन दोनों परीक्षाओं के आवेदन की **अंतिम तिथि 22 दिसंबर 2026 (शाम 6:00 बजे तक)** है।
+उत्तराखंड (विशेषकर देहरादून स्थित **IMA — Indian Military Academy**) से भारतीय सेना में कमीशंड ऑफिसर बनने का सपना देखने वाले युवाओं के लिए यह बेहद अहम अपडेट है। **UPSC** ने **CDS 1 (2027)** के **451 पदों** और **NDA & NA 1 (2027)** के **394 पदों** के लिए ऑनलाइन आवेदन आमंत्रित किए हैं। इन दोनों परीक्षाओं के आवेदन की **अंतिम तिथि 24 दिसंबर 2026 (शाम 6:00 बजे तक)** है।
 
 ## 1. UPSC CDS 1 (2027) — कुल 451 पद (IMA देहरादून व OTA सहित)
 - **कुल रिक्तियां:** 451 पद
@@ -42,7 +42,7 @@ featured: false
 
 ## महत्वपूर्ण तिथियां (CDS 1 & NDA 1 — 2027)
 - **नोटिफिकेशन जारी:** 2 दिसंबर 2026
-- **ऑनलाइन आवेदन की अंतिम तिथि:** **22 दिसंबर 2026 (शाम 6:00 बजे तक)**
+- **ऑनलाइन आवेदन की अंतिम तिथि:** **24 दिसंबर 2026 (शाम 6:00 बजे तक)**
 - **लिखित परीक्षा तिथि:** **11 अप्रैल 2027**
 
 ## बिना लिखित परीक्षा Army Officer बनने के अन्य रास्ते (Join Indian Army)
@@ -54,7 +54,7 @@ featured: false
 *(नोट: TES, SSC Tech व NCC के नए बैच के सक्रिय आवेदन विंडो की ताज़ा तारीख हमेशा [joinindianarmy.nic.in](https://joinindianarmy.nic.in/) डैशबोर्ड पर चेक करें।)*
 
 ## आवेदन कैसे करें? (Apply Online Link)
-1. **UPSC CDS / NDA फॉर्म भरने के लिए** **[upsconline.nic.in](https://upsconline.nic.in/)** पर OTR लॉगिन कर आवेदन करें (**22 दिसंबर 2026, शाम 6:00 बजे तक**)।
+1. **UPSC CDS / NDA फॉर्म भरने के लिए** **[upsconline.nic.in](https://upsconline.nic.in/)** पर OTR लॉगिन कर आवेदन करें (**24 दिसंबर 2026, शाम 6:00 बजे तक**)।
 2. **डायरेक्ट Army SSB एंट्रीज़ (TES / TGC / NCC / Agniveer)** की ताज़ा भर्ती देखने के लिए **[joinindianarmy.nic.in](https://joinindianarmy.nic.in/)** पर जाएं।
 
 👉 **UPSC CDS / NDA 2027 आवेदन पोर्टल:** [Apply Online at upsconline.nic.in ↗](https://upsconline.nic.in/)  

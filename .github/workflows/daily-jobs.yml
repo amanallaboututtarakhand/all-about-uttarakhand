@@ -1,0 +1,36 @@
+name: Auto Research & Publish Official Jobs (UKSSSC, UKPSC, UPSC, Army)
+
+on:
+  schedule:
+    # Runs 3x daily: 8:30 AM IST (03:00 UTC), 1:30 PM IST (08:00 UTC), 6:30 PM IST (13:00 UTC)
+    - cron: '0 3 * * *'
+    - cron: '0 8 * * *'
+    - cron: '0 13 * * *'
+  workflow_dispatch: # Allows manual 1-click run anytime from GitHub Actions
+
+permissions:
+  contents: write
+
+jobs:
+  publish-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Research official portals & generate verified job articles
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/auto-jobs.mjs
+
+      - name: Commit & push new job alerts
+        run: |
+          git config user.name "All About Uttarakhand"
+          git config user.email "team@allaboututtarakhand.com"
+          git add src/content/posts/
+          git diff --staged --quiet || (git commit -m "Auto-publish verified Uttarakhand & Defence job alert" && git push)
