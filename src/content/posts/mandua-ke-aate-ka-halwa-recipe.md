@@ -8,7 +8,7 @@ description: >-
   की आसान देसी विधि। शुद्ध देसी घी, गुड़ या चीनी, कद्दूकस नारियल और काजू-बादाम
   से तैयार यह स्वादिष्ट पहाड़ी हलवा दिवाली और सर्दियों के लिए कैल्शियम व आयरन
   से भरपूर है।
-image: /uploads/mandua-ke-aate-ka-halwa.jpg
+image: /uploads/mandua-ke-aate-ka-halwa-cover.jpg
 youtubeUrl: "https://youtu.be/lnjpicYMJGw"
 instagramUrl: ""
 tags:
