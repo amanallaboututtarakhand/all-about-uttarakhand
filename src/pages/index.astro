@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { UTTARAKHAND_CITIES } from '../data/uttarakhand-weather';
+import { resolveThumbnailOverlay } from '../utils/thumbnailHook';
 
 const allPosts = (await getCollection('posts')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
@@ -40,6 +41,15 @@ const formatDate = (d: Date) =>
 const leadImage =
   leadPost.data.image ||
   '/uploads/wp/2021/03/xxxxxx-4.jpg';
+
+const leadOverlay = resolveThumbnailOverlay({
+  category: leadPost.data.category,
+  title: leadPost.data.title,
+  thumbnailBadge: leadPost.data.thumbnailBadge,
+  thumbnailHook: leadPost.data.thumbnailHook,
+  customThumbnail: leadPost.data.customThumbnail,
+  tags: leadPost.data.tags,
+});
 ---
 
 <BaseLayout title="Home" preloadImage={leadImage}>
@@ -59,9 +69,17 @@ const leadImage =
           <div class="lead-story-overlay"></div>
           <div class="lead-story-content">
             <div class="lead-badges">
-              <span class="lead-pill">🔥 Top Story</span>
+              <span class="thumb-breaking-pill" style="font-size: 0.8rem; padding: 5px 12px;">
+                🔥 {leadOverlay.mode === 'news' && leadOverlay.badge ? leadOverlay.badge : 'Top Story'}
+              </span>
               <span class="lead-date">{formatDate(leadPost.data.date)}</span>
+              <span class="thumb-brand-mark" style="margin-left:auto;">ALL ABOUT UTTARAKHAND</span>
             </div>
+            {leadOverlay.mode === 'news' && leadOverlay.hook && (
+              <div class="thumb-hook-headline" style="font-size: clamp(1.15rem, 2vw, 1.45rem); margin-bottom: 10px;">
+                {leadOverlay.hook}
+              </div>
+            )}
             <h1 class="lead-title">{leadPost.data.title}</h1>
             {leadPost.data.description && (
               <p class="lead-excerpt">{leadPost.data.description}</p>

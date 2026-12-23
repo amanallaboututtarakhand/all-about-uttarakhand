@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
+import { resolveThumbnailOverlay } from '../../utils/thumbnailHook';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -241,6 +242,15 @@ const readableText = rawBody
   .trim();
 const readableWordCount = readableText ? readableText.split(' ').length : 0;
 const isThinPost = readableWordCount < 80;
+
+const heroOverlay = resolveThumbnailOverlay({
+  category: post.data.category,
+  title: post.data.title,
+  thumbnailBadge: post.data.thumbnailBadge,
+  thumbnailHook: post.data.thumbnailHook,
+  customThumbnail: post.data.customThumbnail,
+  tags: post.data.tags,
+});
 ---
 
 <BaseLayout
@@ -294,8 +304,17 @@ const isThinPost = readableWordCount < 80;
         />
       </div>
     ) : post.data.image && (
-      <div class="article-hero-img">
+      <div class={`article-hero-img ${heroOverlay.mode === 'news' ? 'post-card-media has-news-hook' : ''}`} style="position: relative;">
         <img src={post.data.image} alt={post.data.title} loading="eager" fetchpriority="high" />
+        {heroOverlay.mode === 'news' && heroOverlay.hook && (
+          <div class="thumb-hook-overlay" style="padding: 18px 22px 20px;">
+            <div class="thumb-hook-top">
+              {heroOverlay.badge && <span class="thumb-breaking-pill" style="font-size: 0.82rem; padding: 5px 12px;">🔥 {heroOverlay.badge}</span>}
+              <span class="thumb-brand-mark" style="font-size: 0.7rem; padding: 4px 10px;">ALL ABOUT UTTARAKHAND</span>
+            </div>
+            <div class="thumb-hook-headline" style="font-size: clamp(1.25rem, 2.6vw, 1.75rem);">{heroOverlay.hook}</div>
+          </div>
+        )}
       </div>
     )}
 
