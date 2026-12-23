@@ -11,6 +11,8 @@ description: >-
   fees, entrance exams (JEE Main/Advanced, UTU Counselling), and median
   placement packages.
 image: /uploads/featured-uttarakhand-btech.jpg
+thumbnailHook: "Top Engineering Colleges in Uttarakhand 2026"
+thumbnailBadge: "EDUCATION GUIDE • UTTARAKHAND"
 tags:
   - B.Tech Colleges in Uttarakhand
   - Top Engineering Colleges Uttarakhand

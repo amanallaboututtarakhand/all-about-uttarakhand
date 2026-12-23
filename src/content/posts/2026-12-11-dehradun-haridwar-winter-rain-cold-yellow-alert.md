@@ -4,6 +4,8 @@ date: "2026-12-11T14:25:00.000Z"
 category: "news"
 description: "उत्तराखंड के मैदानी जिलों देहरादून, हरिद्वार और उधम सिंह नगर में बारिश के बाद तापमान में भारी गिरावट। मौसम विभाग ने 13 दिसंबर से घने कोहरे और शीतलहर का येलो अलर्ट जारी किया है।"
 image: "https://upload.wikimedia.org/wikipedia/commons/d/d7/Ganga_Dashara%2C_at_Haridwar.jpg"
+thumbnailHook: "देहरादून-हरिद्वार में सीजन की पहली बारिश, अब घने कोहरे का येलो अलर्ट"
+thumbnailBadge: "मौसम अलर्ट"
 instagramUrl: ""
 featured: false
 tags: ["Dehradun", "Haridwar", "Uttarakhand Weather", "Yellow Alert", "Winter"]

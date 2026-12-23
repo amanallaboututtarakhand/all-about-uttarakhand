@@ -10,6 +10,8 @@ description: >-
   तेज कर दी गई हैं। सीमाओं पर निगरानी बढ़ाने के साथ ही मतदान केंद्रों का सत्यापन
   शुरू हो 
 image: /uploads/Gemini_Generated_Image_gt2xs7gt2xs7gt2x.pnggvh.jpg
+thumbnailHook: "उत्तराखंड चुनाव: बागेश्वर में सीमाओं पर बढ़ी चौकसी, चेकिंग तेज"
+thumbnailBadge: "उत्तराखंड अलर्ट"
 tags:
   - Uttarakhand
   - Uttarakhand News

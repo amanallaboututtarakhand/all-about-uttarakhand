@@ -4,6 +4,8 @@ date: "2026-12-11T14:40:00.000Z"
 category: "news"
 description: "उत्तराखंड में आगामी चुनावों को लेकर राजनीतिक सरगर्मियां तेज हो गई हैं। सभी प्रमुख दल बूथ स्तर पर संगठन मजबूत करने में जुटे हैं, वहीं निर्वाचन आयोग ने स्वीप (SVEEP) अभियान शुरू किया है।"
 image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Forest_Research_Institute_campus%2C_Dehradun%2C_India.jpg/1280px-Forest_Research_Institute_campus%2C_Dehradun%2C_India.jpg"
+thumbnailHook: "उत्तराखंड चुनाव से पहले सियासी पारा हाई! बूथ स्तर पर बैठकों का दौर शुरू"
+thumbnailBadge: "सियासी हलचल"
 instagramUrl: ""
 featured: false
 tags: ["Uttarakhand Politics", "Uttarakhand Election", "Dehradun", "SVEEP", "Uttarakhand News"]

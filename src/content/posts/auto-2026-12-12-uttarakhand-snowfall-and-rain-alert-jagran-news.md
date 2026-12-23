@@ -4,6 +4,8 @@ date: "2026-12-12T03:57:18.268Z"
 category: "news"
 description: "उत्तराखंड, हिमाचल और कश्मीर में भारी बर्फबारी से ठंड बढ़ गई है और कई रास्ते बंद हो गए हैं। वहीं, दिल्ली-यूपी में आज बारिश की संभावना जताई गई है।"
 image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Changuch%2C_Uttarakhand%2C_India.jpg/1280px-Changuch%2C_Uttarakhand%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+thumbnailHook: "पहाड़ों पर बर्फबारी से बढ़ी ठंड, दिल्ली-यूपी में बारिश के आसार!"
+thumbnailBadge: "मौसम अलर्ट"
 instagramUrl: ""
 featured: false
 tags: ["Uttarakhand","Uttarakhand News","Snowfall","Weather Update"]

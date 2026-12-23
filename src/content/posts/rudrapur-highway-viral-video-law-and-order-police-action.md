@@ -11,6 +11,8 @@ description: >-
   है। पुलिस ने कानून हाथ में लेने वालों के खिलाफ सख्त कार्रवाई करते हुए मुख्य
   आरोपियों को गिरफ्तार किया है।
 image: /uploads/rudrapur-highway-law-order-news.jpg
+thumbnailHook: "रुद्रपुर में चोरी के शक में मारपीट, वीडियो वायरल होने पर पुलिस ने की सख्त कार्रवाई"
+thumbnailBadge: "वायरल खबर"
 customThumbnail: false
 tags:
   - Rudrapur News

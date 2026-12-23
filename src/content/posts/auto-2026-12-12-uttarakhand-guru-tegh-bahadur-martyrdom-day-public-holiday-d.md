@@ -4,6 +4,8 @@ date: "2026-12-12T13:52:44.624Z"
 category: "news"
 description: "उत्तराखंड सरकार ने गुरु तेग बहादुर जी के शहीद दिवस पर 14 दिसंबर को सार्वजनिक अवकाश घोषित किया है। इस संबंध में आदेश जारी कर दिए गए हैं।"
 image: "https://upload.wikimedia.org/wikipedia/commons/1/18/Guru_Nanak%E2%80%99s_Temple%2C_Dehradun%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+thumbnailHook: "उत्तराखंड में 14 दिसंबर को सार्वजनिक अवकाश घोषित! आदेश जारी"
+thumbnailBadge: "बड़ी खबर"
 instagramUrl: ""
 featured: false
 tags: ["Uttarakhand","Uttarakhand News","Guru Tegh Bahadur","Public Holiday"]

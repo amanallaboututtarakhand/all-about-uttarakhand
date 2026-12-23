@@ -9,6 +9,8 @@ description: >-
   गई है। तुंगनाथ और मद्महेश्वर की पहाड़ियां भी बर्फ से ढक गई हैं। वहीं, बर्फबारी
   का आनंद लेने के लिए पर्यटक चोपता पहुंचने लगे हैं।
 image: /uploads/katharanatha-ma-brafabra_9f78077230e59497472859ea04371836.avif
+thumbnailHook: "केदारनाथ में 3 फीट जमी बर्फ! पहाड़ों का बदला नजारा"
+thumbnailBadge: "मौसम अलर्ट"
 featured: false
 urlSlug: "kedarnath-snowfall-chopta-tourists"
 ---

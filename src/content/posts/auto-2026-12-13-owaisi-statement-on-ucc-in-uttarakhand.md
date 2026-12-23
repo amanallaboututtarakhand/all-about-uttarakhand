@@ -7,6 +7,8 @@ description: >-
   एआईएमआईएम प्रमुख असदुद्दीन ओवैसी ने उत्तराखंड में समान नागरिक संहिता (UCC) पर
   बड़ा बयान दिया है, जिससे राजनीतिक सरगर्मी बढ़ गई है।
 image: /uploads/Screenshot 2026-12-14 220221.pngcsdv.png
+thumbnailHook: "उत्तराखंड में UCC पर ओवैसी का तीखा बयान! सियासी हलचल तेज"
+thumbnailBadge: "सियासी हलचल"
 tags:
   - Uttarakhand
   - Uttarakhand News

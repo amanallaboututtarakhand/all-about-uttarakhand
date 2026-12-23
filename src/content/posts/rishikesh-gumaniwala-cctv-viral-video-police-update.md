@@ -11,6 +11,8 @@ description: >-
   अपहरण की कोशिश का दावा किया गया, हालांकि ऋषिकेश कोतवाली पुलिस ने पूछताछ के बाद
   किसी पुख्ता घटना से इनकार किया है।
 image: /uploads/rishikesh-gumaniwala-cctv-news.jpg
+thumbnailHook: "ऋषिकेश में बच्चे के अपहरण की कोशिश का वायरल वीडियो! क्या है सच्चाई?"
+thumbnailBadge: "वायरल खबर"
 instagramUrl: https://www.instagram.com/reel/Dg-JQNgiw4f/
 tags:
   - Rishikesh News

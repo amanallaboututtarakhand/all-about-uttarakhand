@@ -9,6 +9,8 @@ description: >-
   उत्तराखंड के पर्वतीय जिलों में आज बारिश और बर्फबारी के आसार हैं, जबकि हरिद्वार
   और ऊधम सिंह नगर में कोहरे का येलो अलर्ट जारी किया गया है।
 image: /uploads/uttarakhand-rain-snowfall-fog-alert.jpg11.jpg
+thumbnailHook: "उत्तराखंड के 8 जिलों में भारी बारिश का अलर्ट! पहाड़ों पर बर्फबारी से बढ़ी ठंड"
+thumbnailBadge: "मौसम अलर्ट"
 tags:
   - Uttarakhand
   - Uttarakhand News

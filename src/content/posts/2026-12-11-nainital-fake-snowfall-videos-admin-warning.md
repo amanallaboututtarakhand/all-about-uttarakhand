@@ -4,6 +4,8 @@ date: "2026-12-11T14:10:00.000Z"
 category: "news"
 description: "नैनीताल और आसपास के पर्यटन स्थलों में बर्फबारी के नाम पर सोशल मीडिया पर पुराने या भ्रामक वीडियो वायरल करने वालों के खिलाफ पुलिस और प्रशासन ने सख्त कार्रवाई की चेतावनी दी है।"
 image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Nainital_Lake_03.jpg/1280px-Nainital_Lake_03.jpg"
+thumbnailHook: "नैनीताल बर्फबारी के फर्जी वीडियो वायरल! प्रशासन की सख्त चेतावनी"
+thumbnailBadge: "उत्तराखंड अलर्ट"
 instagramUrl: ""
 featured: false
 tags: ["Nainital", "Uttarakhand Tourism", "Fake News Warning", "Nainital Police", "Winter"]
