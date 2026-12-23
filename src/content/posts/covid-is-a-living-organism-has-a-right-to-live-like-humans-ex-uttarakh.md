@@ -4,6 +4,8 @@ date: "2021-05-14T19:03:00+00:00"
 category: "news"
 description: "Former Uttarakhand chief minister Trivendra Singh Rawat on Thursday said that coronavirus is a living organism which has a right to live. “Seen from a philosophical angle..."
 image: "/uploads/wp/2021/05/pti03092021000138a-1-985720-1620974786.jpg"
+thumbnailHook: "पूर्व सीएम त्रिवेंद्र रावत का विवादित बयान, बोले- कोरोना भी एक जीव है"
+thumbnailBadge: "वायरल खबर"
 featured: false
 tags: ["all about uttarakhand","allaboututtarakhand","trivendra singh rawat","uttarakhand"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/05/14/covid-is-a-living-organism-has-a-right-to-live-like-humans-ex-uttarakhand-cm-rawat-says/"

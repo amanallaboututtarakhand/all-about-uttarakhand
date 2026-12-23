@@ -4,6 +4,8 @@ date: "2021-05-15T18:33:15+00:00"
 category: "news"
 description: "Amid deadly second wave of COVID-19 across country, portals of Gangotri Dham, the main pilgrimage of Chardham Yatra, were opened on the morning of May 15. The ‘doli yatra..."
 image: "/uploads/wp/2021/05/e1z-9y9xoaadlk0.jpg"
+thumbnailHook: "कोरोना संकट के बीच खुले गंगोत्री धाम के कपाट, जानें पूरी खबर"
+thumbnailBadge: "बड़ी खबर"
 featured: false
 tags: ["all about utttarakhand","allaboututtarakhand","char dham","chardham yatra","chardham yatra 2021","gangotri dham 2021","gangotri temple 2021","gangotri yamunotri 2021"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/05/15/amid-covid-surge-portals-of-gangotri-dham-opens-in-uttarakhand/"

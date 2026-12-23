@@ -4,6 +4,8 @@ date: "2021-02-17T07:38:49+00:00"
 category: "blogs"
 description: "More than a week ago, a massive flash flood wreaked havoc in Uttarakhand after the water level in Dhauliganga river rose suddenly due to the breakdown of a glacier near a..."
 image: "https://i.ytimg.com/vi/F8G98BQE4iI/hqdefault.jpg"
+thumbnailHook: "Loyal Dog Waits at Tapovan Tunnel"
+thumbnailBadge: "TRAGEDY • UTTARAKHAND"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/02/17/sad-story-dog-refuses-to-leave-uttarakhand-disaster-site-all-about-uttarakhand/"

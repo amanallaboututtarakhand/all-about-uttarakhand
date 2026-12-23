@@ -4,6 +4,8 @@ date: "2021-02-08T03:15:25+00:00"
 category: "news"
 description: "At least 7 people were killed while 120 others remain missing after a glacier broke off at Joshimath in Uttarakhand's Chamoli district, triggering massive floods in the r..."
 image: "/uploads/wp/2021/02/pooooooo.jpg"
+thumbnailHook: "चमोली में ग्लेशियर टूटने से तबाही, सुरंग में फंसे सभी 16 लोग सुरक्षित बाहर"
+thumbnailBadge: "उत्तराखंड अलर्ट"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/02/08/glacier-breaks-in-uttarakhands-chamoli-itbp-rescues-all-16-people-trapped-inside-tapovan-tunnel/"

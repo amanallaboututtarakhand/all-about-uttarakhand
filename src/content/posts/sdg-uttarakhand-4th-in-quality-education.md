@@ -4,6 +4,8 @@ date: "2021-06-05T17:26:29+00:00"
 category: "news"
 description: "Uttarakhand has bagged the fourth spot in the country in terms of ‘quality education’ in the latest Sustainable Development Goals (SDG) index released by the NITI Aayog o..."
 image: "/uploads/wp/2021/06/197355790_2936649123247774_3174968667200532442_n.jpg"
+thumbnailHook: "उत्तराखंड को मिली बड़ी कामयाबी! 'क्वालिटी एजुकेशन' में देश में चौथा स्थान"
+thumbnailBadge: "खास खबर"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/06/05/sdg-uttarakhand-4th-in-quality-education/"

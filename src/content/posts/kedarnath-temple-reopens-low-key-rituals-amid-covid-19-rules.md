@@ -4,6 +4,8 @@ date: "2021-05-17T07:28:19+00:00"
 category: "news"
 description: "Portals of Kedarnath Temple were opened today for devotees, after the opening ceremony which was held at 5 am. The famous temple was closed last year on November 16. On M..."
 image: "/uploads/wp/2021/05/sfasfasfasfas.jpg"
+thumbnailHook: "केदारों के कपाट खुले, कोरोना नियमों के बीच कैसी रही पूजा?"
+thumbnailBadge: "बड़ी खबर"
 featured: false
 tags: ["all about uttarakhand","allaboututtarakhand","केदारनाथ धाम के कपाट खुले","kedarnath 2021 opening","kedarnath 2021 opening dates","uttarakhand corona news"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/05/17/kedarnath-temple-reopens-low-key-rituals-amid-covid-19-rules/"

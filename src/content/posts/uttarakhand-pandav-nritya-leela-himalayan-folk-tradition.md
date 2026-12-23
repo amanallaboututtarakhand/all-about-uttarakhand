@@ -11,6 +11,8 @@ description: >-
   ढोल-दमाऊ, पाश्वा और महाभारत की गाथा से जुड़ी गढ़वाल की इस अनूठी लोकपरंपरा का
   धार्मिक व सांस्कृतिक महत्व।
 image: /uploads/uttarakhand-pandav-nritya-leela-himalaya.jpg
+thumbnailHook: "बर्फ के बीच गूंजा ढोल-दमाऊ, उत्तराखंड का पारंपरिक पांडव नृत्य वायरल"
+thumbnailBadge: "वायरल खबर"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/DhRayjdvI0n/
 tags:
