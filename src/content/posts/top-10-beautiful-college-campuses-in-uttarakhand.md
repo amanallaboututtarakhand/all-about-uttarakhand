@@ -4,6 +4,8 @@ date: "2020-03-17T08:38:46+00:00"
 category: "blogs"
 description: "College is one of the most interesting phase of a student’s life. You just don’t go to college you live there & form memories that last a lifetime. While every college ca..."
 image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/ThomasonCollegeOfEngineeringRoorkeeEst1847.jpg/800px-ThomasonCollegeOfEngineeringRoorkeeEst1847.jpg"
+thumbnailHook: "Top 10 Beautiful College Campuses"
+thumbnailBadge: "EDUCATION GUIDE • UTTARAKHAND"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2020/03/17/example-post-3/"

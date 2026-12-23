@@ -4,6 +4,8 @@ date: "2020-03-17T08:38:44+00:00"
 category: "news"
 description: "इन सभी कलाकारों के साथ साथ एक और मशहूर कलाकार नीना गुप्ता भी देवभूमि उत्तराखंड में ही लॉक डाउन के कारण फंस गई है। नीना गुप्ता जी अपने मुक्तेश्वर स्थित फार्म हाउस पर छुट्ट..."
 image: ""
+thumbnailHook: "लॉकडाउन में देवभूमि उत्तराखंड में फंसे बॉलीवुड के कई बड़े सितारे!"
+thumbnailBadge: "वायरल खबर"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2020/03/17/example-post/"

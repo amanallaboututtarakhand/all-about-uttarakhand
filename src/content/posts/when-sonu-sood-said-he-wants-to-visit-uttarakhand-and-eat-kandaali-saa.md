@@ -4,6 +4,8 @@ date: "2020-06-07T13:27:22+00:00"
 category: "blogs"
 description: "Bollywood actor Sonu Sood who has emerged as the messiah for the migrants amid lockdown got a special invitation by the Chief Minister of Uttarakhand Trivendra Singh Rawa..."
 image: "/uploads/wp/2020/06/screenshot_2020-06-07-sonu-sood-sends-173-migrants-to-dehradun-on-plane-says-mos.jpg"
+thumbnailHook: "Sonu Sood Promises To Eat Kandaali Saag In Uttarakhand"
+thumbnailBadge: "CELEBRITY VISIT • UTTARAKHAND"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2020/06/07/when-sonu-sood-said-he-wants-to-visit-uttarakhand-and-eat-kandaali-saag-there/"

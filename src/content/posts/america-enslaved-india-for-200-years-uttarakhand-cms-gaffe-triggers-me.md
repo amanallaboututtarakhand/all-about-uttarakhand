@@ -4,6 +4,8 @@ date: "2021-03-23T10:50:13+00:00"
 category: "news"
 description: "In a gaffe during his speech at an event in Nainital, the new Uttarakhand CM apparently confused Britain with the US, saying that America ruled over India for over 200 ye..."
 image: "/uploads/wp/2021/03/dvdsgsd.jpg"
+thumbnailHook: "CM का विवादित बयान: 'अमेरिका ने 200 साल गुलाम रखा!'"
+thumbnailBadge: "वायरल खबर"
 featured: false
 tags: ["all about utttarakhand","allaboututtarakhand","uttarakhand","uttarakhand chief minister","uttarakhand cm","uttarakhand latest updates","uttarakhand news","uttarakhand tirath singh rawat"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2021/03/23/america-enslaved-india-for-200-years-uttarakhand-cms-gaffe-triggers-meme-fest-online/"

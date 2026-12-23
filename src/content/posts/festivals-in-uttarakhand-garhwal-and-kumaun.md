@@ -4,6 +4,8 @@ date: "2020-03-17T08:38:45+00:00"
 category: "news"
 description: "Uttarakhand is known as Devbhoomi due to its religious and spiritual significance since eternities. Uttarakhand is divided into two regions Garhwal and Kumaun. Due to reg..."
 image: ""
+thumbnailHook: "गढ़वाल और कुमाऊं के इन अनोखे त्योहारों में क्या है अंतर?"
+thumbnailBadge: "खास खबर"
 featured: false
 tags: []
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2020/03/17/example-post-2/"

@@ -11,6 +11,8 @@ description: >-
   Bhandara festival, how to reach from Kathgodam, Nainital & Delhi, stay
   options, and nearby attractions.
 image: /uploads/kainchi-dham-real.jpg
+thumbnailHook: "Neem Karoli Baba Ashram Pilgrimage Guide"
+thumbnailBadge: "TRAVEL GUIDE • KAINCHI DHAM"
 customThumbnail: false
 tags:
   - Kainchi Dham Travel Guide
