@@ -1,19 +1,23 @@
 ---
 title: "उत्तराखंड में मौसम का यू-टर्न: गंगोत्री में बर्फबारी, 10 जिलों में येलो अलर्ट"
-urlSlug: "uttarakhand-weather-gangotri-snowfall-yellow-alert"
-date: "2026-12-23T13:32:56.208Z"
-category: "news"
-description: "उत्तराखंड के गंगोत्री धाम में बर्फबारी से चोटियां ढकीं। उत्तरकाशी समेत 10 जिलों में मौसम विभाग का येलो अलर्ट जारी।"
-image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bhagirathi_River_at_Gangotri.JPG/1280px-Bhagirathi_River_at_Gangotri.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-thumbnailBadge: "मौसम अलर्ट"
-thumbnailHook: "गंगोत्री में सीजन की बर्फबारी! 10 जिलों में येलो अलर्ट जारी"
-youtubeUrl: ""
-instagramUrl: ""
+urlSlug: uttarakhand-weather-gangotri-snowfall-yellow-alert
+date: 2026-12-23T13:32:56.208Z
+category: news
+description: >-
+  उत्तराखंड के गंगोत्री धाम में बर्फबारी से चोटियां ढकीं। उत्तरकाशी समेत 10
+  जिलों में मौसम विभाग का येलो अलर्ट जारी।
+image: /uploads/uttarakhand-weather-gangotri-snowfall-yellow-alert.png
+thumbnailBadge: मौसम अलर्ट
+thumbnailHook: गंगोत्री में सीजन की बर्फबारी! 10 जिलों में येलो अलर्ट जारी
+customThumbnail: false
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - Gangotri Snowfall
+  - Uttarakhand Weather
+  - Yellow Alert
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","Gangotri Snowfall","Uttarakhand Weather","Yellow Alert"]
-originalUrl: "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNaTRUMGFUZUJXNzdFNEt3MktwTGxiVDV3Z2hhcWlTcXhBbXZvbXZLaTEwcXdqTG40VlNOVHl3RkJYeElYUTgxYWJ0cmJnRTQtNlNlaHhlX3J5TjhpR2VBT1lJUTdBV0RvT0ZXMFVGdmU1a3lsNWFxRVVYbER4VDA3TWlWZUQxWEN6NzJLNDBEZXI3cm5YZFFJaHNKTFh1N1Y4VUpUeWhTb1pQUEdaZW1UM25ydTBSVU9INXdlQVIyNTZNZjlnSnlJeGhfb2h6ODlrdk14RTFVWTh1SzVxNXdiX0V0bW15ekRsdVMteQ?oc=5"
 ---
-
 देवभूमि उत्तराखंड में मौसम ने एक बार फिर करवट ली है। प्रसिद्ध धाम गंगोत्री में ताजा बर्फबारी के बाद चारों ओर बर्फ की सफेद चादर बिछ गई है, जिससे यहां की चोटियां पूरी तरह ढक चुकी हैं। इस सुहाने लेकिन ठंडक भरे मौसम के बीच मौसम विभाग ने उत्तरकाशी समेत प्रदेश के 10 जिलों के लिए येलो अलर्ट जारी किया है।
 
 ## गंगोत्री धाम में बदला मौसम का मिजाज
