@@ -4,6 +4,8 @@ date: "2023-02-23T15:39:00+00:00"
 category: "news"
 description: "Story"
 image: "/uploads/wp/2023/02/wp_story1677166633748_0-1_mp4_std.original.jpg"
+thumbnailHook: "चारधाम यात्रा 2023 रजिस्ट्रेशन शुरू! ऐसे करें फटाफट आवेदन"
+thumbnailBadge: "बड़ी खबर"
 featured: false
 tags: ["all about uttarakhand","badrinath","chadam yatra","chardham yatra 2023","chardham yatra registration","chardham yatra registration 2023","kedarnath l","kedarnath yatra"]
 originalUrl: "https://allaboututtarakhandin.wordpress.com/2023/02/23/char-dham-yatra-2023-registration-update-chardhamyatra-kedarnath-badrinath-gangotri-yamunotri-uttarakhand/"

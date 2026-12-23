@@ -10,6 +10,8 @@ description: >-
   movie 'Kedarnath' directed by Abhishek Kapoor was shot in Uttarakhand.Here is
   the Kedarnath Mov...
 image: /uploads/on-this-day-sushant-singh-rajputs-kedarnath-movie-was-released-here-is.jpg
+thumbnailHook: "Inside the VFX Magic of Kedarnath"
+thumbnailBadge: "CINEMA • UTTARAKHAND"
 tags:
   - all about uttarakhand
   - garhwal

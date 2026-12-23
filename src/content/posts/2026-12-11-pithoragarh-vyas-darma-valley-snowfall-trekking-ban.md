@@ -9,6 +9,8 @@ description: >-
   बाद सीमावर्ती सड़कें अवरुद्ध हो गई हैं। सुरक्षा के मद्देनजर उच्च हिमालयी
   ट्रेकिंग पर रोक लगाई गई है।
 image: /uploads/sdasda.jpg
+thumbnailHook: "पिथौरागढ़ में भारी बर्फबारी! सड़कें बंद, ट्रेकिंग पर रोक"
+thumbnailBadge: "मौसम अलर्ट"
 featured: false
 urlSlug: "pithoragarh-vyas-darma-valley-snowfall-trekking-ban"
 ---

@@ -11,6 +11,8 @@ description: >-
   Auli Artificial Lake, Gurso Bugyal, Nanda Devi viewpoints, and Joshimath.
   Includes best snow months and itinerary.
 image: /uploads/auli-real.jpg
+thumbnailHook: "Discover India's Premier Ski Paradise"
+thumbnailBadge: "TRAVEL GUIDE • AULI"
 customThumbnail: false
 tags:
   - Places to Visit in Auli
