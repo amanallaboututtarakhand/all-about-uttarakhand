@@ -11,6 +11,8 @@ description: >-
   summit, Deoria Tal lake reflection, Ukhimath, and a complete 3-day itinerary
   with snow and travel tips.
 image: /uploads/chopta-real.jpg
+thumbnailHook: "Discover Chopta Tungnath And Deoria Tal"
+thumbnailBadge: "HIMALAYAN TREKS • UTTARAKHAND"
 customThumbnail: false
 tags:
   - Places to Visit in Chopta
