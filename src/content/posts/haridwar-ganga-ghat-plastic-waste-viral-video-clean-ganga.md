@@ -11,6 +11,8 @@ description: >-
   सामग्री नदी में बहाते नजर आ रहे हैं। इस वीडियो ने मां गंगा की स्वच्छता और
   हमारी सामाजिक जिम्मेदारी पर बड़े सवाल खड़े कर दिए हैं।
 image: /uploads/haridwar-ganga-ghat-cleanliness-viral-video.jpg
+thumbnailHook: "हरिद्वार में गंगा घाट पर प्लास्टिक बहाने का वीडियो वायरल!"
+thumbnailBadge: "वायरल खबर"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/DhUm3mWx_2U/
 tags:
