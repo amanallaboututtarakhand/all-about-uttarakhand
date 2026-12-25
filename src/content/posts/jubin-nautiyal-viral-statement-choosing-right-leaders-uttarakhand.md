@@ -11,6 +11,8 @@ description: >-
   नजर आने वाले लोगों से सावधान रहने की बात कहते दिख रहे हैं। जानें इस वायरल बयान
   पर क्या है लोगों की प्रतिक्रिया।
 image: /uploads/jubin-nautiyal-uttarakhand-election-statement.jpg
+thumbnailHook: "चुनाव पर जुबिन नौटियाल का बड़ा बयान! वीडियो वायरल"
+thumbnailBadge: "वायरल खबर"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/DhUnCNhxXmm/
 tags:
