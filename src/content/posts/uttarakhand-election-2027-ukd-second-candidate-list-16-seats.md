@@ -11,6 +11,8 @@ description: >-
   की दूसरी सूची घोषित की है। देखें यमुनोत्री, केदारनाथ, मसूरी, नैनीताल और खटीमा
   समेत सभी 16 उम्मीदवारों के नाम।
 image: /uploads/ukd-2nd-list-16-candidates-2027.jpg
+thumbnailHook: "उत्तराखंड चुनाव 2027: UKD ने जारी की 16 उम्मीदवारों की दूसरी सूची!"
+thumbnailBadge: "सियासी हलचल"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/p/DhUmY7ugczP/
 tags:
