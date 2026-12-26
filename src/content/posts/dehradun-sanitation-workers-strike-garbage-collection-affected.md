@@ -3,7 +3,7 @@ title: >-
   देहरादून में सफाई कर्मचारियों की हड़ताल से सड़कों पर लगे कचरे के ढेर,
   डोर-टू-डोर कूड़ा उठान भी बुरी तरह प्रभावित
 urlSlug: dehradun-sanitation-workers-strike-garbage-collection-affected
-date: 2026-12-26T00:00:00Z
+date: 2026-12-26T17:35:00Z
 category: news
 description: >-
   उत्तराखंड की राजधानी देहरादून में 8 मांगों को लेकर सफाई कर्मचारियों की हड़ताल
@@ -11,8 +11,8 @@ description: >-
   प्रभावित होने से कई इलाकों की सड़कों पर कचरे के ढेर लग गए हैं, जिससे स्थानीय
   निवासियों की परेशानी बढ़ गई है।
 image: /uploads/dehradun-sanitation-workers-strike-garbage-issue.jpg
-thumbnailHook: "देहरादून में सफाई कर्मचारियों की हड़ताल, सड़कों पर लगे कचरे के ढेर"
-thumbnailBadge: "उत्तराखंड अलर्ट"
+thumbnailBadge: उत्तराखंड अलर्ट
+thumbnailHook: देहरादून में सफाई कर्मचारियों की हड़ताल, सड़कों पर लगे कचरे के ढेर
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/Dhaj0iLPgmf/
 tags:
