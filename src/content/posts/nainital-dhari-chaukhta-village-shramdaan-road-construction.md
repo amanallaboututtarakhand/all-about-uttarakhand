@@ -11,6 +11,8 @@ description: >-
   इंतजार के बाद अब गांव के लोगों ने खुद फावड़ा-गैंती उठाकर श्रमदान से रास्ता
   सुधारने और बनाने का काम शुरू कर दिया है।
 image: /uploads/nainital-dhari-chaukhta-villagers-shramdaan-road.jpg
+thumbnailHook: "सालों का इंतजार खत्म! ग्रामीणों ने खुद बनाई सड़क"
+thumbnailBadge: "वायरल खबर"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/DhaZ-JRPy-r/
 tags:

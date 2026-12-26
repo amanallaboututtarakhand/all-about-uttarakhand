@@ -11,6 +11,8 @@ description: >-
   सवारी बिठाते समय एक जीप अचानक पीछे लुढ़ककर गहरी खाई में गिर गई। जानिए पहाड़ी
   मार्गों पर वाहन चालकों के लिए 5 अनिवार्य सुरक्षा नियम।
 image: /uploads/nepal-arghakhanchi-hill-road-safety-cctv.jpg
+thumbnailHook: "सवारी बिठाते ही खाई में गिरी जीप, CCTV वीडियो वायरल"
+thumbnailBadge: "वायरल खबर"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/Dhat35lvX67/
 tags:
