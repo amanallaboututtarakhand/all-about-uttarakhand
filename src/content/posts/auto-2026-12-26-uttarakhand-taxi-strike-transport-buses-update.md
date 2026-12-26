@@ -1,19 +1,25 @@
 ---
-title: "उत्तराखंड में आज टैक्सियों का चक्का जाम, यात्रियों की सुविधा के लिए चलेंगी अतिरिक्त बसें"
-urlSlug: "uttarakhand-taxi-strike-transport-buses-update"
-date: "2026-12-26T03:12:27.607Z"
-category: "news"
-description: "उत्तराखंड में टैक्सी यूनियनों की हड़ताल के चलते आज पहिए थम गए हैं। यात्रियों को परेशानी से बचाने के लिए परिवहन विभाग ने अतिरिक्त बसें चलाने का फैसला किया है।"
-image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Changuch%2C_Uttarakhand%2C_India.jpg/1280px-Changuch%2C_Uttarakhand%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-thumbnailBadge: "उत्तराखंड अलर्ट"
-thumbnailHook: "उत्तराखंड में आज टैक्सियों का चक्का जाम! जानें सफर के लिए क्या हैं विकल्प"
-youtubeUrl: ""
-instagramUrl: ""
+title: >-
+  उत्तराखंड में आज टैक्सियों का चक्का जाम, यात्रियों की सुविधा के लिए चलेंगी
+  अतिरिक्त बसें
+urlSlug: uttarakhand-taxi-strike-transport-buses-update
+date: 2026-12-26T03:12:27.607Z
+category: news
+description: >-
+  उत्तराखंड में टैक्सी यूनियनों की हड़ताल के चलते आज पहिए थम गए हैं। यात्रियों
+  को परेशानी से बचाने के लिए परिवहन विभाग ने अतिरिक्त बसें चलाने का फैसला किया
+  है।
+image: /uploads/Gemini_Generated_Image_7163b190f3602860.png
+thumbnailBadge: उत्तराखंड अलर्ट
+thumbnailHook: उत्तराखंड में आज टैक्सियों का चक्का जाम! जानें सफर के लिए क्या हैं विकल्प
+customThumbnail: false
+tags:
+  - Uttarakhand
+  - Uttarakhand News
+  - Taxi Strike
+  - Transport Department
 featured: false
-tags: ["Uttarakhand","Uttarakhand News","Taxi Strike","Transport Department"]
-originalUrl: "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdmYtYklBLW04VlYwLWFBTUhuQTNlMHBDdDdNVXFQZ1hVbXZaMnZWUjZiNEk0c2NoQy05T21QM0VBcFdMVktieTZRRFdLTXdvWUhZZkwwU0tDaUVteHpVWUhyQjRDRkdBVGhVNUN2QVlyeEZZeTNPck9sQjVWNVhrbm83X051a3I4a1BPTjdXV0MzM2RwSVJpY1FQXy04OE5oMGJvYUJ6R2xfU1F1UEV4bC00WkTSAboBQVVfeXFMUERYUXFBVVZCSmxXRENEWVlKZU9Ua3ZPM2ozVmY1SzhXX1N2UElHOFZydU5qaDFrSHc5NmJMcTdzSEN2NDBMSWM3Y01KZ25IMWRsZk1ORGE2VUxKdUZ3V3Iza0xBU3h2WW1SMDBvRUdOUUdJdzMyTUJKdnFwRFgwR2Q2eC0tN0I5NW1qSmtNeVV1cU1xWXNvOElJS2RMbkRoSGdNNi01NmQ0THRWcEx2WUtkVXNsRGFqUklR?oc=5"
 ---
-
 उत्तराखंड में आज विभिन्न मांगों को लेकर टैक्सी संचालकों ने हड़ताल का ऐलान किया है, जिससे राज्यभर में टैक्सियों के पहिए थमे रहेंगे। इस अचानक आई हड़ताल के कारण रोजाना सफर करने वाले यात्रियों और पर्यटकों को भारी असुविधा का सामना करना पड़ सकता है। स्थिति से निपटने के लिए परिवहन विभाग पूरी तरह मुस्तैद नजर आ रहा है।
 
 ## परिवहन विभाग का वैकल्पिक प्लान
