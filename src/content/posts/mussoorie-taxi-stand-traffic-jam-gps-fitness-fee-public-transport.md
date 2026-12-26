@@ -11,6 +11,8 @@ description: >-
   फीस के विरोध में जारी हड़ताल ने एक बार फिर पहाड़ों में मज़बूत सरकारी पब्लिक
   ट्रांसपोर्ट की ज़रूरत पर बहस छेड़ दी है।
 image: /uploads/mussoorie-taxi-stand-traffic-jam-strike.jpg
+thumbnailHook: "मसूरी में भारी जाम और हड़ताल! पहाड़ों में ट्रांसपोर्ट पर उठे सवाल"
+thumbnailBadge: "उत्तराखंड अलर्ट"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/DhajCiVvDCK/
 tags:
