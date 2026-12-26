@@ -3,7 +3,7 @@ title: >-
   चोपता–तुंगनाथ–चन्द्रशिला जाने से पहले बड़ा ट्रैवल अलर्ट: रावणशिला के आगे
   पर्यटकों की आवाजाही पर लगी रोक, जानें पूरा नियम
 urlSlug: chopta-tungnath-chandrashila-winter-ban-forest-department-alert
-date: 2026-12-26T00:00:00Z
+date: 2026-12-26T17:34:00Z
 category: news
 description: >-
   नए साल पर चोपता–तुंगनाथ–चन्द्रशिला जाने की योजना बना रहे पर्यटकों के लिए जरूरी
@@ -11,8 +11,8 @@ description: >-
   चन्द्रशिला (3,750 मीटर) की ओर आवाजाही पर रोक लगा दी है। जानें कहाँ तक अनुमति
   है और क्या है 'किलपुड़ ट्रैक' का सुझाव।
 image: /uploads/chopta-tungnath-chandrashila-winter-ban-2026.jpg
-thumbnailHook: "चोपता-तुंगनाथ जाने वाले सावधान! रावणशिला के आगे पर्यटकों की एंट्री बैन"
-thumbnailBadge: "उत्तराखंड अलर्ट"
+thumbnailBadge: उत्तराखंड अलर्ट
+thumbnailHook: चोपता-तुंगनाथ जाने वाले सावधान! रावणशिला के आगे पर्यटकों की एंट्री बैन
 customThumbnail: false
 instagramUrl: https://www.instagram.com/p/DhXqaOuo0iE/
 tags:
