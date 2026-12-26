@@ -3,7 +3,7 @@ title: >-
   मसूरी टैक्सी स्टैंड पर भारी जाम और अव्यवस्था: GPS रिचार्ज व ₹6,000 फिटनेस फीस
   के विरोध में हड़ताल, पहाड़ों में पब्लिक ट्रांसपोर्ट पर उठे सवाल
 urlSlug: mussoorie-taxi-stand-traffic-jam-gps-fitness-fee-public-transport
-date: 2026-12-26T00:00:00Z
+date: 2026-12-26T17:36:00Z
 category: news
 description: >-
   मसूरी टैक्सी स्टैंड से सामने आए ताज़ा वीडियो में टैक्सी हड़ताल के चलते भारी
@@ -11,8 +11,8 @@ description: >-
   फीस के विरोध में जारी हड़ताल ने एक बार फिर पहाड़ों में मज़बूत सरकारी पब्लिक
   ट्रांसपोर्ट की ज़रूरत पर बहस छेड़ दी है।
 image: /uploads/mussoorie-taxi-stand-traffic-jam-strike.jpg
-thumbnailHook: "मसूरी में भारी जाम और हड़ताल! पहाड़ों में ट्रांसपोर्ट पर उठे सवाल"
-thumbnailBadge: "उत्तराखंड अलर्ट"
+thumbnailBadge: उत्तराखंड अलर्ट
+thumbnailHook: मसूरी में भारी जाम और हड़ताल! पहाड़ों में ट्रांसपोर्ट पर उठे सवाल
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/DhajCiVvDCK/
 tags:
