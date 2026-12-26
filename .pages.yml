@@ -29,6 +29,7 @@ content:
         label: Publish Date
         type: date
         options:
+          time: true
           format: yyyy-MM-dd'T'HH:mm:ss'Z'
         required: true
       - name: category
