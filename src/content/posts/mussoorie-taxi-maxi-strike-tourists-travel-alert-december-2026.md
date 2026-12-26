@@ -11,6 +11,8 @@ description: >-
   जानिए टैक्स बढ़ोतरी, GPS और फिटनेस फीस को लेकर क्या हैं मांगें और यात्रियों के
   लिए जरूरी ट्रैवल अपडेट।
 image: /uploads/mussoorie-taxi-strike-tourists-2026.jpg
+thumbnailHook: "मसूरी में टैक्सी हड़ताल से पर्यटक फंसे, न्यू ईयर पर बड़ी मुसीबत!"
+thumbnailBadge: "उत्तराखंड अलर्ट"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/DhaikLUPi6B/
 tags:
