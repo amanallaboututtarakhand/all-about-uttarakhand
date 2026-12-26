@@ -11,6 +11,8 @@ description: >-
   प्रभावित होने से कई इलाकों की सड़कों पर कचरे के ढेर लग गए हैं, जिससे स्थानीय
   निवासियों की परेशानी बढ़ गई है।
 image: /uploads/dehradun-sanitation-workers-strike-garbage-issue.jpg
+thumbnailHook: "देहरादून में सफाई कर्मचारियों की हड़ताल, सड़कों पर लगे कचरे के ढेर"
+thumbnailBadge: "उत्तराखंड अलर्ट"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/Dhaj0iLPgmf/
 tags:
