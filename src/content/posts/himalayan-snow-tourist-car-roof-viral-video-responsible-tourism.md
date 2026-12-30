@@ -11,6 +11,8 @@ description: >-
   पहाड़ी पर्यटन स्थलों पर सुरक्षा, यातायात अनुशासन और जिम्मेदार पर्यटन
   (Responsible Tourism) को लेकर चर्चा तेज हो गई है।
 image: /uploads/himalayan-snow-tourist-viral-video-responsible-tourism.jpg
+thumbnailHook: "बर्फबारी में कार की छत पर हुड़दंग! वीडियो देख भड़के लोग"
+thumbnailBadge: "वायरल खबर"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/reel/DhkRQtaNkZn/
 tags:
