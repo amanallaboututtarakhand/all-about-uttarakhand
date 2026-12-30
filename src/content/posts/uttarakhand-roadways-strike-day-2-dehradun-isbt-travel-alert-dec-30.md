@@ -11,6 +11,8 @@ description: >-
   संचालन ठप है और परेड ग्राउंड से सीएम आवास तक रैली के चलते देहरादून में जाम की
   संभावना है।
 image: /uploads/uttarakhand-roadways-strike-dehradun-isbt-dec30.jpg
+thumbnailHook: "रोडवेज हड़ताल का दूसरा दिन! 1100 बसें ठप, यात्री परेशान"
+thumbnailBadge: "उत्तराखंड अलर्ट"
 customThumbnail: false
 instagramUrl: https://www.instagram.com/p/DhjuOH9j2g_/
 tags:
